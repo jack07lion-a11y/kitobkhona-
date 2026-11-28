@@ -19,7 +19,7 @@ module.exports=async t=>{
  t.eq(await P.evaluate(()=>[...document.querySelectorAll('.pf-b')].map(b=>b.innerText.trim())),['Худкор','Сабук','Миёна','Пурра'],'Танзимот: «Суръати барнома» — Худкор, Сабук, Миёна, Пурра');
  await P.click('[data-perf-set="low"]');await P.waitForTimeout(150);
  t.eq(await P.evaluate(()=>[document.documentElement.dataset.perf,JSON.parse(localStorage.getItem('kitob_perf')).m]),['low','low'],'«Сабук»: низом ба low гузашт ва нигоҳ дошта шуд');
- t.eq(await P.evaluate(()=>{const e=document.querySelector('.tb');return e?(getComputedStyle(e).backdropFilter||'none'):'none'}),'none','сабук: шишаи нимшаффоф (blur) хомӯш');
+ t.eq(await P.evaluate(()=>{const e=document.querySelector('.tb-bg');return e?(getComputedStyle(e).backdropFilter||'none'):'none'}),'none','сабук: шишаи нимшаффоф (blur) хомӯш');
  await P.click('[data-perf-set="high"]');await P.waitForTimeout(100);
  t.eq(await P.evaluate(()=>document.documentElement.dataset.perf),'high','«Пурра»: high');
  // ===== 3) ченаки кадр: 2 зарбаи пай дар пай → як зина паст; дастӣ бошад — не =====
