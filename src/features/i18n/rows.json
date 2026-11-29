@@ -915,5 +915,10 @@
 ["Мураббаъ", "Квадрат", "Kvadrat", "Square"],
 ["Амудӣ", "Вертикальный", "Vertikal", "Vertical"],
 ["Тасвир захира шуд", "Изображение сохранено", "Rasm saqlandi", "Image saved"],
-["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"]
+["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"],
+["Шишаи моеъ", "Жидкое стекло", "Suyuq shisha", "Liquid glass"],
+["Шишаи моеъ (Liquid Glass)", "Жидкое стекло (Liquid Glass)", "Suyuq shisha (Liquid Glass)", "Liquid Glass"],
+["Пешфарз: хомӯш", "По умолчанию: выключено", "Standart: oʻchiq", "Default: off"],
+["Агар телефони шумо пурқувват бошад, фаъол кардани онро тавсия медиҳем. Агар суст бошад, фаъол накунед.", "Если ваш телефон мощный, рекомендуем включить. Если слабый — не включайте.", "Agar telefoningiz quvvatli boʻlsa, yoqishni tavsiya qilamiz. Agar sust boʻlsa, yoqmang.", "If your phone is powerful, we recommend turning it on. If it is slow, leave it off."],
+["Намуд, суръат, шишаи моеъ, забон", "Вид, скорость, жидкое стекло, язык", "Koʻrinish, tezlik, suyuq shisha, til", "Appearance, speed, liquid glass, language"]
 ]

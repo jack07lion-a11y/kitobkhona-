@@ -29,7 +29,9 @@ addEventListener("scroll",()=>{const nb=document.getElementById("nb");if(nb){con
 document.addEventListener("pointerdown",e=>{const b=e.target.closest(".tb-i");if(!b)return;
  b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),520);try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}},{passive:true});
 let tt,tt2;function toast(m){const t=document.getElementById("toast");t.textContent=m;clearTimeout(tt);clearTimeout(tt2);t.classList.remove("out");t.hidden=true;void t.offsetWidth;t.hidden=false;t.classList.toggle("hi",!!document.querySelector(".mini"));tt=setTimeout(()=>{t.classList.add("out");tt2=setTimeout(()=>t.hidden=true,250)},2200)}
-function go(v){cxClose();S.view=v;S.search=false;try{history.replaceState(null,"","#"+v)}catch(e){}render();window.scrollTo(0,0)}
+function go(v){cxClose();const K=["home","lib","goal","comm","me"],a=K.indexOf(S.view),b=K.indexOf(v),dir=a<0||b<0||a===b?"none":b>a?"fwd":"back";
+ const run=()=>{S.view=v;S.search=false;try{history.replaceState(null,"","#"+v)}catch(e){}render();window.scrollTo(0,0)};
+ if(typeof nav==="function")nav(run,dir);else run()}
 function bind(){
  if(S.sheet==="admrel"&&!S._rl){S._rl=1;loadRelAdmin()}
  Object.keys(DLP).forEach(k=>setDLP(+k,DLP[k]));

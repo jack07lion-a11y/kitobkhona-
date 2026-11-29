@@ -78,6 +78,7 @@ function me(){
     <div class="stat"><small>Рейтинги Озмун</small><b><span style="color:#e0a820">${P(I.trophy,2)}</span>${FEAT("rank")?(S.rankNo||"—"):"Ба зудӣ"}</b></div>
     <div class="stat"><small>7 рӯзи охир</small><b><span style="color:#6a63e0">${P(I.cal,2)}</span>${read7()} дақ</b></div>
    </div>
+   <button class="plan setrow" data-sheet="app"><span class="round">${P(I.gear)}</span><div><b>Танзимот</b><span>Намуд, суръат, шишаи моеъ, забон</span></div><em>›</em></button>
    ${admHTML()}
    <div class="sec"><div class="sec-h"><h2>Ҷинс</h2></div><div class="plan"><span class="gart sm">${art()}</span><div><b>${S.gender==="boy"?"Писар":S.gender==="girl"?"Духтар":"Интихоб нашудааст"}</b><span>${gNote()}</span>${gCan()?`<div class="seg sm gchg">${[["girl","Духтар"],["boy","Писар"]].map(([k,n])=>`<button class="${S.gender===k?"on":""}" data-gchg="${k}">${n}</button>`).join("")}</div>`:""}</div></div>
     ${S.confirmOut?`<div class="empty-card" style="flex-direction:column;align-items:stretch"><b>Аз ҳисоб мебароед?</b><span>Ҷинс ва ҷамъоварӣ нест мешавад. Бозгашт аз нав сабти ном аст.</span><div style="display:flex;gap:10px"><button class="pill" style="flex:1;background:var(--orange);color:#fff" data-logout-yes>Ҳа, мебароям</button><button class="pill" style="flex:1" data-logout-no>Бекор</button></div></div>`:`<button class="pill" style="width:100%;height:48px;justify-content:center" data-logout>Аз ҳисоб баромадан</button>`}</div>

@@ -25,7 +25,7 @@ const perfTier=()=>perfManual()?PF.m:(PERF_T.includes(PF.a)?PF.a:"high");
 const perfLite=()=>perfTier()!=="high";   // миёна ва сабук: бе шишаи нимшаффоф ва ҳаракатҳои вазнин
 const perfLow=()=>perfTier()==="low";
 function perfSave(){try{localStorage.setItem(PERF_KEY,JSON.stringify(PF))}catch(_){}}
-function perfApply(){document.documentElement.dataset.perf=perfTier()}
+function perfApply(){document.documentElement.dataset.perf=perfTier();document.documentElement.dataset.lg=S.lg===true?"1":"0"}
 /* Оғоз: тахмин. Агар пештар ченак паст карда бошад, аз он болотар намеравем. */
 (function(){const e=PERF_T[perfEstimate(perfSignals())],i=PERF_T.indexOf(PF.a);PF.a=i>=0?PERF_T[Math.min(i,PERF_T.indexOf(e))]:e;perfSave();perfApply()})();
 
@@ -48,6 +48,12 @@ afterSplash(()=>setTimeout(()=>perfWatch(2000),1200));
 function perfCtl(){const m=perfManual()?PF.m:"auto",O=[["auto","Худкор"],["low","Сабук"],["mid","Миёна"],["high","Пурра"]],
   N={auto:"Худкор: барнома телефонро ҳуди худ месанҷад ва ба он мувофиқ мешавад.",low:"Сабук: ҳаракатҳо ва шишаи нимшаффоф хомӯш, барои телефонҳои суст.",mid:"Миёна: шишаи нимшаффоф хомӯш, ҳаракатҳои асосӣ мемонанд.",high:"Пурра: ҳамаи ҳаракатҳо ва зебоӣ, барои телефонҳои қавӣ."};
  return `<p class="set-cap">Суръати барнома</p><div class="thg" role="radiogroup" aria-label="Суръати барнома">${O.map(([k,n])=>`<button class="thb pf-b ${m===k?"on":""}" data-perf-set="${k}" role="radio" aria-checked="${m===k}">${n}</button>`).join("")}</div><p class="set-note">${N[m]}</p>`}
+/* Танзимот → «Шишаи моеъ» (Liquid Glass): пешфарз хомӯш; ҳолат дар S.lg */
+const lgOn=()=>S.lg===true;
+function lgCtl(){const on=lgOn();
+ return `<p class="set-cap">Шишаи моеъ</p><div class="nrow" style="border:0"><div class="ntx"><b>Шишаи моеъ (Liquid Glass)</b><small>${on?"Фаъол":"Пешфарз: хомӯш"}</small></div><button class="swt${on?" on":""}" data-lg-set role="switch" aria-checked="${on}" aria-label="Шишаи моеъ"></button></div>
+ <p class="set-note">Агар телефони шумо пурқувват бошад, фаъол кардани онро тавсия медиҳем. Агар суст бошад, фаъол накунед.</p>`}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-lg-set]")))return;S.lg=!lgOn();save();perfApply();render()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-perf-set]");if(!b)return;const k=b.dataset.perfSet;
  if(k==="auto"){PF.m="auto";PF.a=PERF_T[perfEstimate(perfSignals())];PF.n=0;PS=0;PWN=0}else PF.m=k;
  perfSave();perfApply();render()});

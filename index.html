@@ -480,16 +480,20 @@ html[data-vt=down]::view-transition-new(root){animation-name:vt-stay}
 @media (prefers-reduced-motion:reduce){.sheet,.sh-bg{animation:none}}
 
 /* ---------- v12: liquid-glass tab bar ---------- */
-:root{--tbbg2:rgba(255,255,255,.9);--tbshc:rgba(0,0,0,.11);--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
+:root{--tbfill:#fffdf8;--tbline:rgba(70,58,35,.30);--tbpill2:rgba(19,165,109,.12);--tbbg2:rgba(255,255,255,.9);--tbshc:rgba(0,0,0,.11);--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbfill:#2b2926;--tbline:rgba(255,255,255,.26);--tbpill2:rgba(255,255,255,.12);--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--tbfill:#2b2926;--tbline:rgba(255,255,255,.26);--tbpill2:rgba(255,255,255,.12);--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
 .tb{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(min(100vw,460px) - 24px);height:66px;z-index:8;
  --R:min(41px,calc((min(100vw,460px) - 24px)/5*.56));--cy:11px;--d:calc(var(--R)*2 - 16px);
  --tbm:radial-gradient(circle var(--R) at 50% var(--cy),#0000 97%,#000 98%),linear-gradient(90deg,#000 calc(50% - var(--R)),#0000 0),linear-gradient(90deg,#0000 calc(50% + var(--R)),#000 0),linear-gradient(#0000 var(--cy),#000 0);
  touch-action:none;user-select:none;-webkit-user-select:none;view-transition-name:tabbar}
 /* ёфт: панел яклухт, аз боло «U» бурида; доира дар ичи бурида бо фосила меистад (сояву шиша дар ду қабати алоҳида: mask сояро намебурад) */
 .tb-bg,.tb-sh i{position:absolute;inset:0;border-radius:999px;-webkit-mask-image:var(--tbm);mask-image:var(--tbm);-webkit-mask-composite:source-in,source-over,source-over,source-over;mask-composite:intersect,add,add,add}
-.tb-bg{background:var(--tbbg2);box-shadow:inset 0 0 0 1px var(--tbedge),inset 0 1px 0 var(--tbedge)}
+.tb-fx{position:absolute;inset:0;filter:drop-shadow(0 0 .7px var(--tbline)) drop-shadow(0 0 .7px var(--tbline))}
+.tb-bg{background:var(--tbfill)}
+html:not([data-lg="1"]) .tb-lens{display:none}
+html:not([data-lg="1"]) .tb-pill{background:var(--tbpill2);transition:none}
+html[data-lg="1"] .tb-pill{background:var(--tbpill)}
 .tb-sh{position:absolute;inset:0;filter:blur(10px);transform:translateY(6px);pointer-events:none}
 .tb-sh i{background:var(--tbshc)}
 .tb-fab{position:absolute;left:50%;top:calc(var(--cy) - var(--d)/2);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);border-radius:50%;display:grid;place-items:center;
@@ -545,6 +549,8 @@ html.cx-editing .tb{pointer-events:none}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tb{background:var(--bg)}}
 
+
+.setrow{width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.setrow>em{margin-left:auto;font-style:normal;color:var(--muted)}
 /* ---------- v13 fixes ---------- */
 .rd-foot{padding:8px 16px 12px 24px;gap:14px}
 .rd-pg{text-align:left;min-width:48px}
@@ -922,7 +928,6 @@ html{overscroll-behavior-y:contain}
 .rt-row{content-visibility:auto;contain-intrinsic-size:auto 72px}
 
 html[data-perf="mid"] *,html[data-perf="low"] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-perf="mid"] .tb-bg,html[data-perf="low"] .tb-bg{background:var(--bg)}
 html[data-perf="low"] .tb-sh{display:none}
 html[data-perf="mid"] .nb,html[data-perf="low"] .nb{background:color-mix(in srgb,var(--bg) 97%,transparent)}
 html[data-perf="mid"] .rd-gl,html[data-perf="mid"] .rd-gc,html[data-perf="mid"] .rd-gp,html[data-perf="low"] .rd-gl,html[data-perf="low"] .rd-gc,html[data-perf="low"] .rd-gp{background:rgba(255,255,255,.9)}
@@ -2447,7 +2452,12 @@ function bindMake(){if(S.sheet!=="admmake")return;const d=MKS,$=id=>document.get
 ["Мураббаъ", "Квадрат", "Kvadrat", "Square"],
 ["Амудӣ", "Вертикальный", "Vertikal", "Vertical"],
 ["Тасвир захира шуд", "Изображение сохранено", "Rasm saqlandi", "Image saved"],
-["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"]
+["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"],
+["Шишаи моеъ", "Жидкое стекло", "Suyuq shisha", "Liquid glass"],
+["Шишаи моеъ (Liquid Glass)", "Жидкое стекло (Liquid Glass)", "Suyuq shisha (Liquid Glass)", "Liquid Glass"],
+["Пешфарз: хомӯш", "По умолчанию: выключено", "Standart: oʻchiq", "Default: off"],
+["Агар телефони шумо пурқувват бошад, фаъол кардани онро тавсия медиҳем. Агар суст бошад, фаъол накунед.", "Если ваш телефон мощный, рекомендуем включить. Если слабый — не включайте.", "Agar telefoningiz quvvatli boʻlsa, yoqishni tavsiya qilamiz. Agar sust boʻlsa, yoqmang.", "If your phone is powerful, we recommend turning it on. If it is slow, leave it off."],
+["Намуд, суръат, шишаи моеъ, забон", "Вид, скорость, жидкое стекло, язык", "Koʻrinish, tezlik, suyuq shisha, til", "Appearance, speed, liquid glass, language"]
 ]
 </script>
 <script>
@@ -2721,6 +2731,7 @@ SHEETS.app=X=>{let h="";{const t=S.theme||"paper";
   <div class="thg" role="radiogroup" aria-label="Намуди барнома">${THEMES.map(([k,n])=>`<button class="thb ${t===k?"on":""}" data-theme-set="${k}" role="radio" aria-checked="${t===k}"><span class="thp thp-${k}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>
   <p class="set-note">${t==="auto"?"Мисли телефон: рӯз рӯшан, шаб торик.":t==="paper"?"Ранги коғази кӯҳна, чашм камтар хаста мешавад.":t==="dark"?"Барои шаб ва батареяро сарфа мекунад.":"Ҳамеша рӯшан."}</p>
   ${typeof perfCtl==="function"?perfCtl():""}
+  ${typeof lgCtl==="function"?lgCtl():""}
   <div class="sh-list">
    <button class="sh-row" data-sheet="report"><span>${P('<path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.800a2 2 0 001.700-3L13.700 3.900a2 2 0 00-3.400 0z"/>')}Хато фиристодан</span><em>›</em></button>
    ${S.uid?`<button class="sh-row" data-rt-vis><span>${P('<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/>')}Дар рейтинг нишон дода шавам</span><em>${S.myRank&&S.myRank.hidden?"Не":"Ҳа"}</em></button>`:""}
@@ -2729,7 +2740,7 @@ SHEETS.app=X=>{let h="";{const t=S.theme||"paper";
    <button class="sh-row" data-privacy><span>${P('<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>')}Сиёсати махфият</span><em>›</em></button>
    <button class="sh-row" data-sheet="lang" style="border:0"><span>${P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.300 0 18M12 3c-2.5 2.700-2.5 15.300 0 18"/>')}Забон</span><em translate="no">${LANGS.find(x=>x[0]===(S.lang||"tg"))[1]} ›</em></button>
   </div>`};return h};
-/* ---------- Liquid-glass tab bar (persistent, outside #app) ---------- */
+/* ---------- Tab bar (Liquid Glass — фақат дар Танзимот ёқилса)  (persistent, outside #app) ---------- */
 const TB={x:0,v:0,tx:0,lift:0,lv:0,tl:0,raf:0,drag:false,key:null,iw:0};
 const tabKeys=()=>TAB.map(t=>t[0]);
 const TB_BOOK='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M23 14.2C19 11.1 13.4 10.2 7.6 11.6c-.9.2-1.6 1-1.6 2v20.7c0 1.3 1.2 2.2 2.4 1.9 5-1.1 10.2-.4 14.6 2.4z"/><path fill="#fff" d="M25 14.2c4-3.1 9.6-4 15.4-2.6.9.2 1.6 1 1.6 2v20.7c0 1.3-1.2 2.2-2.4 1.9-5-1.1-10.2-.4-14.6 2.4z"/><path d="M12 17.2c3-.5 6 0 8.4 1.3M12 22.2c3-.5 6 0 8.4 1.3M36 17.2c-3-.5-6 0-8.4 1.3M36 22.2c-3-.5-6 0-8.4 1.3" fill="none" stroke="#13a56d" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -2748,8 +2759,8 @@ function tbDraw(){const el=document.getElementById("tabbar");if(!el||el.hidden||
  const i=tbNearest(TB.x),cc=i===tabKeys().indexOf("goal"),fab=el.querySelector(".tb-fab");el.classList.toggle("cc",cc);if(fab)fab.style.transform=cc?`scale(${1+.07*Math.min(1,L)})`:"";
  el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>b.classList.toggle("hov",TB.lift>.05&&j===i))}
 function tbLoop(){const k=TB.drag?.32:.17,d=TB.drag?.62:.72;
- TB.v=(TB.v+(TB.tx-TB.x)*k)*d;TB.x+=TB.v;
- TB.lv=(TB.lv+(TB.tl-TB.lift)*.16)*.7;TB.lift+=TB.lv;
+ if(lgOn()){TB.v=(TB.v+(TB.tx-TB.x)*k)*d;TB.x+=TB.v}else{TB.x+=(TB.tx-TB.x)*.22;TB.v=0}
+ if(lgOn()){TB.lv=(TB.lv+(TB.tl-TB.lift)*.16)*.7;TB.lift+=TB.lv}else{TB.lift=TB.tl=0;TB.lv=0}
  tbDraw();
  if(TB.drag||Math.abs(TB.tx-TB.x)>.25||Math.abs(TB.v)>.25||Math.abs(TB.tl-TB.lift)>.004||Math.abs(TB.lv)>.004)TB.raf=requestAnimationFrame(tbLoop);
  else{TB.x=TB.tx;TB.lift=TB.tl;TB.v=TB.lv=0;tbDraw();TB.raf=0}}
@@ -2757,7 +2768,7 @@ const tbKick=()=>{if(!TB.raf)TB.raf=requestAnimationFrame(tbLoop)};
 function tbBind(el){
  const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
  el.onpointerdown=e=>{if(e.button>0)return;tbMeasure();TB.drag=true;TB.moved=false;TB.x0=e.clientX;try{el.setPointerCapture(e.pointerId)}catch(_){}
-  const r=el.getBoundingClientRect();TB.tx=tbClamp(e.clientX-r.left);TB.tl=reduce()?0:1;tbKick();
+  const r=el.getBoundingClientRect();TB.tx=tbClamp(e.clientX-r.left);TB.tl=reduce()||!lgOn()?0:1;tbKick();
   TB.fan=0;const fk=fanKey(tbNearest(e.clientX-r.left));if(fk){if(cxOpen&&cxKey===fk)TB.fan=2;else{TB.fan=1;cxShow(fk)}}else cxClose()};
  el.onpointermove=e=>{if(!TB.drag)return;if(Math.abs(e.clientX-TB.x0)>4)TB.moved=true;const r=el.getBoundingClientRect();TB.tx=tbClamp(e.clientX-r.left);if(TB.fan&&cxOpen){if(e.clientY<r.top)TB.tx=tbCenter(tabKeys().indexOf(cxKey));cxHover(e.clientX,e.clientY)}};
  el.onpointerup=el.onpointercancel=e=>{if(!TB.drag)return;TB.drag=false;const i=tbNearest(TB.tx);TB.tx=tbCenter(i);
@@ -2775,7 +2786,7 @@ function syncTabs(){
  const key=S.gender||"-";
  if(TB.key!==key){TB.key=key;
   const items=TAB.map(([k,n,d])=>`<button class="tb-i" data-k="${k}">${P(k==="goal"?gi():d,2)}<span>${n}</span></button>`).join("");
-  el.innerHTML=`<div class="tb-sh"><i></i></div><div class="tb-bg"></div><div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div><div class="tb-fab" aria-hidden="true">${TB_BOOK}</div>`;
+  el.innerHTML=`<div class="tb-sh"><i></i></div><div class="tb-fx"><div class="tb-bg"></div></div><div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div><div class="tb-fab" aria-hidden="true">${TB_BOOK}</div>`;
   tbBind(el);TB.iw=0}
  const show=["home","lib","goal","comm","me"].includes(S.view);el.hidden=!show;if(!show)return;
  const i=tabKeys().indexOf(S.view);const fb=el.querySelector(".tb-fab");if(fb)fb.classList.toggle("on",S.view==="goal");
@@ -2814,7 +2825,9 @@ addEventListener("scroll",()=>{const nb=document.getElementById("nb");if(nb){con
 document.addEventListener("pointerdown",e=>{const b=e.target.closest(".tb-i");if(!b)return;
  b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),520);try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}},{passive:true});
 let tt,tt2;function toast(m){const t=document.getElementById("toast");t.textContent=m;clearTimeout(tt);clearTimeout(tt2);t.classList.remove("out");t.hidden=true;void t.offsetWidth;t.hidden=false;t.classList.toggle("hi",!!document.querySelector(".mini"));tt=setTimeout(()=>{t.classList.add("out");tt2=setTimeout(()=>t.hidden=true,250)},2200)}
-function go(v){cxClose();S.view=v;S.search=false;try{history.replaceState(null,"","#"+v)}catch(e){}render();window.scrollTo(0,0)}
+function go(v){cxClose();const K=["home","lib","goal","comm","me"],a=K.indexOf(S.view),b=K.indexOf(v),dir=a<0||b<0||a===b?"none":b>a?"fwd":"back";
+ const run=()=>{S.view=v;S.search=false;try{history.replaceState(null,"","#"+v)}catch(e){}render();window.scrollTo(0,0)};
+ if(typeof nav==="function")nav(run,dir);else run()}
 function bind(){
  if(S.sheet==="admrel"&&!S._rl){S._rl=1;loadRelAdmin()}
  Object.keys(DLP).forEach(k=>setDLP(+k,DLP[k]));
@@ -2970,7 +2983,7 @@ const perfTier=()=>perfManual()?PF.m:(PERF_T.includes(PF.a)?PF.a:"high");
 const perfLite=()=>perfTier()!=="high";   // миёна ва сабук: бе шишаи нимшаффоф ва ҳаракатҳои вазнин
 const perfLow=()=>perfTier()==="low";
 function perfSave(){try{localStorage.setItem(PERF_KEY,JSON.stringify(PF))}catch(_){}}
-function perfApply(){document.documentElement.dataset.perf=perfTier()}
+function perfApply(){document.documentElement.dataset.perf=perfTier();document.documentElement.dataset.lg=S.lg===true?"1":"0"}
 /* Оғоз: тахмин. Агар пештар ченак паст карда бошад, аз он болотар намеравем. */
 (function(){const e=PERF_T[perfEstimate(perfSignals())],i=PERF_T.indexOf(PF.a);PF.a=i>=0?PERF_T[Math.min(i,PERF_T.indexOf(e))]:e;perfSave();perfApply()})();
 
@@ -2993,6 +3006,12 @@ afterSplash(()=>setTimeout(()=>perfWatch(2000),1200));
 function perfCtl(){const m=perfManual()?PF.m:"auto",O=[["auto","Худкор"],["low","Сабук"],["mid","Миёна"],["high","Пурра"]],
   N={auto:"Худкор: барнома телефонро ҳуди худ месанҷад ва ба он мувофиқ мешавад.",low:"Сабук: ҳаракатҳо ва шишаи нимшаффоф хомӯш, барои телефонҳои суст.",mid:"Миёна: шишаи нимшаффоф хомӯш, ҳаракатҳои асосӣ мемонанд.",high:"Пурра: ҳамаи ҳаракатҳо ва зебоӣ, барои телефонҳои қавӣ."};
  return `<p class="set-cap">Суръати барнома</p><div class="thg" role="radiogroup" aria-label="Суръати барнома">${O.map(([k,n])=>`<button class="thb pf-b ${m===k?"on":""}" data-perf-set="${k}" role="radio" aria-checked="${m===k}">${n}</button>`).join("")}</div><p class="set-note">${N[m]}</p>`}
+/* Танзимот → «Шишаи моеъ» (Liquid Glass): пешфарз хомӯш; ҳолат дар S.lg */
+const lgOn=()=>S.lg===true;
+function lgCtl(){const on=lgOn();
+ return `<p class="set-cap">Шишаи моеъ</p><div class="nrow" style="border:0"><div class="ntx"><b>Шишаи моеъ (Liquid Glass)</b><small>${on?"Фаъол":"Пешфарз: хомӯш"}</small></div><button class="swt${on?" on":""}" data-lg-set role="switch" aria-checked="${on}" aria-label="Шишаи моеъ"></button></div>
+ <p class="set-note">Агар телефони шумо пурқувват бошад, фаъол кардани онро тавсия медиҳем. Агар суст бошад, фаъол накунед.</p>`}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-lg-set]")))return;S.lg=!lgOn();save();perfApply();render()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-perf-set]");if(!b)return;const k=b.dataset.perfSet;
  if(k==="auto"){PF.m="auto";PF.a=PERF_T[perfEstimate(perfSignals())];PF.n=0;PS=0;PWN=0}else PF.m=k;
  perfSave();perfApply();render()});
@@ -3981,6 +4000,7 @@ function me(){
     <div class="stat"><small>Рейтинги Озмун</small><b><span style="color:#e0a820">${P(I.trophy,2)}</span>${FEAT("rank")?(S.rankNo||"—"):"Ба зудӣ"}</b></div>
     <div class="stat"><small>7 рӯзи охир</small><b><span style="color:#6a63e0">${P(I.cal,2)}</span>${read7()} дақ</b></div>
    </div>
+   <button class="plan setrow" data-sheet="app"><span class="round">${P(I.gear)}</span><div><b>Танзимот</b><span>Намуд, суръат, шишаи моеъ, забон</span></div><em>›</em></button>
    ${admHTML()}
    <div class="sec"><div class="sec-h"><h2>Ҷинс</h2></div><div class="plan"><span class="gart sm">${art()}</span><div><b>${S.gender==="boy"?"Писар":S.gender==="girl"?"Духтар":"Интихоб нашудааст"}</b><span>${gNote()}</span>${gCan()?`<div class="seg sm gchg">${[["girl","Духтар"],["boy","Писар"]].map(([k,n])=>`<button class="${S.gender===k?"on":""}" data-gchg="${k}">${n}</button>`).join("")}</div>`:""}</div></div>
     ${S.confirmOut?`<div class="empty-card" style="flex-direction:column;align-items:stretch"><b>Аз ҳисоб мебароед?</b><span>Ҷинс ва ҷамъоварӣ нест мешавад. Бозгашт аз нав сабти ном аст.</span><div style="display:flex;gap:10px"><button class="pill" style="flex:1;background:var(--orange);color:#fff" data-logout-yes>Ҳа, мебароям</button><button class="pill" style="flex:1" data-logout-no>Бекор</button></div></div>`:`<button class="pill" style="width:100%;height:48px;justify-content:center" data-logout>Аз ҳисоб баромадан</button>`}</div>
@@ -5083,7 +5103,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="e8814a0908";
+const WEB_H="89f7e11f93";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};
