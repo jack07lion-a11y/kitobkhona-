@@ -1,5 +1,7 @@
 <title>Китобхона</title>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file: https:; media-src 'self' blob: file: https:; font-src 'self' data: file:; connect-src 'self' file: https://*.supabase.co wss://*.supabase.co https://api.github.com https://github.com https://jack07lion-a11y.github.io https://kitob.local blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0b7d57">
@@ -2490,7 +2492,7 @@ async function sbSend(e){const c=await sbLoad();
   if(error&&(/ban/i.test(error.message||"")||error.code==="user_banned"))return"BANNED";if(error)return/rate|limit|seconds/i.test(error.message)?"Каме сабр кунед ва аз нав кӯшиш кунед":"Хатоги рӯй дод. Баъдтар аз нав кӯшиш кунед";return""}
  return SB_URL?"Интернет нест ё сервер ҷавоб намедиҳад":""}
 function sbLoad(){return new Promise(r=>{if(!SB_URL||!SB_KEY)return r(null);if(sb)return r(sb);
- const mk=()=>{try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){sb=null}r(sb)};
+ const mk=()=>{try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,flowType:"pkce"}})}catch(e){sb=null}r(sb)};
  const load=(src,fail)=>{const t=document.createElement("script");t.src=src;t.onload=mk;t.onerror=fail;document.head.appendChild(t)};
  load("lib/supabase.min.js",()=>load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js",()=>r(null)))})}
 const escH=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -4117,8 +4119,9 @@ SHEETS.founders=X=>{
   return `<div class="sh-head"><b class="sh-t fnd-t">Бунёдгузорон</b>${X}</div>
   <div class="fnd">${F.map(([n,ph,d])=>`<div class="fnd-c"><span class="fnd-ph"><img src="${ph}" alt="" loading="lazy"></span><b>${n}</b><em>Бунёдгузор</em><span class="fnd-d">${d}</span></div>`).join("")}</div>`};
 /* бозгашт аз Chrome (Android): токенҳо аз tj.kitobkhona.app://auth#access_token=… */
-window.__oauth=async frag=>{try{const p=new URLSearchParams(String(frag||"").replace(/^[#?]/,"")),at=p.get("access_token"),rt=p.get("refresh_token");
-  if(!at||!rt)throw 0;const c=await sbLoad();const{data,error}=await c.auth.setSession({access_token:at,refresh_token:rt});if(error||!data||!data.user)throw 0;
+window.__oauth=async frag=>{try{const p=new URLSearchParams(String(frag||"").replace(/^[#?]/,"")),at=p.get("access_token"),rt=p.get("refresh_token"),cd=p.get("code");
+  /* PKCE: ба ҷои токен «рамз» меояд ва танҳо бо калиди махфии ҳамин дастгоҳ ба токен иваз мешавад (ҳамлагар бо схемаи маҳаллӣ токенро дуздида наметавонад) */
+  if(!cd&&(!at||!rt))throw 0;const c=await sbLoad();const{data,error}=cd?await c.auth.exchangeCodeForSession(cd):await c.auth.setSession({access_token:at,refresh_token:rt});if(error||!data||!data.user)throw 0;
   await authDone(data.user,true)}
  catch(_){toast("Ворид шуда нашуд. Аз нав кӯшиш кунед")}};
 /* ---- Воридшавӣ: ном худкор (Google), ҷинс ва розигӣ баъдтар (ойнаи хурд, нигаред 40-onboard.js) ---- */
@@ -5100,7 +5103,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="05ae4958e8";
+const WEB_H="87c5129ef5";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};

@@ -197,8 +197,9 @@ SHEETS.founders=X=>{
   return `<div class="sh-head"><b class="sh-t fnd-t">Бунёдгузорон</b>${X}</div>
   <div class="fnd">${F.map(([n,ph,d])=>`<div class="fnd-c"><span class="fnd-ph"><img src="${ph}" alt="" loading="lazy"></span><b>${n}</b><em>Бунёдгузор</em><span class="fnd-d">${d}</span></div>`).join("")}</div>`};
 /* бозгашт аз Chrome (Android): токенҳо аз tj.kitobkhona.app://auth#access_token=… */
-window.__oauth=async frag=>{try{const p=new URLSearchParams(String(frag||"").replace(/^[#?]/,"")),at=p.get("access_token"),rt=p.get("refresh_token");
-  if(!at||!rt)throw 0;const c=await sbLoad();const{data,error}=await c.auth.setSession({access_token:at,refresh_token:rt});if(error||!data||!data.user)throw 0;
+window.__oauth=async frag=>{try{const p=new URLSearchParams(String(frag||"").replace(/^[#?]/,"")),at=p.get("access_token"),rt=p.get("refresh_token"),cd=p.get("code");
+  /* PKCE: ба ҷои токен «рамз» меояд ва танҳо бо калиди махфии ҳамин дастгоҳ ба токен иваз мешавад (ҳамлагар бо схемаи маҳаллӣ токенро дуздида наметавонад) */
+  if(!cd&&(!at||!rt))throw 0;const c=await sbLoad();const{data,error}=cd?await c.auth.exchangeCodeForSession(cd):await c.auth.setSession({access_token:at,refresh_token:rt});if(error||!data||!data.user)throw 0;
   await authDone(data.user,true)}
  catch(_){toast("Ворид шуда нашуд. Аз нав кӯшиш кунед")}};
 /* ---- Воридшавӣ: ном худкор (Google), ҷинс ва розигӣ баъдтар (ойнаи хурд, нигаред 40-onboard.js) ---- */

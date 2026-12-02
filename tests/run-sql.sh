@@ -9,7 +9,7 @@ case "${DB:-$PGHOST}" in *supabase.co*|*supabase.com*) echo "ХАТО: ин ск
 TMP="kt_$$"; "${P[@]}" -d postgres -c "drop database if exists $TMP" -c "create database $TMP" 2>/dev/null || true
 Q=(psql -v ON_ERROR_STOP=1 -q -d "$TMP"); [ -n "$DB" ] && Q=(psql -v ON_ERROR_STOP=1 -q "${DB%/*}/$TMP")
 "${Q[@]}" -f tests/sql/mock-supabase.sql
-ORDER="admin nomho omor fayl poadmin aloqa ogoh zakhira reliz profil ijozat ijozat2 huquq bayroq himoya mulk maxfiyat holat metrika nasb qurilma reyting halol profil-tuzat tiklash yordamchi tarbiya premium quiz nashr"
+ORDER="admin nomho omor fayl poadmin aloqa ogoh zakhira reliz profil ijozat ijozat2 huquq bayroq himoya mulk maxfiyat holat metrika nasb qurilma reyting halol profil-tuzat tiklash yordamchi tarbiya premium quiz nashr xavfsizlik"
 for f in $ORDER; do [ -f docs/sql-$f.sql ] || continue; echo "== sql-$f.sql"; "${Q[@]}" -f docs/sql-$f.sql 2>&1 | grep -v NOTICE || true; done
 # қайта иҷро кардан бехатар (идемпотент) аст — санҷиш:
 for f in bayroq himoya mulk maxfiyat holat metrika nasb qurilma reyting halol profil-tuzat tiklash yordamchi nashr; do "${Q[@]}" -f docs/sql-$f.sql 2>&1 | grep -v NOTICE || true; done
