@@ -56,13 +56,22 @@ module.exports=(prev=>async t=>{
  t.ok(await P.evaluate(()=>{const im=document.querySelector('[data-book="931"] img[data-cp]');return !!im&&im.getAttribute('src').startsWith('blob:')}),'бе суроғаи кор: муқова аз нусхаи дастгоҳ меояд');
 })(module.exports);
 
-// огоҳӣ ҳангоми кушодани китоб: як бор, 5 сония
+// огоҳӣ ҳангоми кушодани китоб: чипи хурд, 1,5 сония; ламси ҳар ҷо — нест; ламси чип — титрҳо
 module.exports=(prev=>async t=>{
  await prev(t);
- await t.open({view:'home'});
- const R=await t.page.evaluate(()=>{S.nsn={};BOOKS.length=0;BOOKS.push({id:7,t:'Т',a:'А',c:'adab',col:['#111','#222'],db:true,pub:true,cover:'',cp:''});
+ const P=t.page,open7=()=>P.evaluate(()=>{S.nsn={};BOOKS.length=0;BOOKS.push({id:7,t:'Т',a:'А',c:'adab',col:['#111','#222'],db:true,pub:true,cover:'',cp:''});
   openBook0(7);const a=!!document.getElementById('bknotice');S.view='home';render();openBook0(7);return{a,seen:!!S.nsn[7]}});
- t.ok(R.a&&R.seen,'огоҳӣ ҳангоми кушодани китоб пайдо мешавад');
- await t.page.waitForTimeout(5600);
- t.ok(await t.page.evaluate(()=>!document.getElementById('bknotice')),'баъди 5 сония нест мешавад (ва дубора нест)');
+ await t.open({view:'home'});
+ const R=await open7();
+ t.ok(R.a&&R.seen,'чипи огоҳӣ ҳангоми кушодани китоб пайдо мешавад (як бор)');
+ const box=await P.evaluate(()=>{const r=document.getElementById('bknotice').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,innerWidth,innerHeight]});
+ t.ok(Math.abs(box[0]-box[2]/2)<5&&box[1]>box[3]*.3&&box[1]<box[3]*.6,'чип дар миёнаи экран');
+ await P.waitForTimeout(2100);
+ t.ok(await P.evaluate(()=>!document.getElementById('bknotice')),'баъди 1,5 сония худ нест мешавад');
+ await open7();await P.mouse.click(10,10);await P.waitForTimeout(450);
+ t.ok(await P.evaluate(()=>!document.getElementById('bknotice')&&!document.getElementById('bkcred')),'ламси ҷои дигар чипро мепӯшад');
+ await open7();await P.click('#bknotice');
+ t.ok(await P.evaluate(()=>!document.getElementById('bknotice')&&!!document.getElementById('bkcred')&&/Телеграм/.test(document.getElementById('bkcred').innerText)),'ламси чип: титрҳо бо матни пурра');
+ await P.mouse.click(200,300);await P.waitForTimeout(450);
+ t.ok(await P.evaluate(()=>!document.getElementById('bkcred')),'ламси ҳар ҷо титрҳоро мепӯшад');
 })(module.exports);

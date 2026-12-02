@@ -920,5 +920,8 @@
 ["Тасвир захира шуд", "Изображение сохранено", "Rasm saqlandi", "Image saved"],
 ["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"],
 ["Дар дастгоҳ захира шуд", "Сохранено на устройстве", "Qurilmada saqlandi", "Saved to device"],
-["Боргирӣ нашуд", "Не удалось скачать", "Yuklab boʻlmadi", "Download failed"]
+["Боргирӣ нашуд", "Не удалось скачать", "Yuklab boʻlmadi", "Download failed"],
+["Дар китоб хато шояд бошад", "В книге могут быть ошибки", "Kitobda xato boʻlishi mumkin", "The book may contain errors"],
+["Ламс кунед: бештар", "Нажмите, чтобы прочитать", "Bosing: batafsil", "Tap to read more"],
+["Барои пӯшидан ҳар ҷоро ламс кунед", "Нажмите в любом месте, чтобы закрыть", "Yopish uchun istalgan joyni bosing", "Tap anywhere to close"]
 ]
