@@ -918,5 +918,7 @@
 ["Мураббаъ", "Квадрат", "Kvadrat", "Square"],
 ["Амудӣ", "Вертикальный", "Vertikal", "Vertical"],
 ["Тасвир захира шуд", "Изображение сохранено", "Rasm saqlandi", "Image saved"],
-["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"]
+["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"],
+["Дар дастгоҳ захира шуд", "Сохранено на устройстве", "Qurilmada saqlandi", "Saved to device"],
+["Боргирӣ нашуд", "Не удалось скачать", "Yuklab boʻlmadi", "Download failed"]
 ]

@@ -140,7 +140,7 @@ function bindLibrary($$){
  $$("[data-dtog]",b=>b.onclick=()=>{const n=+b.dataset.dtog,a=S.lib.d;S.lib.d=a.includes(n)?a.filter(x=>x!==n):[...a,n];if(!S.lib.d.includes(n)&&(S.prog[n]||0)>=100)S.prog[n]=99;save();toast(S.lib.d.includes(n)?"Хонда шуд":"Аз «Хонда шуда» бардошта шуд");render()});
  $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){S.payId=id;S.sheet="pay";render();return}
   if(bb&&bpath(bb)){if(bb.have){toast("Китоб аллакай дар телефон аст");return}if(DLP[id]!=null)return;
-   if(await fetchBook(bb)){render();toast("Боргирӣ шуд. Акнун бе интернет ҳам мехонед")}else toast("Боргирӣ нашуд. Интернетро санҷед");return}S.dlBook[id]=!S.dlBook[id];toast(S.dlBook[id]?"Барои хондан бе интернет нигоҳ дошта шуд":"Аз хотираи телефон тоза шуд");render()});
+   const okd=await fetchBook(bb,true);if(okd)render();if(!window.dlfx)toast(okd?"Боргирӣ шуд. Акнун бе интернет ҳам мехонед":"Боргирӣ нашуд. Интернетро санҷед");return}S.dlBook[id]=!S.dlBook[id];toast(S.dlBook[id]?"Барои хондан бе интернет нигоҳ дошта шуд":"Аз хотираи телефон тоза шуд");render()});
  $$("[data-author]",b=>b.onclick=()=>{S.q=b.dataset.author;S.chip="all";openSearch()});
 }
 

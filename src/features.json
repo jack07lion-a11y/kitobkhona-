@@ -8,6 +8,7 @@
   "core",
   "perf",
   "library",
+  "dlfx",
   "reader",
   "quote",
   "player",

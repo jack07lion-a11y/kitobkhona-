@@ -72,7 +72,7 @@ function setDLP(id,p){if(p==null)delete DLP[id];else DLP[id]=p;
  document.querySelectorAll(`.bd-btn[data-read="${id}"],[data-dlbook="${id}"]`).forEach(e=>{
   if(e.classList.contains("bd-btn")){e.classList.toggle("ing",p!=null);if(p==null)e.style.removeProperty("--p");else{e.style.setProperty("--p",p+"%");const l=e.querySelector(".lb");if(l)l.textContent="Боргирӣ… "+p+"%"}}
   else if(p!=null){e.classList.add("ing");e.innerHTML="<small>"+p+"%</small>"}else e.classList.remove("ing")})}
-async function fetchBook(b){if(DLP[b.id]!=null)return false;setDLP(b.id,0);try{return await loadText(b,p=>setDLP(b.id,p))}finally{setDLP(b.id,null)}}
+async function fetchBook(b,anim){if(DLP[b.id]!=null)return false;setDLP(b.id,0);const fx=anim&&window.dlfx?dlfx.start(b):null;let ok=false;try{ok=await loadText(b,p=>{setDLP(b.id,p);fx&&fx.set(p)});return ok}finally{fx&&fx.end(ok);setDLP(b.id,null)}}
 async function loadText(b,onP){if(TX[b.id])return true;const key="https://kitob.local/"+bpath(b);
  try{let blob=null;const hit=await cacheGet(key);if(hit)blob=await hit.blob();
   if(!blob&&b.src){blob=await readAsset(b);await cachePut(key,new Response(blob))}
