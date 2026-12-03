@@ -946,21 +946,6 @@ html[data-perf="low"] .rt-hero::before{display:none}
 .b3d .f-front img{opacity:0;transition:opacity .35s ease}
 .b3d .f-front img.ld{opacity:1}
 @media (prefers-reduced-motion:reduce){.b3d .f-front img{transition:none}}
-/* чипи хурд дар миёнаи экран */
-.bknotice{position:fixed;left:50%;top:46%;z-index:200;width:max-content;max-width:min(78vw,300px);margin:0;transform:translate(-50%,-50%);border:0;text-align:left;display:flex;gap:10px;align-items:center;background:rgba(28,27,25,.94);color:#f2efe9;padding:10px 14px 10px 10px;border-radius:18px;font:600 13px/1.3 inherit;box-shadow:0 14px 36px -10px rgba(0,0,0,.55);animation:bknin .28s cubic-bezier(.2,.9,.3,1.2) both}
-.bknotice b{display:block;font-size:13px}.bknotice small{display:block;margin-top:2px;font-size:11px;font-weight:500;opacity:.65}
-.bkn-i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font:700 14px/1 Georgia,serif;font-style:italic}
-.bknotice.out{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:.25s}
-@keyframes bknin{from{opacity:0;transform:translate(-50%,-46%) scale(.9)}}
-/* титрҳо: матн аз поён ба боло мегузарад, дар канорҳо нарм нест мешавад */
-.bkcred{position:fixed;inset:0;z-index:300;background:rgba(10,10,9,.96);overflow:hidden;animation:bkcin .35s ease both}
-.bkc-w{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-.bkcred.out{opacity:0;transition:opacity .3s}
-.bkc-t{position:absolute;left:0;right:0;top:100%;margin:0 auto;max-width:480px;padding:0 28px;text-align:center;color:#f2efe9;font:500 21px/1.7 Georgia,serif;animation:bkcroll 22s linear forwards}
-.bkc-h{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:rgba(242,239,233,.45);font:500 12px/1 inherit;z-index:1}
-@keyframes bkcroll{to{transform:translateY(-175vh)}}
-@keyframes bkcin{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.bknotice,.bkcred{animation:none}.bkc-t{animation:none;top:50%;transform:translateY(-50%)}}
 /* «Боргирии китоб»: рӯйпӯши анимационӣ (ранги тира, мисли видеои намуна). Фақат transform/opacity/stroke — бе «ях задан». */
 .dlfx{position:fixed;inset:0;z-index:260;pointer-events:none;--dxc:#30a4ff;opacity:0;transition:opacity .25s}
 .dlfx.on{opacity:1}.dlfx.out{opacity:0;transition:opacity .4s}
@@ -3181,7 +3166,7 @@ const isTx=b=>!!(b&&bpath(b)&&TX[b.id]);
 const mkey=id=>{const b=bk(id);return isTx(b)?(S.rdCh[id]||0)*1e5+(S.pages[id]||0):(S.pages[id]||0)};
 function mlabel(id,k){return isTx(bk(id))?`Боби ${Math.floor(k/1e5)+1}, саҳифаи ${k%1e5+1}`:`Саҳифаи ${k+1}`}
 function goChap(id,ci,p){S.rdCh[id]=ci;S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()}
-function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0);try{bookNotice(id)}catch(_){}}
+function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0)}
 function openAudio(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="audio";
  if(!S.au||S.au.id!==id){if(S.au)S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};const sv=S.apos[id]||{ch:0,pos:0};S.au={id,ch:sv.ch,pos:sv.pos,playing:true,speed:S.au?S.au.speed:1,sleep:0,sleepSet:0}}else S.au.playing=true;
  if(S.view!=="audio")S.apPrev=S.view;S.sheet=null;S.view="audio";render();window.scrollTo(0,0)}
@@ -3266,30 +3251,6 @@ async function cvStore(){if(CVBUSY||!cvOK()||!navigator.onLine)return;CVBUSY=tru
     if(!want.has(p)){await c.delete(rq);if(CVU[p]){try{URL.revokeObjectURL(CVU[p])}catch(_){}delete CVU[p]}}}}
   cvSwap()}catch(_){}finally{CVBUSY=false}}
 cvLoad();
-/* Огоҳӣ ҳангоми кушодани китоб: чипи хурд дар миёнаи экран, 1,5 сония; ҳар ҷоро ламс кунед — нест мешавад;
-   худи чипро ламс кунед — матни пурра чун дар охири филм (титрҳо) мегузарад, ламси ҳар ҷо мепӯшад. Барои ҳар китоб як бор (дар ин дастгоҳ). */
-const BK_NOTICE="Дар китоб ҷо-ҷо хатои ҳарфӣ, ҷумла ё сохтор метавонад бошад: бубахшед. Корҳои техникӣ душвор аст ва вақт, қувват, маблағ ва китобҳои аслӣ мехоҳад. Агар хоҳед кумак кунед, ба мо дар Телеграм нависед (@kitobkhona_official) ва нусхаи аслии ин китобро ҳамчун PDF бо МАТНИ электронӣ (на расм) фиристед.";
-let BKN_T=0,BKN_OFF=null;
-const bknTr=s=>I18N&&I18N.tr?I18N.tr(s):s;
-function bkCredits(){
- const o=document.createElement("div");o.id="bkcred";o.className="bkcred";o.setAttribute("role","dialog");
- const t=document.createElement("p");t.className="bkc-t";t.textContent=bknTr(BK_NOTICE);const w=document.createElement("div");w.className="bkc-w";w.appendChild(t);o.appendChild(w);
- const h=document.createElement("small");h.className="bkc-h";h.textContent=bknTr("Барои пӯшидан ҳар ҷоро ламс кунед");o.appendChild(h);
- const close=()=>{if(!o.isConnected)return;o.classList.add("out");setTimeout(()=>o.remove(),300)};
- o.onclick=close;t.addEventListener("animationend",close);
- document.body.appendChild(o)}
-function bookNotice(id){
- S.nsn=S.nsn||{};if(S.nsn[id])return;S.nsn[id]=1;save();
- const old=document.getElementById("bknotice");if(old)old.remove();clearTimeout(BKN_T);if(BKN_OFF)BKN_OFF();
- const d=document.createElement("button");d.id="bknotice";d.type="button";d.className="bknotice";d.setAttribute("role","status");
- const i=document.createElement("span");i.className="bkn-i";i.textContent="i";
- const w=document.createElement("span"),b=document.createElement("b"),s=document.createElement("small");
- b.textContent=bknTr("Дар китоб хато шояд бошад");s.textContent=bknTr("Ламс кунед: бештар");w.append(b,s);d.append(i,w);
- const away=e=>{if(!d.contains(e.target))gone()};
- BKN_OFF=()=>{document.removeEventListener("pointerdown",away,true);clearTimeout(BKN_T);BKN_OFF=null};
- const gone=()=>{if(BKN_OFF)BKN_OFF();d.classList.add("out");setTimeout(()=>d.remove(),250)};
- d.onclick=()=>{if(BKN_OFF)BKN_OFF();d.remove();bkCredits()};
- document.body.appendChild(d);document.addEventListener("pointerdown",away,true);BKN_T=setTimeout(gone,1500)}
 /* ===== «Боргирии китоб»: анимацияи кадр-ба-кадр (пилюла → муқова меафтад → доира → 0–100% → тарканда → ✓ → «Захира шуд») =====
    Рӯйпӯш берун аз render() зиндагӣ мекунад: аз ин рӯ ҳангоми боргирӣ ҳеҷ чиз «намеях»-ад. Вақтҳо (мс) аз видеои намуна гирифта шудаанд.
    Истифода: const fx=dlfx.start(китоб); fx.set(0..100); fx.end(true|false). */
@@ -5297,7 +5258,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="9775ffc8a5";
+const WEB_H="ffbc854192";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};
