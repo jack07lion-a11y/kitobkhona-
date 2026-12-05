@@ -2,7 +2,7 @@ module.exports=async t=>{
  await t.open({view:'me'});
  const vis=()=>t.page.evaluate(()=>{if(!document.querySelector('[data-sheet="admhub"]'))return[];S.sheet='admhub';render();const r=[...document.querySelectorAll('.adm-tile b')].map(b=>b.textContent);S.sheet=null;render();return r});
  await t.page.evaluate(()=>{S.role='admin';render()});
- t.ok((await vis()).includes('Ёрдамчиён')&&(await vis()).length===11,'админ ҳамаро мебинад (11 тугма)');
+ t.ok((await vis()).includes('Ёрдамчиён')&&(await vis()).length===12,'админ ҳамаро мебинад (12 тугма)');
  await t.page.evaluate(()=>{S.role='subadmin';S.perms={maker:true,books:true,news:false};render()});
  const v=await vis();t.ok(v.includes('Омода кардани китоб')&&!v.includes('Хабар')&&!v.includes('Ёрдамчиён'),'ёрдамчӣ танҳо иҷозатдодаро мебинад');
  await t.page.evaluate(()=>{S.role='user';S.perms={};render()});
