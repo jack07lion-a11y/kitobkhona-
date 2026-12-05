@@ -33,6 +33,8 @@
 
 Нархҳои дар SQL гузошташуда **МУВАҚҚАТӢ ва ХОМӯШ**: 15 сомонӣ/моҳ, 120 сомонӣ/сол. Нақшаи «синов» (1 сомонӣ, 1 рӯз) фақат барои админ.
 
+**ИҶРО ШУД (5.12.2026, Claude бо Supabase-и пайваст):** `19-tolov.sql` дар базаи «Kitobkhona» гузошта шуд (ҷадвалҳо, RLS, ҳуқуқҳо санҷида шуд); Edge Functions `pay-create`, `pay-test-confirm` (JWT фурӯзон), `pay-webhook` (JWT хомӯш) ҷойгир шуданд. Санҷиш: хабари қалбакӣ → 401, роҳи test аз webhook → 400, бе JWT → 401. Боқӣ: қадами 4 (синови админ) ва бонк. Барнома баъди ПР ба main.
+
 ## Қадамҳои Ҷасурбек (тартиб)
 1. **Захира**: Supabase → Settings → Database → Backups.
 2. **SQL**: SQL Editor → `docs/pre-launch/supabase/19-tolov.sql` → Run. Баъд `20-sinov-tolov.sql` → Run (дар охир «ҲАМА ГУЗАШТ»).
