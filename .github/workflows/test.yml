@@ -19,8 +19,6 @@ jobs:
         run: |
           npm i --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
-      - name: "Санҷиши имзо ва маблағи пардохт"
-        run: node --experimental-strip-types tests/pay-crypto.test.mjs
       - name: "Санҷиши ҳар феатур"
         run: node tests/run.js
       - name: "Тафтиши фарогир (ҳамаи саҳифаҳо ва варақҳо)"
@@ -36,6 +34,17 @@ jobs:
           java -cp /tmp/rp tj.kitobkhona.app.RemindPlanTest
           javac -encoding UTF-8 -d /tmp/cg apk/src/src/tj/kitobkhona/app/Congrats.java tests/CongratsTest.java
           java -cp /tmp/cg tj.kitobkhona.app.CongratsTest
+
+  # Имзо ва маблағи пардохт (Edge Function-ҳо): Node 22 бе насб
+  pay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: "Санҷиши имзо ва маблағи пардохт"
+        run: node --experimental-strip-types tests/pay-crypto.test.mjs
 
   # SQL (docs/sql-*.sql) дар PostgreSQL-и вақтинчаи CI бо Supabase-тақлид; ба Supabase-и воқеӣ дахл надорад
   sql:
