@@ -32,8 +32,8 @@ h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spa
 .glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,var(--hue,#13a56d) 0,transparent 100%);opacity:.22;transition:background .5s;pointer-events:none}
 .lay{position:absolute;inset:-40px -200px;pointer-events:none}
 .lay svg{width:100%;height:100%}
-.it{position:absolute;left:50%;top:50%;width:170px;margin:-85px 0 0 -85px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity,filter;transform-style:preserve-3d}
-.orb{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 24px 40px -18px var(--b),inset 0 1px 0 #ffffff59,inset 0 -10px 24px #0000001f}
+.it{position:absolute;left:50%;top:50%;width:136px;margin:-68px 0 0 -68px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity,filter;transform-style:preserve-3d}
+.orb{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 24px 40px -18px var(--b),inset 0 1px 0 #ffffff59,inset 0 -10px 24px #0000001f}
 .orb:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #ffffff38}
 .orb:after{content:"";position:absolute;left:18%;top:9%;width:52%;height:30%;border-radius:50%;background:linear-gradient(#ffffff59,#fff0);filter:blur(2px)}
 .orb svg{width:70px;height:70px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
@@ -70,7 +70,7 @@ h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spa
 @media (prefers-reduced-motion:reduce){.hero,.enter{transition:none}}
 
 .stage[class*=s-] .orb:after{display:none}
-.stage[class*=s-] .orb svg.ph{width:76px;height:76px;stroke:none}
+.stage[class*=s-] .orb svg.ph{width:62px;height:62px;stroke:none}
 .dots i.on{background:var(--ink)}
 .s-med .glow{background:radial-gradient(closest-side,#c9a24a,transparent);opacity:.2}
 .s-med .orb{background:radial-gradient(circle closest-side,#1d222b 0 80%,#0e1116 81% 82%,transparent 83%),conic-gradient(from 200deg,#f7e7bb,#b98b3b,#f2d993,#7d5a1f,#ecd28d,#a97c30,#f7e7bb);box-shadow:0 26px 44px -20px #000000b0,0 2px 0 #fff3 inset}
@@ -89,8 +89,8 @@ h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spa
 .hero{background:var(--ink)!important;color:var(--bg)!important}.hero .ic{background:color-mix(in srgb,var(--bg) 14%,transparent)}.hero svg.ph{fill:var(--bg)!important}
 
 .halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transition:opacity .12s linear}
-.halo .b{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,#13a56d73,#13a56d29 45%,#13a56d00 100%);filter:blur(6px)}
-.halo .f{position:absolute;left:-95px;top:112px;width:190px;height:26px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a59,#0b6b4a00);filter:blur(4px)}
+.halo .b{position:absolute;left:-145px;top:-145px;width:290px;height:290px;border-radius:50%;background:radial-gradient(closest-side,#13a56d73,#13a56d29 45%,#13a56d00 100%);filter:blur(6px)}
+.halo .f{position:absolute;left:-76px;top:86px;width:152px;height:26px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a59,#0b6b4a00)}
 .s-mono .it.c .orb{box-shadow:0 0 0 3px var(--bg),0 0 0 1px #ffffff26 inset,0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
 .s-mono .it:not(.c) .orb{box-shadow:0 0 0 3px var(--bg),inset 0 0 0 1px light-dark(#00000000,#ffffff24),0 16px 30px -18px #00000080}
 </style>
@@ -148,8 +148,8 @@ const wrap=d=>{d=((d%L)+L)%L;return d>L/2?d-L:d};
 function place(){
  const W=stage.clientWidth;
  els.forEach((e,i)=>{const d=wrap(i-p),a=Math.abs(d);let t,o,f="none",z;
-  if(V==="arc"){const x=d*Math.min(118,W*.3)/(1+.16*a),y=Math.pow(a,1.5)*18,s=1/(1+.42*a);
-   t=`translate3d(${x}px,${y}px,0) scale(${s})`;o=Math.max(0,1-Math.max(0,a-2)*.8);f="none";z=100-Math.round(a*10)}
+  if(V==="arc"){const X=[0,118,190,232,262],SC=[1,.58,.34,.2,.12],Y=[0,8,24,40,54],lp=(T,q)=>{const j=Math.min(T.length-2,Math.floor(q)),f=Math.min(1,q-j);return T[j]+(T[j+1]-T[j])*f},kk=Math.min(1,W/390);
+   t=`translate3d(${Math.sign(d)*lp(X,a)*kk}px,${lp(Y,a)}px,0) scale(${lp(SC,a)})`;o=a>3.2?0:1;f="none";z=100-Math.round(a*10)}
   else if(V==="ring"){const r=d*2*Math.PI/L,cz=Math.cos(r),x=Math.sin(r)*Math.min(150,W*.38),y=-(1-cz)*46,s=.5+.5*(cz+1)/2;
    t=`translate3d(${x}px,${y}px,0) scale(${s})`;o=.3+.7*(cz+1)/2;f=cz<.9?`blur(${((1-cz)*1.4).toFixed(2)}px)`:"none";z=Math.round(cz*100)+100}
   else{const c=Math.max(-2.4,Math.min(2.4,d)),x=c*Math.min(120,W*.3)/(1+.25*Math.abs(c));
@@ -162,7 +162,7 @@ function info(c){const[,n,ds,a]=N[c];document.getElementById("nm").textContent=n
  document.documentElement.style.setProperty("--hue",a);dots.forEach((d,i)=>d.classList.toggle("on",i===c))}
 // Ларзиш ва садо: ҳар фане, ки аз марказ мегузарад, як «тик»
 let snd=false,ac=null,lt=0;const hpl=document.getElementById("hpl");
-function haptic(){try{if(navigator.vibrate&&navigator.vibrate(8))return}catch(_){}
+function haptic(){try{const A=window.KitobAndroid;if(A&&A.haptic){A.haptic(14);return}}catch(_){}try{if(navigator.vibrate&&navigator.vibrate(8))return}catch(_){}
  try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(_){}}
 function tick(){const now=performance.now();if(now-lt<28)return;lt=now;
  haptic();
@@ -172,21 +172,21 @@ function unlock(){try{if(!ac){const A=window.AudioContext||window.webkitAudioCon
 const R=document.documentElement;document.getElementById("thm").onclick=()=>{const d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark"};
 // Физика: кашидан, инерсия (мисли гардонак), охир дақиқ дар фан меистад
 let target=0,from=0,t0=0,tau=200;
-function glide(vel){const f=.0024,end=p+vel/f;target=Math.round(end);from=p;t0=performance.now();
- tau=Math.abs(vel)>1e-4?Math.max(140,Math.min(1100,Math.abs((target-p)/vel))):170;mode="glide";loop()}
+function glide(vel){const f=.0022,end=p+vel/f;target=Math.round(end);from=p;t0=performance.now();const dist=Math.abs(target-p);
+ tau=Math.abs(vel)>5e-5&&Math.sign(vel)===Math.sign(target-p)?Math.max(260,Math.min(1500,3*dist/Math.abs(vel))):Math.max(220,dist*520);mode="glide";loop()}
 function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(now=>{if(mode!=="glide")return;
- const k=Math.exp(-(now-t0)/tau);p=target-(target-from)*k;if(Math.abs(target-p)<.0015){p=target;mode=null;place();return}place();loop()})}
+ const u=Math.min(1,(now-t0)/tau),e=1-Math.pow(1-u,3);p=from+(target-from)*e;if(u>=1){p=target;mode=null;place();return}place();loop()})}
 const SP=()=>V==="ring"?Math.min(110,stage.clientWidth*.28):Math.min(118,stage.clientWidth*.3);
 let sx=0,lx=0,lt2=0,moved=0,vel=0,pid=null;
 stage.addEventListener("pointerdown",e=>{pid=e.pointerId;stage.setPointerCapture(pid);mode="drag";cancelAnimationFrame(raf);sx=lx=e.clientX;lt2=e.timeStamp;moved=0;vel=0});
 stage.addEventListener("pointermove",e=>{if(mode!=="drag"||e.pointerId!==pid)return;const dx=e.clientX-lx,dt=Math.max(1,e.timeStamp-lt2);
- p-=dx/SP();vel=.75*(-dx/SP()/dt)+.25*vel;lx=e.clientX;lt2=e.timeStamp;moved=Math.max(moved,Math.abs(e.clientX-sx));place()});
+ p-=dx/SP();vel=.6*(-dx/SP()/dt)+.4*vel;lx=e.clientX;lt2=e.timeStamp;moved=Math.max(moved,Math.abs(e.clientX-sx));place()});
 function up(e){if(mode!=="drag"||e.pointerId!==pid)return;mode=null;
  if(e.timeStamp-lt2>90)vel=0;
- if(moved<7){const it=e.target.closest&&e.target.closest(".it");if(it){const i=+it.dataset.i,d=wrap(i-p);if(Math.abs(d)<.5){enter(i);return}glideTo(p+d);return}}
+ if(moved<7){const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest&&el.closest(".it");if(it){const i=+it.dataset.i,d=wrap(i-p);if(Math.abs(d)<.5){enter(i);return}glideTo(p+d);return}}
  glide(vel)}
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
-function glideTo(x){target=Math.round(x);from=p;t0=performance.now();tau=150;mode="glide";loop()}
+function glideTo(x){target=Math.round(x);from=p;t0=performance.now();tau=320;mode="glide";loop()}
 stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight")glideTo(Math.round(p)+1);else if(e.key==="ArrowLeft")glideTo(Math.round(p)-1);else if(e.key==="Enter")enter(((Math.round(p)%L)+L)%L)});
 // Ворид шудан ба фан
 const en=document.getElementById("enter");
