@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ИФМ: чархи номинатсияҳо</title>
+<style>
+/* VOICE: ором ва дақиқ, мисли худи Китобхона.
+   IDEA: чархи фанҳо — гардонак (spinner), ки бо ангушт мечархад ва ҳар фан «тик» мекунад.
+   PICTURE: 8 доираи фан дар се қабати чуқурӣ; маркази чарх калон.
+   COLOUR/TYPE: фони кремии барнома, ранги ҳар фан аз худаш; Inter.
+   LAYOUT: сарлавҳа, чарх (асосӣ), номи фан, ишора. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e1,#131211);--card:light-dark(#ede4cf,#1f1d1b);--ink:light-dark(#2b2012,#f2efe9);--mut:light-dark(#8f7f66,#9a968f);--ln:light-dark(#e0d5bb,#2a2826);--g:#13a56d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.rb{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font-size:14px;font-weight:600;color:var(--mut)}
+.snd{margin-left:auto}
+.snd.off{opacity:.45}
+h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:6px 20px 0;color:var(--mut);font-size:15px;font-weight:500}
+.var{display:flex;gap:6px;margin:16px 20px 0;padding:4px;background:var(--card);border-radius:14px}
+.var button{flex:1;height:36px;border:0;border-radius:10px;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.var button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0000001f}
+.stage{position:relative;flex:1;min-height:300px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;perspective:900px;cursor:grab}
+.stage:active{cursor:grabbing}
+.glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,var(--hue,#13a56d) 0,transparent 100%);opacity:.22;transition:background .5s;pointer-events:none}
+.lay{position:absolute;inset:-40px -200px;pointer-events:none}
+.lay svg{width:100%;height:100%}
+.it{position:absolute;left:50%;top:50%;width:170px;margin:-85px 0 0 -85px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity,filter;transform-style:preserve-3d}
+.orb{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 24px 40px -18px var(--b),inset 0 1px 0 #ffffff59,inset 0 -10px 24px #0000001f}
+.orb:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #ffffff38}
+.orb:after{content:"";position:absolute;left:18%;top:9%;width:52%;height:30%;border-radius:50%;background:linear-gradient(#ffffff59,#fff0);filter:blur(2px)}
+.orb svg{width:70px;height:70px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.lb{display:none;margin-top:14px;font-size:15px;font-weight:700;text-align:center;line-height:1.2;width:170px;text-wrap:balance;transition:opacity .2s}
+.v-card .it{margin-top:-105px}
+.v-card .orb{border-radius:34px;width:160px;height:210px}
+.v-card .orb:before{border-radius:28px}
+.v-card .orb svg{margin-top:-30px}
+.v-card .lb{display:block;position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:132px;color:#fff;font-size:14px}
+.info{padding:0 20px;text-align:center;min-height:118px}
+.name{min-height:56px;display:flex;align-items:flex-end;justify-content:center;font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.desc{margin-top:4px;font-size:14px;color:var(--mut);font-weight:500;min-height:21px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--ln);transition:width .25s,background .25s}
+.dots i.on{width:20px;background:var(--hue,#13a56d)}
+.hint{margin-top:12px;font-size:13px;color:var(--mut)}
+.enter{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.enter.on{opacity:1;pointer-events:auto}
+.hero{margin:12px 20px 0;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));display:flex;gap:16px;align-items:center;transform:scale(.92);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+.enter.on .hero{transform:none}
+.hero .ic{width:68px;height:68px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;flex:none}
+.hero svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.015em}
+.hero span{font-size:13px;opacity:.85}
+.soon{margin:16px 20px 0;padding:18px;border-radius:22px;background:var(--card);font-size:15px;line-height:1.5}
+.soon b{display:block;margin-bottom:4px}
+.hp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+@media (prefers-reduced-motion:reduce){.hero,.enter{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><button class="rb" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">Озмун</span>
+  <button class="rb snd" id="snd" aria-label="Садо"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.500L12 5.500v13L7.500 14.500H4z"/><path d="M15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/></svg></button></div>
+ <h1>Илм фурӯғи маърифат</h1>
+ <div class="sub">8 номинатсияи озмуни ҷумҳуриявӣ</div>
+ <div class="var" role="tablist" aria-label="Намуди чарх">
+  <button data-v="arc" class="on">Камон</button><button data-v="ring">Чарх</button><button data-v="card">Кортҳо</button>
+ </div>
+ <div class="stage" id="stage" tabindex="0" aria-label="Номинатсияҳо: ба чап ва рост кашед">
+  <div class="glow" id="glow"></div>
+  <div class="lay" id="l1"></div><div class="lay" id="l2"></div><div class="lay" id="l3"></div>
+ </div>
+ <div class="info">
+  <div class="name" id="nm"></div><div class="desc" id="ds"></div>
+  <div class="dots" id="dots"></div>
+  <div class="hint">Барои ворид шудан ба фани миёна пахш кунед</div>
+ </div>
+ <div class="enter" id="enter">
+  <div class="top"><button class="rb" id="back" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">Илм фурӯғи маърифат</span></div>
+  <div class="hero" id="hero"></div>
+  <div class="soon" id="soon"></div>
+ </div>
+ <input type="checkbox" switch id="hpk" class="hp"><label for="hpk" id="hpl" class="hp"></label>
+</div>
+<script>
+{
+const IC={
+ math:'<path d="M5 7.500h14M9.200 7.500v10.500M14.600 7.500v8.200c0 1.600.800 2.300 2.200 2.300h1.200"/>',
+ phys:'<ellipse cx="12" cy="12" rx="9" ry="3.600"/><ellipse cx="12" cy="12" rx="9" ry="3.600" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.600" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.400" fill="currentColor"/>',
+ chem:'<path d="M9.500 3.500h5M10.500 3.500v5.200L5.300 17.600A1.900 1.900 0 007 20.500h10a1.900 1.900 0 001.700-2.900L13.500 8.700V3.500"/><path d="M7.600 14.200h8.800"/><circle cx="10.400" cy="17.300" r=".8" fill="currentColor"/><circle cx="13.800" cy="16.600" r=".6" fill="currentColor"/>',
+ bio:'<path d="M7 3c0 4.500 10 4.500 10 9s-10 4.500-10 9M17 3c0 4.500-10 4.500-10 9s10 4.500 10 9"/><path d="M8.600 5.600h6.800M8.600 18.400h6.800M10.300 8.600h3.400M10.300 15.400h3.400"/>',
+ geo:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.800 5.200 3.800 8.500s-1.200 6.100-3.800 8.500c-2.600-2.400-3.800-5.200-3.800-8.500S9.400 5.900 12 3.500zM5.200 7.500h13.600M5.200 16.500h13.600"/>',
+ it:'<rect x="6.500" y="6.500" width="11" height="11" rx="2"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/><path d="M9.500 3.500v3M14.500 3.500v3M9.500 17.500v3M14.500 17.500v3M3.500 9.500h3M3.500 14.500h3M17.500 9.500h3M17.500 14.500h3"/>',
+ ai:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M12 7.500l1.100 3.400 3.400 1.100-3.400 1.100L12 16.500l-1.100-3.400L7.500 12l3.400-1.100z" fill="currentColor" stroke="none"/>',
+ inv:'<path d="M9.300 17.500h5.400M10.200 20.500h3.600M12 3.500a6 6 0 00-3.600 10.800c.600.500 1 1.200 1 2v.200h5.200v-.200c0-.800.400-1.500 1-2A6 6 0 0012 3.500z"/><path d="M12.600 7.200l-1.800 3.300h2.400l-1.800 3.300"/>'
+};
+// Номинатсияҳо: Амри Президент № АП-950, 1.01.2026, Низомнома, банди 3 (тартиб ҳамон)
+const N=[
+ ["math","Математика","Арифметика, алгебра, геометрия","#5b7cff","#2e4bd6"],
+ ["phys","Физика ва астрономия","","#8c6cff","#5534cc"],
+ ["chem","Химия","","#22c3c9","#0b8a91"],
+ ["bio","Биология","Ботаника, зоология, анатомия","#ff7a95","#d63e66"],
+ ["geo","География","","#1fc184","#0b7a52"],
+ ["it","Технологияи иттилоотӣ","","#3fb2ff","#1673c9"],
+ ["ai","Зеҳни сунъӣ ва барномасозӣ","","#f06bb4","#c23a86"],
+ ["inv","Ихтироъкорӣ ва навоварӣ","","#ffc24a","#e08a00"]
+];
+const L=N.length,stage=document.getElementById("stage");
+const svg=(k,c="")=>`<svg viewBox="0 0 24 24"${c}>${IC[k]}</svg>`;
+stage.insertAdjacentHTML("beforeend",N.map(([k,n,,a,b],i)=>`<div class="it" data-i="${i}" style="--a:${a};--b:${b}"><div class="orb">${svg(k)}</div><div class="lb">${n}</div></div>`).join(""));
+const els=[...stage.querySelectorAll(".it")];
+document.getElementById("dots").innerHTML=N.map(()=>"<i></i>").join("");
+const dots=[...document.querySelectorAll("#dots i")];
+// Қабатҳои амиқ (параллакс)
+const ring=(n,r0,dr,o)=>`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">${Array.from({length:n},(_,i)=>`<ellipse cx="${400+i*9}" cy="${300-i*4}" rx="${r0+i*dr}" ry="${(r0+i*dr)*.62}" stroke-opacity="${o}"/>`).join("")}</svg>`;
+let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const dotl=(n,r,o)=>`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="currentColor">${Array.from({length:n},()=>`<circle cx="${(rnd()*800).toFixed(1)}" cy="${(rnd()*600).toFixed(1)}" r="${(r*(.5+rnd())).toFixed(2)}" opacity="${(o*(.4+rnd()*.6)).toFixed(2)}"/>`).join("")}</svg>`;
+const l1=document.getElementById("l1"),l2=document.getElementById("l2"),l3=document.getElementById("l3");
+l1.innerHTML=ring(14,60,26,.07);l2.innerHTML=dotl(70,1.6,.35);l3.innerHTML=dotl(26,2.6,.5);
+[l1,l2,l3].forEach(l=>l.style.color="var(--mut)");
+let V="arc",p=4,v=0,raf=0,mode=null,last=-1;
+const wrap=d=>{d=((d%L)+L)%L;return d>L/2?d-L:d};
+function place(){
+ const W=stage.clientWidth;
+ els.forEach((e,i)=>{const d=wrap(i-p),a=Math.abs(d);let t,o,f="none",z;
+  if(V==="arc"){const x=d*Math.min(118,W*.3)/(1+.16*a),y=Math.pow(a,1.5)*18,s=1/(1+.42*a);
+   t=`translate3d(${x}px,${y}px,0) scale(${s})`;o=Math.max(0,1-Math.max(0,a-2)*.8);f=a>.4?`blur(${((a-.4)*1.3).toFixed(2)}px)`:"none";z=100-Math.round(a*10)}
+  else if(V==="ring"){const r=d*2*Math.PI/L,cz=Math.cos(r),x=Math.sin(r)*Math.min(150,W*.38),y=-(1-cz)*46,s=.5+.5*(cz+1)/2;
+   t=`translate3d(${x}px,${y}px,0) scale(${s})`;o=.3+.7*(cz+1)/2;f=cz<.9?`blur(${((1-cz)*1.4).toFixed(2)}px)`:"none";z=Math.round(cz*100)+100}
+  else{const c=Math.max(-2.4,Math.min(2.4,d)),x=c*Math.min(120,W*.3)/(1+.25*Math.abs(c));
+   t=`translate3d(${x}px,0,${-a*130}px) rotateY(${-c*32}deg)`;o=Math.max(0,1-Math.max(0,a-1.8)*1.2);z=100-Math.round(a*10)}
+  e.style.transform=t;e.style.opacity=o.toFixed(3);e.style.filter=f;e.style.zIndex=z;
+  e.querySelector(".lb").style.opacity=V==="card"?1:Math.max(0,1-a*1.1).toFixed(2)});
+ l1.style.transform=`translateX(${-p*14}px)`;l2.style.transform=`translateX(${-p*34}px)`;l3.style.transform=`translateX(${-p*60}px)`;
+ const c=((Math.round(p)%L)+L)%L;if(c!==last){if(last>=0)tick();last=c;info(c)}}
+function info(c){const[,n,ds,a]=N[c];document.getElementById("nm").textContent=n;document.getElementById("ds").textContent=ds;
+ document.documentElement.style.setProperty("--hue",a);dots.forEach((d,i)=>d.classList.toggle("on",i===c))}
+// Ларзиш ва садо: ҳар фане, ки аз марказ мегузарад, як «тик»
+let ac=null,snd=true,lt=0;const hpl=document.getElementById("hpl");
+function tick(){const now=performance.now();if(now-lt<28)return;lt=now;
+ try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}
+ try{hpl.click()}catch(_){}
+ if(snd&&ac&&ac.state==="running"){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)}}
+function unlock(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}ac&&ac.state==="suspended"&&ac.resume()}catch(_){}}
+document.getElementById("snd").onclick=e=>{snd=!snd;e.currentTarget.classList.toggle("off",!snd);unlock()};
+// Физика: кашидан, инерсия (мисли гардонак), охир дақиқ дар фан меистад
+let target=0,from=0,t0=0,tau=200;
+function glide(vel){const f=.0024,end=p+vel/f;target=Math.round(end);from=p;t0=performance.now();
+ tau=Math.abs(vel)>1e-4?Math.max(140,Math.min(1100,Math.abs((target-p)/vel))):170;mode="glide";loop()}
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(now=>{if(mode!=="glide")return;
+ const k=Math.exp(-(now-t0)/tau);p=target-(target-from)*k;if(Math.abs(target-p)<.0015){p=target;mode=null;place();return}place();loop()})}
+const SP=()=>V==="ring"?Math.min(110,stage.clientWidth*.28):Math.min(118,stage.clientWidth*.3);
+let sx=0,lx=0,lt2=0,moved=0,vel=0,pid=null;
+stage.addEventListener("pointerdown",e=>{unlock();pid=e.pointerId;stage.setPointerCapture(pid);mode="drag";cancelAnimationFrame(raf);sx=lx=e.clientX;lt2=e.timeStamp;moved=0;vel=0});
+stage.addEventListener("pointermove",e=>{if(mode!=="drag"||e.pointerId!==pid)return;const dx=e.clientX-lx,dt=Math.max(1,e.timeStamp-lt2);
+ p-=dx/SP();vel=.75*(-dx/SP()/dt)+.25*vel;lx=e.clientX;lt2=e.timeStamp;moved=Math.max(moved,Math.abs(e.clientX-sx));place()});
+function up(e){if(mode!=="drag"||e.pointerId!==pid)return;mode=null;
+ if(e.timeStamp-lt2>90)vel=0;
+ if(moved<7){const it=e.target.closest&&e.target.closest(".it");if(it){const i=+it.dataset.i,d=wrap(i-p);if(Math.abs(d)<.5){enter(i);return}glideTo(p+d);return}}
+ glide(vel)}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+function glideTo(x){target=Math.round(x);from=p;t0=performance.now();tau=150;mode="glide";loop()}
+stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight")glideTo(Math.round(p)+1);else if(e.key==="ArrowLeft")glideTo(Math.round(p)-1);else if(e.key==="Enter")enter(((Math.round(p)%L)+L)%L)});
+// Ворид шудан ба фан
+const en=document.getElementById("enter");
+function enter(i){const[k,n,ds,a,b]=N[i];const h=document.getElementById("hero");h.style.setProperty("--a",a);h.style.setProperty("--b",b);
+ h.innerHTML=`<div class="ic">${svg(k)}</div><div><b>${n}</b><span>${ds||"Номинатсияи озмун"}</span></div>`;
+ document.getElementById("soon").innerHTML=k==="geo"?"<b>Муаллиф: Фатҳулло Шерали</b>Китобҳо ба зудӣ дар шакли аслӣ илова мешаванд.":"<b>Ба зудӣ</b>Китобҳо ва муаллифони ин номинатсия ҳоло омода мешаванд.";
+ en.classList.add("on")}
+document.getElementById("back").onclick=()=>en.classList.remove("on");
+document.querySelectorAll(".var button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".var button").forEach(x=>x.classList.toggle("on",x===b));V=b.dataset.v;stage.classList.toggle("v-card",V==="card");place()});
+new ResizeObserver(place).observe(stage);
+place();
+}
+</script>
+</body>
+</html>
