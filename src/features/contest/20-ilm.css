@@ -8,7 +8,7 @@
 .ifm-rb svg{width:20px;height:20px}
 .ifm-h{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
 .ifm-s{margin:6px 20px 0;color:var(--muted);font-size:15px;font-weight:500}
-.ifm-st{position:relative;flex:1;min-height:320px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;outline:none;
+.ifm-st{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;flex:1;min-height:320px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;outline:none;
  background:radial-gradient(70% 55% at 50% 50%,var(--ifh),transparent 75%)}
 .ifm-halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;will-change:opacity}
 .ifm-halo i:first-child{position:absolute;left:-145px;top:-145px;width:290px;height:290px;border-radius:50%;background:radial-gradient(closest-side,#13a56d6b,#13a56d24 50%,#13a56d00)}
