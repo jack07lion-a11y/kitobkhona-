@@ -32,7 +32,10 @@ function ifmInfo(c){const n=document.getElementById("ifmnm"),d=document.getEleme
 function ifmTick(){const now=performance.now();if(now-IW.lt<30)return;IW.lt=now;
  const A=window.KitobAndroid;if(A&&A.haptic){NATIVE.haptic(14);return}
  try{if(navigator.vibrate&&navigator.vibrate(12))return}catch(_){}
- try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(_){}}
+ ifmIos()}
+/* iPhone: Safari ларзиш намедиҳад; танҳо iOS 18+ ҳангоми гузариши «тумблер» (input switch). Тумблер дар DOM мемонад (на display:none) */
+let ifmSw=null;function ifmIos(){try{if(!ifmSw){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);l.setAttribute("aria-hidden","true");
+ l.style.cssText="position:fixed;left:-60px;top:0;width:40px;height:30px;opacity:.01;pointer-events:none;overflow:hidden";document.body.appendChild(l);ifmSw=l}ifmSw.click()}catch(_){}}
 /* Физика: кашидан бо ангушт, инерсия ва истодан дақиқ дар фан (бе ҷаҳиш) */
 /* Ҳаракат бо давомнокии маҳдуд: суръати аввал = суръати ангушт (бе ҷаҳиш), охир нарм (easeOutCubic) */
 function ifmGlide(vel){const f=.0022,end=IW.p+vel/f;IW.tg=Math.round(end);IW.fr=IW.p;IW.t0=performance.now();const dist=Math.abs(IW.tg-IW.p);
