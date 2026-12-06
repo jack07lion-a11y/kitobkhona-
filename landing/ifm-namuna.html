@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ИФМ: чархи номинатсияҳо</title>
+<style>
+/* VOICE: ором ва дақиқ, мисли худи Китобхона.
+   IDEA: чархи фанҳо — гардонак (spinner), ки бо ангушт мечархад ва ҳар фан «тик» мекунад.
+   PICTURE: 8 доираи фан дар се қабати чуқурӣ; маркази чарх калон.
+   COLOUR/TYPE: фони кремии барнома, ранги ҳар фан аз худаш; Inter.
+   LAYOUT: сарлавҳа, чарх (асосӣ), номи фан, ишора. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e1,#131211);--card:light-dark(#ede4cf,#1f1d1b);--ink:light-dark(#2b2012,#f2efe9);--mut:light-dark(#8f7f66,#9a968f);--ln:light-dark(#e0d5bb,#2a2826);--g:#13a56d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.rb{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.crumb{font-size:14px;font-weight:600;color:var(--mut)}
+.snd{margin-left:auto}
+.snd.off{opacity:.45}
+h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:6px 20px 0;color:var(--mut);font-size:15px;font-weight:500}
+.var{display:flex;gap:6px;margin:16px 20px 0;padding:4px;background:var(--card);border-radius:14px}
+.var button{flex:1;height:36px;border:0;border-radius:10px;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.var button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0000001f}
+.stage{background:radial-gradient(70% 55% at 50% 50%,light-dark(#fffaf0,#1d2621),transparent 75%);position:relative;flex:1;min-height:300px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;perspective:900px;cursor:grab}
+.stage:active{cursor:grabbing}
+.glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,var(--hue,#13a56d) 0,transparent 100%);opacity:.22;transition:background .5s;pointer-events:none}
+.lay{position:absolute;inset:-40px -200px;pointer-events:none}
+.lay svg{width:100%;height:100%}
+.it{position:absolute;left:50%;top:50%;width:136px;margin:-68px 0 0 -68px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity,filter;transform-style:preserve-3d}
+.orb{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 24px 40px -18px var(--b),inset 0 1px 0 #ffffff59,inset 0 -10px 24px #0000001f}
+.orb:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #ffffff38}
+.orb:after{content:"";position:absolute;left:18%;top:9%;width:52%;height:30%;border-radius:50%;background:linear-gradient(#ffffff59,#fff0);filter:blur(2px)}
+.orb svg{width:70px;height:70px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.orb img{width:108px;height:108px;position:relative;z-index:1;filter:drop-shadow(0 10px 12px #00000038);pointer-events:none}
+.orb svg.ph{width:84px;height:84px;fill:#fff;stroke:none}
+.s3d .orb{background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--a) 14%,#fff),color-mix(in srgb,var(--a) 42%,#fff) 70%,color-mix(in srgb,var(--b) 55%,#fff));box-shadow:0 26px 40px -20px var(--b),inset 0 2px 0 #fff,inset 0 -12px 28px color-mix(in srgb,var(--b) 25%,transparent)}
+:root[data-theme=dark] .s3d .orb{background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--a) 40%,#2a2826),color-mix(in srgb,var(--b) 45%,#1a1918) 75%);box-shadow:0 26px 40px -22px var(--b),inset 0 1px 0 #ffffff30}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .s3d .orb{background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--a) 40%,#2a2826),color-mix(in srgb,var(--b) 45%,#1a1918) 75%);box-shadow:0 26px 40px -22px var(--b),inset 0 1px 0 #ffffff30}}
+.lb{display:none;margin-top:14px;font-size:15px;font-weight:700;text-align:center;line-height:1.2;width:170px;text-wrap:balance;transition:opacity .2s}
+.v-card .it{margin-top:-105px}
+.v-card .orb{border-radius:34px;width:160px;height:210px}
+.v-card .orb:before{border-radius:28px}
+.v-card .orb svg{margin-top:-30px}
+.v-card .lb{display:block;position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:132px;color:#fff;font-size:14px}
+.info{padding:0 20px;text-align:center;min-height:118px}
+.name{min-height:56px;display:flex;align-items:flex-end;justify-content:center;font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.desc{margin-top:4px;font-size:14px;color:var(--mut);font-weight:500;min-height:21px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--ln);transition:width .25s,background .25s}
+.dots i.on{width:20px;background:var(--hue,#13a56d)}
+.hint{margin-top:12px;font-size:13px;color:var(--mut)}
+.enter{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.enter.on{opacity:1;pointer-events:auto}
+.hero{margin:12px 20px 0;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));display:flex;gap:16px;align-items:center;transform:scale(.92);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+.enter.on .hero{transform:none}
+.hero .ic{width:68px;height:68px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;flex:none}
+.hero svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero img{width:50px;height:50px}.hero svg.ph{fill:#fff;stroke:none;width:40px;height:40px}
+.hero b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.015em}
+.hero span{font-size:13px;opacity:.85}
+.soon{margin:16px 20px 0;padding:18px;border-radius:22px;background:var(--card);font-size:15px;line-height:1.5}
+.soon b{display:block;margin-bottom:4px}
+.hp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+@media (prefers-reduced-motion:reduce){.hero,.enter{transition:none}}
+
+.stage[class*=s-] .orb:after{display:none}
+.stage[class*=s-] .orb svg.ph{width:62px;height:62px;stroke:none}
+.dots i.on{background:var(--ink)}
+.s-med .glow{background:radial-gradient(closest-side,#c9a24a,transparent);opacity:.2}
+.s-med .orb{background:radial-gradient(circle closest-side,#1d222b 0 80%,#0e1116 81% 82%,transparent 83%),conic-gradient(from 200deg,#f7e7bb,#b98b3b,#f2d993,#7d5a1f,#ecd28d,#a97c30,#f7e7bb);box-shadow:0 26px 44px -20px #000000b0,0 2px 0 #fff3 inset}
+.s-med .orb:before{inset:22px;border:1px dashed #d9b46a59}
+.s-med .orb svg.ph{fill:#e3c27a;filter:drop-shadow(0 1px 0 #000)}
+.s-gls .glow{opacity:.08}
+.s-gls .orb{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 44px -26px #0000008c,inset 0 1px 0 light-dark(#fff,#ffffff2e),inset 0 0 0 1px light-dark(#ffffffb0,#ffffff1a)}
+.s-gls .orb:before{inset:10px;border:1px solid var(--ln)}
+.s-gls .orb svg.ph{fill:var(--ink)}
+.s-gls .it.c .orb svg.ph{fill:var(--g)}
+.s-mono .glow{background:radial-gradient(closest-side,#13a56d,transparent);opacity:.12}
+.s-mono .orb{background:light-dark(#3a2d1c,#55504a);box-shadow:0 0 0 3px var(--bg),0 20px 36px -22px light-dark(#3a2d1c,#000),inset 0 1px 0 light-dark(#ffffff1f,#ffffff2e),inset 0 0 0 1px light-dark(#00000000,#ffffff24)}
+.s-mono .orb:before{inset:8px;border:1px solid light-dark(#ffffff1c,#ffffff1f)}
+.s-mono .orb svg.ph{fill:light-dark(#f7f0e1,#f4f0e8)}
+.orb .gl{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1cc084,#0f9a64 70%,#0b7f52);opacity:0}
+.hero{background:var(--ink)!important;color:var(--bg)!important}.hero .ic{background:color-mix(in srgb,var(--bg) 14%,transparent)}.hero svg.ph{fill:var(--bg)!important}
+
+.halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transition:opacity .12s linear}
+.halo .b{position:absolute;left:-145px;top:-145px;width:290px;height:290px;border-radius:50%;background:radial-gradient(closest-side,#13a56d73,#13a56d29 45%,#13a56d00 100%);filter:blur(6px)}
+.halo .f{position:absolute;left:-76px;top:86px;width:152px;height:26px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a59,#0b6b4a00)}
+.s-mono .it.c .orb{box-shadow:0 0 0 3px var(--bg),0 0 0 1px #ffffff26 inset,0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
+.s-mono .it:not(.c) .orb{box-shadow:0 0 0 3px var(--bg),inset 0 0 0 1px light-dark(#00000000,#ffffff24),0 16px 30px -18px #00000080}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><button class="rb" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">Озмун</span>
+  <button class="rb snd" id="thm" aria-label="Мавзӯъ"><svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4a8 8 0 1010.500 10.500z"/></svg></button></div>
+ <h1>Илм фурӯғи маърифат</h1>
+ <div class="sub">8 номинатсияи озмуни ҷумҳуриявӣ</div>
+ <div class="stage" id="stage" tabindex="0" aria-label="Номинатсияҳо: ба чап ва рост кашед">
+  <div class="halo" id="halo"><i class="b"></i><i class="f"></i></div>
+ </div>
+ <div class="info">
+  <div class="name" id="nm"></div><div class="desc" id="ds"></div>
+  <div class="dots" id="dots"></div>
+  <div class="hint">Барои ворид шудан ба фани миёна пахш кунед</div>
+ </div>
+ <div class="enter" id="enter">
+  <div class="top"><button class="rb" id="back" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">Илм фурӯғи маърифат</span></div>
+  <div class="hero" id="hero"></div>
+  <div class="soon" id="soon"></div>
+ </div>
+ <input type="checkbox" switch id="hpk" class="hp"><label for="hpk" id="hpl" class="hp"></label>
+</div>
+<script>
+{
+const LT={"math": "<path d=\"M230,172a34,34,0,0,1-68,0V70H94V200a6,6,0,0,1-12,0V70H72a42,42,0,0,0-42,42,6,6,0,0,1-12,0A54.06,54.06,0,0,1,72,58H224a6,6,0,0,1,0,12H174V172a22,22,0,0,0,44,0,6,6,0,0,1,12,0Z\"/>", "phys": "<path d=\"M193.83,128a195.73,195.73,0,0,0,19.9-33.65c10.74-23.88,11-42.66.8-52.88s-29-9.94-52.88.8A195.73,195.73,0,0,0,128,62.17a195.73,195.73,0,0,0-33.65-19.9c-23.88-10.74-42.66-11-52.88-.8s-9.94,29,.8,52.88A195.73,195.73,0,0,0,62.17,128a195.73,195.73,0,0,0-19.9,33.65c-10.74,23.88-11,42.66-.8,52.88h0c5,5,12,7.47,20.63,7.47,9.1,0,20-2.76,32.25-8.27A195.73,195.73,0,0,0,128,193.83a195.73,195.73,0,0,0,33.65,19.9C173.9,219.24,184.8,222,193.9,222c8.64,0,15.65-2.49,20.63-7.47h0c10.23-10.22,9.94-29-.8-52.88A195.73,195.73,0,0,0,193.83,128ZM206,50c9.28,9.28,2.36,36.29-19.8,68a306.2,306.2,0,0,0-22.78-25.45A306.2,306.2,0,0,0,138,69.76C169.75,47.61,196.77,40.68,206,50Zm-27.19,78A289.17,289.17,0,0,1,155,155a289.17,289.17,0,0,1-27,23.88A289.17,289.17,0,0,1,101,155a290.62,290.62,0,0,1-23.88-27A297.06,297.06,0,0,1,128,77.14,290.74,290.74,0,0,1,155,101,289.17,289.17,0,0,1,178.85,128ZM50,50c2.68-2.69,6.84-4,12.17-4,13.11,0,33.3,8,55.87,23.81A302.94,302.94,0,0,0,92.54,92.54,306.2,306.2,0,0,0,69.76,118C47.6,86.25,40.68,59.24,50,50ZM50,206h0c-9.28-9.28-2.35-36.29,19.8-68a306.2,306.2,0,0,0,22.78,25.45A306.2,306.2,0,0,0,118,186.24C86.25,208.4,59.24,215.32,50,206ZM206,206c-9.28,9.28-36.29,2.35-68-19.81a304.26,304.26,0,0,0,25.45-22.77A306.2,306.2,0,0,0,186.24,138C208.4,169.75,215.32,196.76,206,206Zm-68-78a10,10,0,1,1-10-10A10,10,0,0,1,138,128Z\"/>", "chem": "<path d=\"M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z\"/>", "bio": "<path d=\"M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z\"/>", "geo": "<path d=\"M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,12a89.53,89.53,0,0,1,50,15.2V74a2,2,0,0,1-.48,1.31L155.35,101a2,2,0,0,1-1.25.68L122.63,106a2,2,0,0,1-1.44-.36l-.24-.16-19.7-12.89a14,14,0,0,0-19.71,3.64l-21,31.3a13.94,13.94,0,0,0-2.36,7.71L58,171.45a2,2,0,0,1-.9,1.66l-5,3.27A90,90,0,0,1,128,38ZM59.28,186.05l4.43-2.9A14,14,0,0,0,70,171.52l.21-36.23a2.05,2.05,0,0,1,.33-1.1l21-31.3a2,2,0,0,1,1.31-.86,2,2,0,0,1,1.52.35l.24.16,19.7,12.89a13.93,13.93,0,0,0,10,2.44l31.47-4.26a14,14,0,0,0,8.73-4.74l22.17-25.76A14,14,0,0,0,190,74V62.82a89.91,89.91,0,0,1,22.68,95.67l-18.4-16.82a14,14,0,0,0-14.82-2.6L149,151.73a14.11,14.11,0,0,0-8.48,10.89l-2.38,16.19a14,14,0,0,0,10.3,15.58L169.9,200a2.09,2.09,0,0,1,.91.53l4.18,4.18A89.86,89.86,0,0,1,59.28,186.05ZM184.9,197.68l-5.59-5.61a14,14,0,0,0-6.36-3.65l-21.46-5.63a2,2,0,0,1-1.47-2.23l2.39-16.19a2,2,0,0,1,1.21-1.56l30.45-12.66a2,2,0,0,1,2.12.37l21.36,19.54A90.79,90.79,0,0,1,184.9,197.68Z\"/>", "it": "<path d=\"M152,98H104a6,6,0,0,0-6,6v48a6,6,0,0,0,6,6h48a6,6,0,0,0,6-6V104A6,6,0,0,0,152,98Zm-6,48H110V110h36Zm86,0H214V110h18a6,6,0,0,0,0-12H214V56a14,14,0,0,0-14-14H158V24a6,6,0,0,0-12,0V42H110V24a6,6,0,0,0-12,0V42H56A14,14,0,0,0,42,56V98H24a6,6,0,0,0,0,12H42v36H24a6,6,0,0,0,0,12H42v42a14,14,0,0,0,14,14H98v18a6,6,0,0,0,12,0V214h36v18a6,6,0,0,0,12,0V214h42a14,14,0,0,0,14-14V158h18a6,6,0,0,0,0-12Zm-30,54a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H200a2,2,0,0,1,2,2Z\"/>", "ai": "<path d=\"M246,124a54.13,54.13,0,0,0-32-49.33V72a46,46,0,0,0-86-22.67A46,46,0,0,0,42,72v2.67a54,54,0,0,0,0,98.63V176a46,46,0,0,0,86,22.67A46,46,0,0,0,214,176v-2.7A54.07,54.07,0,0,0,246,124ZM88,210a34,34,0,0,1-34-32.94A53.67,53.67,0,0,0,64,178h8a6,6,0,0,0,0-12H64A42,42,0,0,1,50,84.39a6,6,0,0,0,4-5.66V72a34,34,0,0,1,68,0v73.05A45.89,45.89,0,0,0,88,130a6,6,0,0,0,0,12,34,34,0,0,1,0,68Zm104-44h-8a6,6,0,0,0,0,12h8a53.67,53.67,0,0,0,10-.94A34,34,0,1,1,168,142a6,6,0,0,0,0-12,45.89,45.89,0,0,0-34,15.05V72a34,34,0,0,1,68,0v6.73a6,6,0,0,0,4,5.66A42,42,0,0,1,192,166Zm14-54a6,6,0,0,1-6,6h-4a34,34,0,0,1-34-34V80a6,6,0,0,1,12,0v4a22,22,0,0,0,22,22h4A6,6,0,0,1,206,112ZM60,118H56a6,6,0,0,1,0-12h4A22,22,0,0,0,82,84V80a6,6,0,0,1,12,0v4A34,34,0,0,1,60,118Z\"/>", "inv": "<path d=\"M174,232a6,6,0,0,1-6,6H88a6,6,0,0,1,0-12h80A6,6,0,0,1,174,232Zm40-128a85.56,85.56,0,0,1-32.88,67.64A18.23,18.23,0,0,0,174,186v6a14,14,0,0,1-14,14H96a14,14,0,0,1-14-14v-6a18,18,0,0,0-7-14.23h0a85.59,85.59,0,0,1-33-67.25C41.74,57.91,79.39,19.12,125.93,18A86,86,0,0,1,214,104Zm-12,0a74,74,0,0,0-75.79-74C86.17,31,53.78,64.34,54,104.42a73.67,73.67,0,0,0,28.4,57.87A29.92,29.92,0,0,1,94,186v6a2,2,0,0,0,2,2h26V146.49L91.76,116.24a6,6,0,0,1,8.48-8.48L128,135.52l27.76-27.76a6,6,0,0,1,8.48,8.48L134,146.49V194h26a2,2,0,0,0,2-2v-6a30.18,30.18,0,0,1,11.7-23.78A73.59,73.59,0,0,0,202,104Z\"/>"};
+let IS="mono";
+// Номинатсияҳо: Амри Президент № АП-950, 1.01.2026, Низомнома, банди 3 (тартиб ҳамон)
+const N=[
+ ["math","Математика","Арифметика, алгебра, геометрия","#5b7cff","#2e4bd6"],
+ ["phys","Физика ва астрономия","","#8c6cff","#5534cc"],
+ ["chem","Химия","","#22c3c9","#0b8a91"],
+ ["bio","Биология","Ботаника, зоология, анатомия","#ff7a95","#d63e66"],
+ ["geo","География","","#1fc184","#0b7a52"],
+ ["it","Технологияи иттилоотӣ","","#3fb2ff","#1673c9"],
+ ["ai","Зеҳни сунъӣ ва барномасозӣ","","#f06bb4","#c23a86"],
+ ["inv","Ихтироъкорӣ ва навоварӣ","","#ffc24a","#e08a00"]
+];
+const L=N.length,stage=document.getElementById("stage");
+const svg=k=>`<svg viewBox="0 0 256 256" class="ph">${LT[k]}</svg>`;
+const draw=()=>els.forEach(e=>e.querySelector(".orb").innerHTML='<i class="gl"></i>'+svg(N[+e.dataset.i][0]));
+stage.insertAdjacentHTML("beforeend",N.map(([k,n,,a,b],i)=>`<div class="it" data-i="${i}" style="--a:${a};--b:${b}"><div class="orb"></div><div class="lb">${n}</div></div>`).join(""));
+const els=[...stage.querySelectorAll(".it")];draw();
+document.getElementById("dots").innerHTML=N.map(()=>"<i></i>").join("");
+const dots=[...document.querySelectorAll("#dots i")];
+// Қабатҳои амиқ (параллакс)
+const ring=(n,r0,dr,o)=>`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">${Array.from({length:n},(_,i)=>`<ellipse cx="${400+i*9}" cy="${300-i*4}" rx="${r0+i*dr}" ry="${(r0+i*dr)*.62}" stroke-opacity="${o}"/>`).join("")}</svg>`;
+let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const dotl=(n,r,o)=>`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="currentColor">${Array.from({length:n},()=>`<circle cx="${(rnd()*800).toFixed(1)}" cy="${(rnd()*600).toFixed(1)}" r="${(r*(.5+rnd())).toFixed(2)}" opacity="${(o*(.4+rnd()*.6)).toFixed(2)}"/>`).join("")}</svg>`;
+const halo=document.getElementById("halo");
+let V="arc",p=4,v=0,raf=0,mode=null,last=-1;
+const wrap=d=>{d=((d%L)+L)%L;return d>L/2?d-L:d};
+function place(){
+ const W=stage.clientWidth;
+ els.forEach((e,i)=>{const d=wrap(i-p),a=Math.abs(d);let t,o,f="none",z;
+  if(V==="arc"){const X=[0,118,190,232,262],SC=[1,.58,.34,.2,.12],Y=[0,8,24,40,54],lp=(T,q)=>{const j=Math.min(T.length-2,Math.floor(q)),f=Math.min(1,q-j);return T[j]+(T[j+1]-T[j])*f},kk=Math.min(1,W/390);
+   t=`translate3d(${Math.sign(d)*lp(X,a)*kk}px,${lp(Y,a)}px,0) scale(${lp(SC,a)})`;o=a>3.2?0:1;f="none";z=100-Math.round(a*10)}
+  else if(V==="ring"){const r=d*2*Math.PI/L,cz=Math.cos(r),x=Math.sin(r)*Math.min(150,W*.38),y=-(1-cz)*46,s=.5+.5*(cz+1)/2;
+   t=`translate3d(${x}px,${y}px,0) scale(${s})`;o=.3+.7*(cz+1)/2;f=cz<.9?`blur(${((1-cz)*1.4).toFixed(2)}px)`:"none";z=Math.round(cz*100)+100}
+  else{const c=Math.max(-2.4,Math.min(2.4,d)),x=c*Math.min(120,W*.3)/(1+.25*Math.abs(c));
+   t=`translate3d(${x}px,0,${-a*130}px) rotateY(${-c*32}deg)`;o=Math.max(0,1-Math.max(0,a-1.8)*1.2);z=100-Math.round(a*10)}
+  e.classList.toggle("c",a<.5);const g=e.querySelector(".gl");if(g)g.style.opacity=Math.max(0,1-a*1.4).toFixed(3);e.style.transform=t;e.style.opacity=o.toFixed(3);e.style.filter=f;e.style.zIndex=z;
+  e.querySelector(".lb").style.opacity=V==="card"?1:Math.max(0,1-a*1.1).toFixed(2)});
+ const fr=Math.abs(p-Math.round(p)),on=Math.max(0,1-fr*2.2);halo.style.opacity=on.toFixed(3);halo.style.transform=`scale(${(.85+.15*on).toFixed(3)})`;
+ const c=((Math.round(p)%L)+L)%L;if(c!==last){if(last>=0)tick();last=c;info(c)}}
+function info(c){const[,n,ds,a]=N[c];document.getElementById("nm").textContent=n;document.getElementById("ds").textContent=ds;
+ document.documentElement.style.setProperty("--hue",a);dots.forEach((d,i)=>d.classList.toggle("on",i===c))}
+// Ларзиш ва садо: ҳар фане, ки аз марказ мегузарад, як «тик»
+let snd=false,ac=null,lt=0;const hpl=document.getElementById("hpl");
+function haptic(){try{const A=window.KitobAndroid;if(A&&A.haptic){A.haptic(14);return}}catch(_){}try{if(navigator.vibrate&&navigator.vibrate(8))return}catch(_){}
+ try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(_){}}
+function tick(){const now=performance.now();if(now-lt<28)return;lt=now;
+ haptic();
+ if(snd&&ac&&ac.state==="running"){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)}}
+function unlock(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}ac&&ac.state==="suspended"&&ac.resume()}catch(_){}}
+const R=document.documentElement;document.getElementById("thm").onclick=()=>{const d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark"};
+// Физика: кашидан, инерсия (мисли гардонак), охир дақиқ дар фан меистад
+let target=0,from=0,t0=0,tau=200;
+function glide(vel){const f=.0022,end=p+vel/f;target=Math.round(end);from=p;t0=performance.now();const dist=Math.abs(target-p);
+ tau=Math.abs(vel)>5e-5&&Math.sign(vel)===Math.sign(target-p)?Math.max(260,Math.min(1500,3*dist/Math.abs(vel))):Math.max(220,dist*520);mode="glide";loop()}
+function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(now=>{if(mode!=="glide")return;
+ const u=Math.min(1,(now-t0)/tau),e=1-Math.pow(1-u,3);p=from+(target-from)*e;if(u>=1){p=target;mode=null;place();return}place();loop()})}
+const SP=()=>V==="ring"?Math.min(110,stage.clientWidth*.28):Math.min(118,stage.clientWidth*.3);
+let sx=0,lx=0,lt2=0,moved=0,vel=0,pid=null;
+stage.addEventListener("pointerdown",e=>{pid=e.pointerId;stage.setPointerCapture(pid);mode="drag";cancelAnimationFrame(raf);sx=lx=e.clientX;lt2=e.timeStamp;moved=0;vel=0});
+stage.addEventListener("pointermove",e=>{if(mode!=="drag"||e.pointerId!==pid)return;const dx=e.clientX-lx,dt=Math.max(1,e.timeStamp-lt2);
+ p-=dx/SP();vel=.6*(-dx/SP()/dt)+.4*vel;lx=e.clientX;lt2=e.timeStamp;moved=Math.max(moved,Math.abs(e.clientX-sx));place()});
+function up(e){if(mode!=="drag"||e.pointerId!==pid)return;mode=null;
+ if(e.timeStamp-lt2>90)vel=0;
+ if(moved<7){const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest&&el.closest(".it");if(it){const i=+it.dataset.i,d=wrap(i-p);if(Math.abs(d)<.5){enter(i);return}glideTo(p+d);return}}
+ glide(vel)}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+function glideTo(x){target=Math.round(x);from=p;t0=performance.now();tau=320;mode="glide";loop()}
+stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight")glideTo(Math.round(p)+1);else if(e.key==="ArrowLeft")glideTo(Math.round(p)-1);else if(e.key==="Enter")enter(((Math.round(p)%L)+L)%L)});
+// Ворид шудан ба фан
+const en=document.getElementById("enter");
+function enter(i){const[k,n,ds,a,b]=N[i];const h=document.getElementById("hero");h.style.setProperty("--a",a);h.style.setProperty("--b",b);
+ h.innerHTML=`<div class="ic">${svg(k)}</div><div><b>${n}</b><span>${ds||"Номинатсияи озмун"}</span></div>`;
+ document.getElementById("soon").innerHTML=k==="geo"?"<b>Муаллиф: Фатҳулло Шерали</b>Китобҳо ба зудӣ дар шакли аслӣ илова мешаванд.":"<b>Ба зудӣ</b>Китобҳо ва муаллифони ин номинатсия ҳоло омода мешаванд.";
+ en.classList.add("on")}
+document.getElementById("back").onclick=()=>en.classList.remove("on");
+document.querySelectorAll(".var button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".var button").forEach(x=>x.classList.toggle("on",x===b));IS=b.dataset.s;stage.className="stage s-"+IS;draw()});
+stage.className="stage s-mono";
+new ResizeObserver(place).observe(stage);
+place();
+}
+</script>
+</body>
+</html>

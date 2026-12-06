@@ -1028,6 +1028,39 @@ html[data-perf="low"] .rt-hero::before{display:none}
 .qt-fm .on i{background:#13a56d;border-color:#13a56d}
 .qt-go{display:flex;align-items:center;justify-content:center;gap:10px}
 .qt-go .ico{width:22px;height:22px}
+/* ИФМ: чархи номинатсияҳо */
+:root{--ifo:#3a2d1c;--ifi:#f7f0e1;--ifh:#fffaf0}
+:root[data-theme="dark"]{--ifo:#55504a;--ifi:#f4f0e8;--ifh:#1d2621}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--ifo:#55504a;--ifi:#f4f0e8;--ifh:#1d2621}}
+.ifm{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.ifm-top{display:flex;align-items:center;gap:12px;padding:16px 20px 0;font-size:14px;font-weight:600;color:var(--muted)}
+.ifm-rb{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ifm-rb svg{width:20px;height:20px}
+.ifm-h{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.ifm-s{margin:6px 20px 0;color:var(--muted);font-size:15px;font-weight:500}
+.ifm-st{position:relative;flex:1;min-height:320px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;outline:none;
+ background:radial-gradient(70% 55% at 50% 50%,var(--ifh),transparent 75%)}
+.ifm-halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;will-change:opacity}
+.ifm-halo i:first-child{position:absolute;left:-145px;top:-145px;width:290px;height:290px;border-radius:50%;background:radial-gradient(closest-side,#13a56d6b,#13a56d24 50%,#13a56d00)}
+.ifm-halo i:last-child{position:absolute;left:-76px;top:86px;width:152px;height:22px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a52,#0b6b4a00)}
+.ifm-it{position:absolute;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;will-change:transform;backface-visibility:hidden}
+.ifm-orb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--ifo);
+ box-shadow:0 0 0 3px var(--bg),0 16px 30px -18px #00000080,inset 0 1px 0 #ffffff26}
+.ifm-orb:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #ffffff1f}
+.ifm-gl{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1cc084,#0f9a64 70%,#0b7f52);opacity:0;box-shadow:0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
+.ifm-orb svg{width:62px;height:62px;fill:var(--ifi);position:relative;z-index:1}
+.ifm-info{padding:0 20px 24px;text-align:center}
+.ifm-nm{min-height:56px;display:flex;align-items:flex-end;justify-content:center;font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.ifm-ds{margin-top:4px;font-size:14px;color:var(--muted);font-weight:500;min-height:21px}
+.ifm-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.ifm-dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s,background .25s}
+.ifm-dots i.on{width:20px;background:var(--ink)}
+.ifm-hint{margin-top:12px;font-size:13px;color:var(--muted)}
+.ifm-hero{margin:16px 20px 0;border-radius:28px;padding:22px;background:var(--ink);color:var(--bg);display:flex;gap:16px;align-items:center}
+.ifm-hi{width:68px;height:68px;border-radius:50%;background:#13a56d;display:grid;place-items:center;flex:none}
+.ifm-hi svg{width:38px;height:38px;fill:#fff}
+.ifm-hero b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.015em}.ifm-hero span{font-size:13px;opacity:.75}
+.ifm-soon{margin:16px 20px 0;padding:18px;border-radius:22px;background:var(--card);font-size:15px;line-height:1.5}.ifm-soon b{display:block;margin-bottom:4px}
 /* Асосӣ: тугмаҳои жанр, корти «Нав», нишони НАВ дар муқова */
 .hchips{margin-top:2px}
 .chip .cnt{margin-left:8px;background:#f4b73c;color:#3a2700;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px;vertical-align:middle}
@@ -2832,7 +2865,7 @@ function ring(done,goal){const r=19,C=2*Math.PI*r;return `<div class="ringmini">
  if((S.view==="audio"&&!(S.au&&bk(S.au.id)))||(S.view==="read"&&!bk(S.rdId))||(S.view==="book"&&!bk(S.bookId)))S.view="home";
  const v=S.view;
  app.innerHTML=(v==="read"?reader(): v==="audio"?player(): v==="book"?detail(): v==="login"?login(): v==="home"?home(): v==="lib"?lib(): v==="me"?me():
-  v==="goal"?goal(): v==="rating"?ratingView(): comm())+sheetHTML();
+  v==="goal"?goal(): v==="rating"?ratingView(): v==="ifm"?ifmView(): comm())+sheetHTML();
  if(fq){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
  bind();
  syncTabs();
@@ -2864,7 +2897,7 @@ function bind(){
  if(S.sheet==="admrel"&&!S._rl){S._rl=1;loadRelAdmin()}
  Object.keys(DLP).forEach(k=>setDLP(+k,DLP[k]));
  const $$=(s,f)=>app.querySelectorAll(s).forEach(f);
- bindFeedbackQuick($$);bindAdmin($$);bindSusp($$);bindStaffDel($$);bindPlayer($$);bindReader($$);bindBackup($$);bindLibrary($$);bindAccount($$);bindUpdate($$);bindNotifications($$);bindI18n($$);bindPremium($$);bindCategory($$);bindPrivacy($$);bindRating($$);bindAdminDeleted($$); // тугмаҳои ҳар феатур: функсияи bindXxx($$) дар папкаи феатури худ
+ bindFeedbackQuick($$);bindAdmin($$);bindSusp($$);bindStaffDel($$);bindPlayer($$);bindReader($$);bindBackup($$);bindLibrary($$);bindAccount($$);bindUpdate($$);bindNotifications($$);bindI18n($$);bindPremium($$);bindCategory($$);bindPrivacy($$);bindRating($$);bindAdminDeleted($$);bindIfm($$); // тугмаҳои ҳар феатур: функсияи bindXxx($$) дар папкаи феатури худ
  $$("[data-go]",b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-toast]",b=>b.onclick=()=>toast(b.dataset.toast));
  $$("[data-book]",b=>b.onclick=()=>openDetail(+b.dataset.book));
@@ -3810,7 +3843,64 @@ function cxEditOn(){if(cxEd||S.role!=="admin")return;cxEd=true;if(!["home","lib"
 function cxSet(k,o){S.cxPos=S.cxPos||{};const g=cxGeo();CXF.goal.forEach(([kk],i)=>{if(!S.cxPos[kk])S.cxPos[kk]=cxOff(i,g)});S.cxPos[k]=o;save();cxPlace();cxSync&&cxSync()}
 function cxEditOff(){cxEd=false;cxSync=null;document.documentElement.classList.remove("cx-editing");cxEl.classList.remove("edit");const g=cxEl.querySelector(".cx-grid");g&&g.remove();const p=document.getElementById("cxp");p&&p.remove();
  cxEl.querySelectorAll(".cx-b").forEach(b=>{b.onpointerdown=b.onpointermove=b.onpointerup=b.onpointercancel=null});cxClose();try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}
-function cxPick(k){cxClose();if(k==="edit")setTimeout(cxEditOn,70);else if(k==="rating")openRating();else if(k==="goal"){if(S.view!=="goal")go("goal")}else toast(FEAT("contest")?"Ин саҳифа ҳоло омода мешавад":"Ба зудӣ кушода мешавад")}/* ---- Асосӣ: қисмҳои тақсимшуда (Ҳама / Барои шумо / Нав / жанр) ---- */
+function cxPick(k){cxClose();if(k==="edit")setTimeout(cxEditOn,70);else if(k==="rating")openRating();else if(k==="goal"){if(S.view!=="goal")go("goal")}else if(k==="ifm"&&ifmCan()){IW.in=null;go("ifm")}else toast(FEAT("contest")?"Ин саҳифа ҳоло омода мешавад":"Ба зудӣ кушода мешавад")}/* ---------- ИФМ: чархи 8 номинатсия (Озмун → ИФМ). Танҳо админ ва ёрдамчӣ, то кушодани «Озмун» ---------- */
+// Номинатсияҳо: Амри Президент № АП-950, 1.01.2026, Низомнома, банди 3 (тартиб ҳамон). docs/ilm.md
+const IFM_IC={"math": "<path d=\"M230,172a34,34,0,0,1-68,0V70H94V200a6,6,0,0,1-12,0V70H72a42,42,0,0,0-42,42,6,6,0,0,1-12,0A54.06,54.06,0,0,1,72,58H224a6,6,0,0,1,0,12H174V172a22,22,0,0,0,44,0,6,6,0,0,1,12,0Z\"/>", "phys": "<path d=\"M193.83,128a195.73,195.73,0,0,0,19.9-33.65c10.74-23.88,11-42.66.8-52.88s-29-9.94-52.88.8A195.73,195.73,0,0,0,128,62.17a195.73,195.73,0,0,0-33.65-19.9c-23.88-10.74-42.66-11-52.88-.8s-9.94,29,.8,52.88A195.73,195.73,0,0,0,62.17,128a195.73,195.73,0,0,0-19.9,33.65c-10.74,23.88-11,42.66-.8,52.88h0c5,5,12,7.47,20.63,7.47,9.1,0,20-2.76,32.25-8.27A195.73,195.73,0,0,0,128,193.83a195.73,195.73,0,0,0,33.65,19.9C173.9,219.24,184.8,222,193.9,222c8.64,0,15.65-2.49,20.63-7.47h0c10.23-10.22,9.94-29-.8-52.88A195.73,195.73,0,0,0,193.83,128ZM206,50c9.28,9.28,2.36,36.29-19.8,68a306.2,306.2,0,0,0-22.78-25.45A306.2,306.2,0,0,0,138,69.76C169.75,47.61,196.77,40.68,206,50Zm-27.19,78A289.17,289.17,0,0,1,155,155a289.17,289.17,0,0,1-27,23.88A289.17,289.17,0,0,1,101,155a290.62,290.62,0,0,1-23.88-27A297.06,297.06,0,0,1,128,77.14,290.74,290.74,0,0,1,155,101,289.17,289.17,0,0,1,178.85,128ZM50,50c2.68-2.69,6.84-4,12.17-4,13.11,0,33.3,8,55.87,23.81A302.94,302.94,0,0,0,92.54,92.54,306.2,306.2,0,0,0,69.76,118C47.6,86.25,40.68,59.24,50,50ZM50,206h0c-9.28-9.28-2.35-36.29,19.8-68a306.2,306.2,0,0,0,22.78,25.45A306.2,306.2,0,0,0,118,186.24C86.25,208.4,59.24,215.32,50,206ZM206,206c-9.28,9.28-36.29,2.35-68-19.81a304.26,304.26,0,0,0,25.45-22.77A306.2,306.2,0,0,0,186.24,138C208.4,169.75,215.32,196.76,206,206Zm-68-78a10,10,0,1,1-10-10A10,10,0,0,1,138,128Z\"/>", "chem": "<path d=\"M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z\"/>", "bio": "<path d=\"M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z\"/>", "geo": "<path d=\"M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,12a89.53,89.53,0,0,1,50,15.2V74a2,2,0,0,1-.48,1.31L155.35,101a2,2,0,0,1-1.25.68L122.63,106a2,2,0,0,1-1.44-.36l-.24-.16-19.7-12.89a14,14,0,0,0-19.71,3.64l-21,31.3a13.94,13.94,0,0,0-2.36,7.71L58,171.45a2,2,0,0,1-.9,1.66l-5,3.27A90,90,0,0,1,128,38ZM59.28,186.05l4.43-2.9A14,14,0,0,0,70,171.52l.21-36.23a2.05,2.05,0,0,1,.33-1.1l21-31.3a2,2,0,0,1,1.31-.86,2,2,0,0,1,1.52.35l.24.16,19.7,12.89a13.93,13.93,0,0,0,10,2.44l31.47-4.26a14,14,0,0,0,8.73-4.74l22.17-25.76A14,14,0,0,0,190,74V62.82a89.91,89.91,0,0,1,22.68,95.67l-18.4-16.82a14,14,0,0,0-14.82-2.6L149,151.73a14.11,14.11,0,0,0-8.48,10.89l-2.38,16.19a14,14,0,0,0,10.3,15.58L169.9,200a2.09,2.09,0,0,1,.91.53l4.18,4.18A89.86,89.86,0,0,1,59.28,186.05ZM184.9,197.68l-5.59-5.61a14,14,0,0,0-6.36-3.65l-21.46-5.63a2,2,0,0,1-1.47-2.23l2.39-16.19a2,2,0,0,1,1.21-1.56l30.45-12.66a2,2,0,0,1,2.12.37l21.36,19.54A90.79,90.79,0,0,1,184.9,197.68Z\"/>", "it": "<path d=\"M152,98H104a6,6,0,0,0-6,6v48a6,6,0,0,0,6,6h48a6,6,0,0,0,6-6V104A6,6,0,0,0,152,98Zm-6,48H110V110h36Zm86,0H214V110h18a6,6,0,0,0,0-12H214V56a14,14,0,0,0-14-14H158V24a6,6,0,0,0-12,0V42H110V24a6,6,0,0,0-12,0V42H56A14,14,0,0,0,42,56V98H24a6,6,0,0,0,0,12H42v36H24a6,6,0,0,0,0,12H42v42a14,14,0,0,0,14,14H98v18a6,6,0,0,0,12,0V214h36v18a6,6,0,0,0,12,0V214h42a14,14,0,0,0,14-14V158h18a6,6,0,0,0,0-12Zm-30,54a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H200a2,2,0,0,1,2,2Z\"/>", "ai": "<path d=\"M246,124a54.13,54.13,0,0,0-32-49.33V72a46,46,0,0,0-86-22.67A46,46,0,0,0,42,72v2.67a54,54,0,0,0,0,98.63V176a46,46,0,0,0,86,22.67A46,46,0,0,0,214,176v-2.7A54.07,54.07,0,0,0,246,124ZM88,210a34,34,0,0,1-34-32.94A53.67,53.67,0,0,0,64,178h8a6,6,0,0,0,0-12H64A42,42,0,0,1,50,84.39a6,6,0,0,0,4-5.66V72a34,34,0,0,1,68,0v73.05A45.89,45.89,0,0,0,88,130a6,6,0,0,0,0,12,34,34,0,0,1,0,68Zm104-44h-8a6,6,0,0,0,0,12h8a53.67,53.67,0,0,0,10-.94A34,34,0,1,1,168,142a6,6,0,0,0,0-12,45.89,45.89,0,0,0-34,15.05V72a34,34,0,0,1,68,0v6.73a6,6,0,0,0,4,5.66A42,42,0,0,1,192,166Zm14-54a6,6,0,0,1-6,6h-4a34,34,0,0,1-34-34V80a6,6,0,0,1,12,0v4a22,22,0,0,0,22,22h4A6,6,0,0,1,206,112ZM60,118H56a6,6,0,0,1,0-12h4A22,22,0,0,0,82,84V80a6,6,0,0,1,12,0v4A34,34,0,0,1,60,118Z\"/>", "inv": "<path d=\"M174,232a6,6,0,0,1-6,6H88a6,6,0,0,1,0-12h80A6,6,0,0,1,174,232Zm40-128a85.56,85.56,0,0,1-32.88,67.64A18.23,18.23,0,0,0,174,186v6a14,14,0,0,1-14,14H96a14,14,0,0,1-14-14v-6a18,18,0,0,0-7-14.23h0a85.59,85.59,0,0,1-33-67.25C41.74,57.91,79.39,19.12,125.93,18A86,86,0,0,1,214,104Zm-12,0a74,74,0,0,0-75.79-74C86.17,31,53.78,64.34,54,104.42a73.67,73.67,0,0,0,28.4,57.87A29.92,29.92,0,0,1,94,186v6a2,2,0,0,0,2,2h26V146.49L91.76,116.24a6,6,0,0,1,8.48-8.48L128,135.52l27.76-27.76a6,6,0,0,1,8.48,8.48L134,146.49V194h26a2,2,0,0,0,2-2v-6a30.18,30.18,0,0,1,11.7-23.78A73.59,73.59,0,0,0,202,104Z\"/>"};
+const IFM=[["math","Математика","Арифметика, алгебра, геометрия"],["phys","Физика ва астрономия",""],["chem","Химия",""],["bio","Биология","Ботаника, зоология, анатомия"],
+ ["geo","География",""],["it","Технологияи иттилоотӣ",""],["ai","Зеҳни сунъӣ ва барномасозӣ",""],["inv","Ихтироъкорӣ ва навоварӣ",""]];
+const ifmCan=()=>S.role==="admin"||S.role==="subadmin"||FEAT("contest");
+const ifmIc=k=>`<svg viewBox="0 0 256 256" aria-hidden="true">${IFM_IC[k]}</svg>`;
+let IW={p:4,v:0,raf:0,mode:null,last:-1,lt:0,tg:0,fr:0,t0:0,tau:200,samp:[],pid:null,sx:0,moved:0,in:null};
+function ifmView(){const sub=IW.in!=null?IFM[IW.in]:null;
+ if(sub)return `<section class="ifm ifm-in"><div class="ifm-top"><button class="ifm-rb" data-ifmout aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><span>Илм фурӯғи маърифат</span></div>
+  <div class="ifm-hero"><div class="ifm-hi">${ifmIc(sub[0])}</div><div><b>${sub[1]}</b><span>${sub[2]||"Номинатсияи озмун"}</span></div></div>
+  <div class="ifm-soon">${sub[0]==="geo"?"<b>Муаллиф: Фатҳулло Шерали</b>Китобҳо ба зудӣ дар шакли аслӣ илова мешаванд.":"<b>Ба зудӣ</b>Китобҳо ва муаллифони ин номинатсия ҳоло омода мешаванд."}</div></section>`;
+ return `<section class="ifm"><div class="ifm-top"><button class="ifm-rb" data-go="goal" aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><span>Озмун</span></div>
+ <h1 class="ifm-h">Илм фурӯғи маърифат</h1><div class="ifm-s">8 номинатсияи озмуни ҷумҳуриявӣ</div>
+ <div class="ifm-st" id="ifmst" tabindex="0" aria-label="Номинатсияҳо: ба чап ва рост кашед"><div class="ifm-halo" id="ifmhalo"><i></i><i></i></div>
+ ${IFM.map(([k],i)=>`<div class="ifm-it" data-i="${i}"><div class="ifm-orb"><i class="ifm-gl"></i>${ifmIc(k)}</div></div>`).join("")}</div>
+ <div class="ifm-info"><div class="ifm-nm" id="ifmnm"></div><div class="ifm-ds" id="ifmds"></div><div class="ifm-dots">${IFM.map(()=>"<i></i>").join("")}</div>
+ <div class="ifm-hint">Барои ворид шудан ба фани миёна пахш кунед</div></div></section>`}
+/* Ҷойгиршавӣ: ҷадвали собит — доираҳо ҳеҷ гоҳ ба ҳам намерасанд (масофа ≥ радиус₁+радиус₂+фосила) */
+const IFM_X=[0,118,190,232,262],IFM_S=[1,.58,.34,.2,.12],IFM_Y=[0,8,24,40,54];
+const ifmLerp=(T,a)=>{const i=Math.min(T.length-2,Math.floor(a)),f=Math.min(1,a-i);return T[i]+(T[i+1]-T[i])*f};
+const ifmWrap=d=>{const L=IFM.length;d=((d%L)+L)%L;return d>L/2?d-L:d};
+function ifmPlace(){const st=document.getElementById("ifmst");if(!st)return;const k=Math.min(1,st.clientWidth/390);
+ st.querySelectorAll(".ifm-it").forEach(e=>{const d=ifmWrap(+e.dataset.i-IW.p),a=Math.abs(d),x=Math.sign(d)*ifmLerp(IFM_X,a)*k,y=ifmLerp(IFM_Y,a),s=ifmLerp(IFM_S,a);
+  e.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;e.style.opacity=a>3.2?0:1;e.style.zIndex=100-Math.round(a*10);
+  e.firstChild.firstChild.style.opacity=Math.max(0,1-a*1.4).toFixed(3)});
+ const fr=Math.abs(IW.p-Math.round(IW.p)),on=Math.max(0,1-fr*2.2),h=document.getElementById("ifmhalo");if(h){h.style.opacity=on.toFixed(3)}
+ const c=((Math.round(IW.p)%IFM.length)+IFM.length)%IFM.length;if(c!==IW.last){if(IW.last>=0)ifmTick();IW.last=c;ifmInfo(c)}}
+function ifmInfo(c){const n=document.getElementById("ifmnm"),d=document.getElementById("ifmds");if(n)n.textContent=IFM[c][1];if(d)d.textContent=IFM[c][2];
+ document.querySelectorAll(".ifm-dots i").forEach((x,i)=>x.classList.toggle("on",i===c))}
+/* Ларзиш: Android — NATIVE.haptic (дар APK — моторҳои телефон), iPhone (iOS 18+) — «тумблер» */
+function ifmTick(){const now=performance.now();if(now-IW.lt<30)return;IW.lt=now;
+ const A=window.KitobAndroid;if(A&&A.haptic){NATIVE.haptic(14);return}
+ try{if(navigator.vibrate&&navigator.vibrate(12))return}catch(_){}
+ try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(_){}}
+/* Физика: кашидан бо ангушт, инерсия ва истодан дақиқ дар фан (бе ҷаҳиш) */
+/* Ҳаракат бо давомнокии маҳдуд: суръати аввал = суръати ангушт (бе ҷаҳиш), охир нарм (easeOutCubic) */
+function ifmGlide(vel){const f=.0022,end=IW.p+vel/f;IW.tg=Math.round(end);IW.fr=IW.p;IW.t0=performance.now();const dist=Math.abs(IW.tg-IW.p);
+ IW.tau=Math.abs(vel)>5e-5&&Math.sign(vel)===Math.sign(IW.tg-IW.p)?Math.max(260,Math.min(1500,3*dist/Math.abs(vel))):Math.max(220,dist*520);IW.mode="glide";ifmLoop()}
+function ifmLoop(){cancelAnimationFrame(IW.raf);IW.raf=requestAnimationFrame(now=>{if(IW.mode!=="glide")return;if(!document.getElementById("ifmst")){IW.mode=null;return}
+ const u=Math.min(1,(now-IW.t0)/IW.tau),e=1-Math.pow(1-u,3);IW.p=IW.fr+(IW.tg-IW.fr)*e;if(u>=1){IW.p=IW.tg;IW.mode=null;ifmPlace();return}ifmPlace();ifmLoop()})}
+const ifmSP=()=>{const st=document.getElementById("ifmst");return 124*Math.min(1,(st?st.clientWidth:390)/390)};
+function ifmTo(x){IW.tg=Math.round(x);IW.fr=IW.p;IW.t0=performance.now();IW.tau=320;IW.mode="glide";ifmLoop()}
+function ifmVel(){const s=IW.samp;if(s.length<2)return 0;const a=s[0],b=s[s.length-1],dt=b[0]-a[0];return dt>0?(b[1]-a[1])/dt:0}
+function bindIfm($$){if(S.view!=="ifm")return;
+ $$("[data-ifmout]",b=>b.onclick=()=>{IW.in=null;render()});
+ const st=document.getElementById("ifmst");if(!st)return;
+ st.onpointerdown=e=>{IW.pid=e.pointerId;try{st.setPointerCapture(IW.pid)}catch(_){}IW.mode="drag";cancelAnimationFrame(IW.raf);IW.sx=IW.lx=e.clientX;IW.moved=0;IW.samp=[[e.timeStamp,IW.p]]};
+ st.onpointermove=e=>{if(IW.mode!=="drag"||e.pointerId!==IW.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs.length?evs:[e]){IW.p-=(ev.clientX-IW.lx)/ifmSP();IW.lx=ev.clientX;IW.samp.push([ev.timeStamp,IW.p])}
+  const t=e.timeStamp;while(IW.samp.length>2&&t-IW.samp[0][0]>90)IW.samp.shift();IW.moved=Math.max(IW.moved,Math.abs(e.clientX-IW.sx));ifmPlace()};
+ const up=e=>{if(IW.mode!=="drag"||e.pointerId!==IW.pid)return;IW.mode=null;let v=ifmVel();if(e.timeStamp-IW.samp[IW.samp.length-1][0]>80)v=0;
+  if(IW.moved<8){const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest&&el.closest(".ifm-it");if(it){const i=+it.dataset.i,d=ifmWrap(i-IW.p);if(Math.abs(d)<.5){IW.in=i;render();return}ifmTo(IW.p+d);return}}
+  ifmGlide(v)};
+ st.onpointerup=up;st.onpointercancel=up;
+ st.onkeydown=e=>{if(e.key==="ArrowRight")ifmTo(Math.round(IW.p)+1);else if(e.key==="ArrowLeft")ifmTo(Math.round(IW.p)-1);else if(e.key==="Enter"){IW.in=((Math.round(IW.p)%8)+8)%8;render()}};
+ IW.last=-1;IW.p=Math.round(IW.p);ifmPlace()}
+/* ---- Асосӣ: қисмҳои тақсимшуда (Ҳама / Барои шумо / Нав / жанр) ---- */
 const bookN=b=>{let h=book(b);if(!isNewB(b))return h;h=h.replace('class="book"','class="book isnew"');const k=h.lastIndexOf("</button>");return h.slice(0,k)+'<span class="nw">НАВ</span>'+h.slice(k)};
 function homeChips(){
  const hf=S.hf||"all",nn=unseenNew().length,gs=GENRES.filter(g=>BOOKS.some(x=>x.c===g[0]));
@@ -5252,7 +5342,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="fb9bb87e5d";
+const WEB_H="70744f9bb3";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};
