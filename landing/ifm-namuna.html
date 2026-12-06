@@ -27,7 +27,7 @@ h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spa
 .var{display:flex;gap:6px;margin:16px 20px 0;padding:4px;background:var(--card);border-radius:14px}
 .var button{flex:1;height:36px;border:0;border-radius:10px;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .var button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0000001f}
-.stage{position:relative;flex:1;min-height:300px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;perspective:900px;cursor:grab}
+.stage{background:radial-gradient(70% 55% at 50% 50%,light-dark(#fffaf0,#1d2621),transparent 75%);position:relative;flex:1;min-height:300px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;perspective:900px;cursor:grab}
 .stage:active{cursor:grabbing}
 .glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,var(--hue,#13a56d) 0,transparent 100%);opacity:.22;transition:background .5s;pointer-events:none}
 .lay{position:absolute;inset:-40px -200px;pointer-events:none}
@@ -82,23 +82,23 @@ h1{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spa
 .s-gls .orb svg.ph{fill:var(--ink)}
 .s-gls .it.c .orb svg.ph{fill:var(--g)}
 .s-mono .glow{background:radial-gradient(closest-side,#13a56d,transparent);opacity:.12}
-.s-mono .orb{background:light-dark(#2b2012,#2e2c29);box-shadow:0 24px 44px -24px #000000a0}
-.s-mono .orb:before{inset:8px;border:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
-.s-mono .orb svg.ph{fill:light-dark(#f7f0e1,#ece7de)}
+.s-mono .orb{background:light-dark(#3a2d1c,#55504a);box-shadow:0 0 0 3px var(--bg),0 20px 36px -22px light-dark(#3a2d1c,#000),inset 0 1px 0 light-dark(#ffffff1f,#ffffff2e),inset 0 0 0 1px light-dark(#00000000,#ffffff24)}
+.s-mono .orb:before{inset:8px;border:1px solid light-dark(#ffffff1c,#ffffff1f)}
+.s-mono .orb svg.ph{fill:light-dark(#f7f0e1,#f4f0e8)}
 .orb .gl{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1cc084,#0f9a64 70%,#0b7f52);opacity:0}
 .hero{background:var(--ink)!important;color:var(--bg)!important}.hero .ic{background:color-mix(in srgb,var(--bg) 14%,transparent)}.hero svg.ph{fill:var(--bg)!important}
 
 .halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transition:opacity .12s linear}
 .halo .b{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,#13a56d73,#13a56d29 45%,#13a56d00 100%);filter:blur(6px)}
 .halo .f{position:absolute;left:-95px;top:112px;width:190px;height:26px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a59,#0b6b4a00);filter:blur(4px)}
-.s-mono .it.c .orb{box-shadow:0 0 0 1px #ffffff26 inset,0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
-.s-mono .it:not(.c) .orb{box-shadow:0 16px 30px -18px #00000080}
+.s-mono .it.c .orb{box-shadow:0 0 0 3px var(--bg),0 0 0 1px #ffffff26 inset,0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
+.s-mono .it:not(.c) .orb{box-shadow:0 0 0 3px var(--bg),inset 0 0 0 1px light-dark(#00000000,#ffffff24),0 16px 30px -18px #00000080}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top"><button class="rb" aria-label="Бозгашт"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">Озмун</span>
-  <button class="rb snd" id="snd" aria-label="Садо"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.500L12 5.500v13L7.500 14.500H4z"/><path d="M15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/></svg></button></div>
+  <button class="rb snd" id="thm" aria-label="Мавзӯъ"><svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4a8 8 0 1010.500 10.500z"/></svg></button></div>
  <h1>Илм фурӯғи маърифат</h1>
  <div class="sub">8 номинатсияи озмуни ҷумҳуриявӣ</div>
  <div class="stage" id="stage" tabindex="0" aria-label="Номинатсияҳо: ба чап ва рост кашед">
@@ -161,7 +161,7 @@ function place(){
 function info(c){const[,n,ds,a]=N[c];document.getElementById("nm").textContent=n;document.getElementById("ds").textContent=ds;
  document.documentElement.style.setProperty("--hue",a);dots.forEach((d,i)=>d.classList.toggle("on",i===c))}
 // Ларзиш ва садо: ҳар фане, ки аз марказ мегузарад, як «тик»
-let ac=null,snd=true,lt=0;const hpl=document.getElementById("hpl");
+let snd=false,ac=null,lt=0;const hpl=document.getElementById("hpl");
 function haptic(){try{if(navigator.vibrate&&navigator.vibrate(8))return}catch(_){}
  try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(_){}}
 function tick(){const now=performance.now();if(now-lt<28)return;lt=now;
@@ -169,7 +169,7 @@ function tick(){const now=performance.now();if(now-lt<28)return;lt=now;
  if(snd&&ac&&ac.state==="running"){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)}}
 function unlock(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}ac&&ac.state==="suspended"&&ac.resume()}catch(_){}}
-document.getElementById("snd").onclick=e=>{snd=!snd;e.currentTarget.classList.toggle("off",!snd);unlock()};
+const R=document.documentElement;document.getElementById("thm").onclick=()=>{const d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark"};
 // Физика: кашидан, инерсия (мисли гардонак), охир дақиқ дар фан меистад
 let target=0,from=0,t0=0,tau=200;
 function glide(vel){const f=.0024,end=p+vel/f;target=Math.round(end);from=p;t0=performance.now();
@@ -178,7 +178,7 @@ function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(now=>{if(mod
  const k=Math.exp(-(now-t0)/tau);p=target-(target-from)*k;if(Math.abs(target-p)<.0015){p=target;mode=null;place();return}place();loop()})}
 const SP=()=>V==="ring"?Math.min(110,stage.clientWidth*.28):Math.min(118,stage.clientWidth*.3);
 let sx=0,lx=0,lt2=0,moved=0,vel=0,pid=null;
-stage.addEventListener("pointerdown",e=>{unlock();pid=e.pointerId;stage.setPointerCapture(pid);mode="drag";cancelAnimationFrame(raf);sx=lx=e.clientX;lt2=e.timeStamp;moved=0;vel=0});
+stage.addEventListener("pointerdown",e=>{pid=e.pointerId;stage.setPointerCapture(pid);mode="drag";cancelAnimationFrame(raf);sx=lx=e.clientX;lt2=e.timeStamp;moved=0;vel=0});
 stage.addEventListener("pointermove",e=>{if(mode!=="drag"||e.pointerId!==pid)return;const dx=e.clientX-lx,dt=Math.max(1,e.timeStamp-lt2);
  p-=dx/SP();vel=.75*(-dx/SP()/dt)+.25*vel;lx=e.clientX;lt2=e.timeStamp;moved=Math.max(moved,Math.abs(e.clientX-sx));place()});
 function up(e){if(mode!=="drag"||e.pointerId!==pid)return;mode=null;
