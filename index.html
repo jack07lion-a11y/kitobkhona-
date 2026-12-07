@@ -2525,7 +2525,9 @@ function bindMake(){if(S.sheet!=="admmake")return;const d=MKS,$=id=>document.get
 ["Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд", "Оплата не прошла. Деньги с вашего счёта не списаны", "Toʻlov amalga oshmadi. Hisobingizdan pul yechilmadi", "The payment failed. No money was taken from your account"],
 ["Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад", "Время оплаты истекло. Если деньги списаны, Премиум включится автоматически", "Toʻlov muddati tugadi. Agar pul yechilgan boʻlsa, Premium oʻzi yoqiladi", "The payment time ran out. If money was taken, Premium will turn on automatically"],
 ["Пардохт қабул шуд, вале барои санҷиш монд. Бо мо тамос гиред: Телеграм @kitobkhona_official", "Платёж принят, но оставлен на проверку. Свяжитесь с нами: Телеграм @kitobkhona_official", "Toʻlov qabul qilindi, lekin tekshiruvga qoldi. Biz bilan bogʻlaning: Telegram @kitobkhona_official", "The payment was received but is held for review. Contact us: Telegram @kitobkhona_official"],
-["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"]
+["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"],
+["Бо ҳуқуқи админ кушода аст. Корбарон «Бо Премиум хондан» мебинанд.", "Открыто по правам админа. Пользователи видят «Читать с Премиум».", "Admin huquqi bilan ochiq. Foydalanuvchilar «Premium bilan oʻqish» ni koʻradi.", "Open because you are an admin. Users see “Read with Premium”."],
+["Намоиши корбар", "Вид пользователя", "Foydalanuvchi koʻrinishi", "User view"]
 ]
 </script>
 <script>
@@ -2707,7 +2709,7 @@ let S={view:"login",step:"email",email:"",uname:"",uid:"",chip:"all",q:"",ptab:0
 const FEAT=k=>!!(S.flags&&S.flags.feat&&S.flags.feat[k]===true);
 const FEATS=[["audio","Аудиокитоб","Плеер (ҳоло намуна аст)"],["buy","Харид / обуна","Тугмаи обуна ва нарх"],["contest","Озмун: ИФМ, Фурӯғ, Баҳс","Саҳифаҳои озмун"],["coin","Тавозуни хирад","Нишондиҳандаи танга"],["rank","Рейтинг ва мақом","Ҷойи шумо дар Озмун"],["social","Баҳо ва фикри корбарон","Рейтинг ва шарҳ дар китоб"],["ai","Ёрдамчии китоб (АИ)","Савол додан аз рӯи китоб"],["quiz","Санҷиши донишҳо","Озмуни санҷишӣ"],["teacher","Кабинети муаллим","Гурӯҳ ва топшириқ"]];
 const app=document.getElementById("app");
-try{const o=JSON.parse(localStorage.getItem("kitob10")||"null");if(o){Object.assign(S,o);S.upd=null;S.rt=null;S.updSt="";S.updP=0;S.staff=null;S.sheet=null;S.loading=false;if(S.au)S.au.playing=false}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("kitob10")||"null");if(o){Object.assign(S,o);S.upd=null;S.asUser=false;S.rt=null;S.updSt="";S.updP=0;S.staff=null;S.sheet=null;S.loading=false;if(S.au)S.au.playing=false}}catch(e){}
 if(["read","audio","book"].includes(S.view))S.view="home";S.au=null;if(!S.rdCh)S.rdCh={};if(!S.rdFr)S.rdFr={};if(!S.lib)S.lib={q:[],d:[],c:[]};if(!S.flags)S.flags={premium:false};if(!S.pref.v2){S.pref.fs=16;S.pref.v2=1}S.pref.fs=Math.max(13,Math.min(28,Math.round((S.pref.fs-13)/3)*3+13));S.rdUI=false;if(Array.isArray(S.bkCache))S.bkCache.forEach(b=>{if(b&&b.id&&!BOOKS.some(x=>x.id===b.id))BOOKS.push(b)});BOOKS.forEach(mkAud);S.premium=!!(S.pu&&S.pu>Date.now());if(!S.pref.lh)S.pref.lh=1.6;
 /* Вақти тағйири токчаҳо ва хатчӯбҳо (барои ҳалли ихтилоф дар синхронизатсия, docs/sql-holat.sql) */
 const hasAny=o=>{try{const j=JSON.stringify(o);return !!j&&!/^(\{\}|\[\]|null|\{"q":\[\],"d":\[\],"c":\[\]\})$/.test(j)}catch(_){return false}};
@@ -3139,6 +3141,7 @@ function detail(){
   <div class="pad bd-body">
    <div class="bd-stats">${FEAT("social")?`<div><small>Рейтинг</small><b><span style="color:#f2a93b">${FILL(I.star)}</span>—</b></div>`:""}<div><small>Давомнокӣ</small><b><span style="color:#3aa0d8">${P(I.clock,2)}</span>${b.audio?"—":"Матн"}</b></div>${FEAT("social")?`<div><small>Мехонанд</small><b><span style="color:var(--orange)">${P('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4 3.200-6 6.500-6s5.900 2 6.500 6M16 4.500a3.500 3.500 0 010 7M18 14c2 .7 3.300 2.700 3.500 6"/>',2)}</span>0</b></div>`:""}</div>
    <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b)?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
+   ${PREM()&&b.prem&&!locked(b)&&canPerm("books")?`<p class="hint">Бо ҳуқуқи админ кушода аст. Корбарон «Бо Премиум хондан» мебинанд.</p>`:""}
    <div class="bd-q"><button class="${S.lib.q.includes(b.id)?"on":""}" data-qtog="${b.id}">${P(I.list,2)}${S.lib.q.includes(b.id)?"Дар навбат":"Ба навбат гузоштан"}</button><button class="${isDone(b.id)?"on":""}" data-dtog="${b.id}">${P(I.flag,2)}${isDone(b.id)?"Хонда шуд":"Хонда шуд гуфтан"}</button></div>
    <p class="bd-desc">${escH(DESC[b.id]||b.desc||"")}</p>
    <div class="sec"><h2 class="bd-h">Батафсил</h2>
@@ -4485,7 +4488,8 @@ function bindPrivacy($$){
  $$("[data-ext]",b=>b.onclick=()=>NATIVE.openUrl(b.dataset.ext))}
 const FREE_PAGES=3,FREE_SEC=60;
 const PREM=()=>!!(S.flags&&S.flags.premium===true);
-const locked=b=>!!(PREM()&&b&&b.prem&&!S.premium&&!(typeof canPerm==="function"&&canPerm("books")));
+/* S.asUser — «Намоиши корбар» (админ мебинад, ки корбар чӣ мебинад; дар оғоз хомӯш) */
+const locked=b=>!!(PREM()&&b&&b.prem&&(S.asUser||(!S.premium&&!(typeof canPerm==="function"&&canPerm("books")))));
 
 /* муштаракии корбар аз сервер (profiles.premium_until, docs/sql-himoya.sql); хато (интернет нест) → қимати пештара мемонад */
 async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;return}
@@ -4607,10 +4611,12 @@ SHEETS.admpay=X=>{
  const rows=PAD.list?(PAD.list.length?PAD.list.map(x=>`<div class="nrow"><div class="ntx"><b>${somStr(x.amount)} · ${escH(x.provider)}</b><small>${PAD_ST[x.status]||x.status} · ${new Date(x.created_at).toLocaleString()} · ${escH(String(x.user_id).slice(0,8))}${x.note?" · "+escH(x.note):""}</small></div>${x.status==="paid"?`<button class="pill" data-payrefund="${escH(x.id)}">Бекор кардан</button>`:""}</div>`).join(""):`<p class="hint">Пардохт ҳоло нест.</p>`):"";
  return `<div class="sh-head"><b class="sh-t">Пардохтҳо</b>${X}</div>${err}${sum}
  <p class="set-note">Пардохт танҳо баъди хабари бонк тасдиқ мешавад. «Санҷиш лозим» — маблағ мувофиқ нест ё корбар нест: дастӣ ҳал кунед. «Бекор кардан» Премиуми ҳамон пардохтро бармегардонад; пулро худи бонк медиҳад.</p>
+ <div class="nrow"><div class="ntx"><b>Намоиши корбар</b><small>Китобҳои пуллик барои шумо низ баста мешаванд (то баромадан аз барнома)</small></div><button class="swt${S.asUser?" on":""}" data-asuser role="switch" aria-label="Намоиши корбар"></button></div>
  ${sets}<p class="set-cap">Пардохтҳои охирин</p>${rows}`};
 function bindPayAdm($$){
  if(S.sheet!=="admpay"){PAD.loaded=false;return}
  if(!PAD.loaded){PAD.loaded=true;loadPayAdm()}
+ $$("[data-asuser]",b=>b.onclick=()=>{S.asUser=!S.asUser;toast(S.asUser?"Намоиши корбар фурӯзон":"Намоиши корбар хомӯш");render()});
  $$("[data-paytog]",b=>b.onclick=async()=>{const[k,code]=b.dataset.paytog.split(":"),on=!b.classList.contains("on");b.disabled=true;
   try{const c=await sbLoad();const{data,error}=await c.rpc("admin_pay_toggle",{p_kind:k,p_code:code,p_on:on});if(error||data!=="ok")throw 0;toast(on?"Кушода шуд":"Пӯшида шуд");PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
   catch(_){b.disabled=false;toast("Нашуд. Иҷозат ё интернетро санҷед")}});
@@ -5348,7 +5354,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="fba6c473ab";
+const WEB_H="7446eac8c0";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};

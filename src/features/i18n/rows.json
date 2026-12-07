@@ -944,5 +944,7 @@
 ["Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд", "Оплата не прошла. Деньги с вашего счёта не списаны", "Toʻlov amalga oshmadi. Hisobingizdan pul yechilmadi", "The payment failed. No money was taken from your account"],
 ["Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад", "Время оплаты истекло. Если деньги списаны, Премиум включится автоматически", "Toʻlov muddati tugadi. Agar pul yechilgan boʻlsa, Premium oʻzi yoqiladi", "The payment time ran out. If money was taken, Premium will turn on automatically"],
 ["Пардохт қабул шуд, вале барои санҷиш монд. Бо мо тамос гиред: Телеграм @kitobkhona_official", "Платёж принят, но оставлен на проверку. Свяжитесь с нами: Телеграм @kitobkhona_official", "Toʻlov qabul qilindi, lekin tekshiruvga qoldi. Biz bilan bogʻlaning: Telegram @kitobkhona_official", "The payment was received but is held for review. Contact us: Telegram @kitobkhona_official"],
-["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"]
+["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"],
+["Бо ҳуқуқи админ кушода аст. Корбарон «Бо Премиум хондан» мебинанд.", "Открыто по правам админа. Пользователи видят «Читать с Премиум».", "Admin huquqi bilan ochiq. Foydalanuvchilar «Premium bilan oʻqish» ni koʻradi.", "Open because you are an admin. Users see “Read with Premium”."],
+["Намоиши корбар", "Вид пользователя", "Foydalanuvchi koʻrinishi", "User view"]
 ]

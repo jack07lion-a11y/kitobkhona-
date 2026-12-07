@@ -18,10 +18,12 @@ SHEETS.admpay=X=>{
  const rows=PAD.list?(PAD.list.length?PAD.list.map(x=>`<div class="nrow"><div class="ntx"><b>${somStr(x.amount)} · ${escH(x.provider)}</b><small>${PAD_ST[x.status]||x.status} · ${new Date(x.created_at).toLocaleString()} · ${escH(String(x.user_id).slice(0,8))}${x.note?" · "+escH(x.note):""}</small></div>${x.status==="paid"?`<button class="pill" data-payrefund="${escH(x.id)}">Бекор кардан</button>`:""}</div>`).join(""):`<p class="hint">Пардохт ҳоло нест.</p>`):"";
  return `<div class="sh-head"><b class="sh-t">Пардохтҳо</b>${X}</div>${err}${sum}
  <p class="set-note">Пардохт танҳо баъди хабари бонк тасдиқ мешавад. «Санҷиш лозим» — маблағ мувофиқ нест ё корбар нест: дастӣ ҳал кунед. «Бекор кардан» Премиуми ҳамон пардохтро бармегардонад; пулро худи бонк медиҳад.</p>
+ <div class="nrow"><div class="ntx"><b>Намоиши корбар</b><small>Китобҳои пуллик барои шумо низ баста мешаванд (то баромадан аз барнома)</small></div><button class="swt${S.asUser?" on":""}" data-asuser role="switch" aria-label="Намоиши корбар"></button></div>
  ${sets}<p class="set-cap">Пардохтҳои охирин</p>${rows}`};
 function bindPayAdm($$){
  if(S.sheet!=="admpay"){PAD.loaded=false;return}
  if(!PAD.loaded){PAD.loaded=true;loadPayAdm()}
+ $$("[data-asuser]",b=>b.onclick=()=>{S.asUser=!S.asUser;toast(S.asUser?"Намоиши корбар фурӯзон":"Намоиши корбар хомӯш");render()});
  $$("[data-paytog]",b=>b.onclick=async()=>{const[k,code]=b.dataset.paytog.split(":"),on=!b.classList.contains("on");b.disabled=true;
   try{const c=await sbLoad();const{data,error}=await c.rpc("admin_pay_toggle",{p_kind:k,p_code:code,p_on:on});if(error||data!=="ok")throw 0;toast(on?"Кушода шуд":"Пӯшида шуд");PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
   catch(_){b.disabled=false;toast("Нашуд. Иҷозат ё интернетро санҷед")}});

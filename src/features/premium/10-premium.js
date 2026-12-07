@@ -1,6 +1,7 @@
 const FREE_PAGES=3,FREE_SEC=60;
 const PREM=()=>!!(S.flags&&S.flags.premium===true);
-const locked=b=>!!(PREM()&&b&&b.prem&&!S.premium&&!(typeof canPerm==="function"&&canPerm("books")));
+/* S.asUser — «Намоиши корбар» (админ мебинад, ки корбар чӣ мебинад; дар оғоз хомӯш) */
+const locked=b=>!!(PREM()&&b&&b.prem&&(S.asUser||(!S.premium&&!(typeof canPerm==="function"&&canPerm("books")))));
 
 /* муштаракии корбар аз сервер (profiles.premium_until, docs/sql-himoya.sql); хато (интернет нест) → қимати пештара мемонад */
 async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;return}
