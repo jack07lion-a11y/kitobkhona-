@@ -31,7 +31,7 @@ function reader(){
 let RD=null,CAL=null;
 const EASE="cubic-bezier(.32,.72,0,1)";
 function cppEst(W,H){const fs=S.pref.fs,lh=S.pref.lh||1.6;return Math.max(300,Math.round((W-48)/(fs*.5)*((H-118)/(fs*lh))*.88))}
-function payNow(){S.payId=S.rdId;S.sheet="pay";render()}
+function payNow(){payFor(S.rdId,"book")}
 function rdUpdate(b,ci,fr,frE){const R=RD,inf=rdInfo(b);let gf,gfE;
  if(inf.tc){const L=inf.tc[ci]._len,c0=inf.cum[ci];gf=(c0+fr*L)/inf.tot;gfE=(c0+frE*L)/inf.tot}else{gf=fr;gfE=frE}
  const dEl=document.getElementById("rdscr"),drag=!!(dEl&&dEl.dataset.drag); // ҳангоми кашидан: ҷамъи саҳифа ва рақамро намеҷунбонем (пештар 2522↔2455 ҷаҳида, слайдер часпида монд)
@@ -252,7 +252,7 @@ function canGo(d,act){const p=(S.pages[RD.b.id]||0)+d,id=RD.b.id,tc=isTx(RD.b)?t
  if(tc&&p<0){if(ci>0&&act)goChap(id,ci-1,1e9);return false}
  if(tc&&p>=RD.total){if(ci<tc.length-1){if(act)goChap(id,ci+1,0)}else if(act)toast("Китоб тамом шуд!");return false}
  if(p<0)return false;
- if(locked(RD.b)&&p>=FREE_PAGES){if(act){S.payId=RD.b.id;S.sheet="pay";render()}return false}
+ if(locked(RD.b)&&p>=FREE_PAGES){if(act)payFor(RD.b.id,"book");return false}
  if(p>=RD.total){if(act)toast("Китоб тамом шуд! +5 мукофот (намуна)");return false}
  return true}
 function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))return;
@@ -264,7 +264,7 @@ function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))retu
 function bindReader($$){
  $$("[data-closeread]",b=>b.onclick=()=>{fbqLeave();nav(()=>{S.view=S.rdPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down")});
  $$("[data-toct]",b=>b.onclick=()=>{S.tocTab=+b.dataset.toct;render()});
- const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){S.payId=id;S.sheet="pay";render();return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
+ const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){payFor(id,"book");return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
  $$("[data-goch]",b=>b.onclick=()=>jump(RD&&RD.heads?RD.heads[+b.dataset.goch]:0));
  $$("[data-gopg]",b=>b.onclick=()=>{const k=+b.dataset.gopg,id=S.rdId;if(isTx(bk(id)))goChap(id,Math.floor(k/1e5),k%1e5);else jump(k)});
  $$("[data-gotch]",b=>b.onclick=()=>goChap(S.rdId,+b.dataset.gotch,0));

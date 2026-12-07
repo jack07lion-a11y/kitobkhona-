@@ -10,3 +10,9 @@
 .pay-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-weight:700}
 .pay-spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--card);border-top-color:#0aa86a;animation:pay-sp 1s linear infinite}
 @keyframes pay-sp{to{transform:rotate(360deg)}}
+.pay-k{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.prod-f{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:14px;border-radius:16px;background:var(--card)}
+.prod-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.prod-f label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.prod-f input:not([type=checkbox]),.prod-f select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.prod-b{display:flex;flex-direction:column;gap:6px}

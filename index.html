@@ -1221,6 +1221,12 @@ html[data-perf="low"] .rt-hero::before{display:none}
 .pay-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-weight:700}
 .pay-spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--card);border-top-color:#0aa86a;animation:pay-sp 1s linear infinite}
 @keyframes pay-sp{to{transform:rotate(360deg)}}
+.pay-k{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.prod-f{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:14px;border-radius:16px;background:var(--card)}
+.prod-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.prod-f label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.prod-f input:not([type=checkbox]),.prod-f select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.prod-b{display:flex;flex-direction:column;gap:6px}
 /* Ойнаи «Ҳоло ҳам хонда истодаед?» (хониши худкор) */
 .rcask{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(12,18,14,.62)}
 .rcask-c{width:100%;max-width:340px;text-align:center;background:var(--bg);color:var(--ink);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -2525,7 +2531,40 @@ function bindMake(){if(S.sheet!=="admmake")return;const d=MKS,$=id=>document.get
 ["Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд", "Оплата не прошла. Деньги с вашего счёта не списаны", "Toʻlov amalga oshmadi. Hisobingizdan pul yechilmadi", "The payment failed. No money was taken from your account"],
 ["Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад", "Время оплаты истекло. Если деньги списаны, Премиум включится автоматически", "Toʻlov muddati tugadi. Agar pul yechilgan boʻlsa, Premium oʻzi yoqiladi", "The payment time ran out. If money was taken, Premium will turn on automatically"],
 ["Пардохт қабул шуд, вале барои санҷиш монд. Бо мо тамос гиред: Телеграм @kitobkhona_official", "Платёж принят, но оставлен на проверку. Свяжитесь с нами: Телеграм @kitobkhona_official", "Toʻlov qabul qilindi, lekin tekshiruvga qoldi. Biz bilan bogʻlaning: Telegram @kitobkhona_official", "The payment was received but is held for review. Contact us: Telegram @kitobkhona_official"],
-["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"]
+["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"],
+["Ин китобро харед ё ба Премиум гузаред.", "Купите эту книгу или перейдите на Премиум.", "Ushbu kitobni sotib oling yoki Premiumga oʻting.", "Buy this book or go Premium."],
+["Ин аллакай аз они шумост", "Это уже ваше", "Bu allaqachon sizniki", "You already own this"],
+["Харид фаъол шуд", "Покупка активирована", "Xarid faollashdi", "Purchase activated"],
+["Харид анҷом ёфт", "Покупка завершена", "Xarid yakunlandi", "Purchase complete"],
+["Ташаккур! Харид барои шумо кушода шуд ва дар ҳамаи дастгоҳҳои шумо дастрас аст.", "Спасибо! Покупка открыта и доступна на всех ваших устройствах.", "Rahmat! Xarid siz uchun ochildi va barcha qurilmalaringizda mavjud.", "Thank you! Your purchase is unlocked on all your devices."],
+["Хизматро интихоб кунед ва пардохт кунед.", "Выберите услугу и оплатите.", "Xizmatni tanlang va toʻlang.", "Choose the service and pay."],
+["Интихоб кунед", "Выберите", "Tanlang", "Choose"],
+["абадӣ", "навсегда", "abadiy", "forever"],
+["Пардохт", "Оплата", "Toʻlov", "Payment"],
+["Маҳсулот: обуна, китоб, аудио, хизмат (кушода = корбар мебинад)", "Товары: подписка, книга, аудио, услуга (открыто = видно пользователям)", "Mahsulotlar: obuna, kitob, audio, xizmat (ochiq = foydalanuvchi koʻradi)", "Products: subscription, book, audio, service (on = visible to users)"],
+["+ Маҳсулоти нав", "+ Новый товар", "+ Yangi mahsulot", "+ New product"],
+["Навъ", "Тип", "Turi", "Type"],
+["Китоб (матн)", "Книга (текст)", "Kitob (matn)", "Book (text)"],
+["Хизмат", "Услуга", "Xizmat", "Service"],
+["Обуна", "Подписка", "Obuna", "Subscription"],
+["Китоб бояд «Премиум» бошад, вагарна ройгон аст ва харид лозим намешавад.", "Книга должна быть «Премиум», иначе она бесплатна и покупка не нужна.", "Kitob «Premium» boʻlishi kerak, aks holda u bepul va xarid kerak emas.", "The book must be Premium; otherwise it is free and needs no purchase."],
+["Рамзи хизмат (ҳарфҳои лотинӣ)", "Код услуги (латиницей)", "Xizmat kodi (lotin harflari)", "Service code (Latin letters)"],
+["Ном барои харидор", "Название для покупателя", "Xaridor uchun nom", "Name shown to buyer"],
+["Нарх (сомонӣ)", "Цена (сомони)", "Narx (somoniy)", "Price (somoni)"],
+["Муддат (рӯз)", "Срок (дней)", "Muddat (kun)", "Duration (days)"],
+["Муддат (рӯз) — холӣ: абадӣ", "Срок (дней) — пусто: навсегда", "Muddat (kun) — boʻsh: abadiy", "Duration (days) — empty: forever"],
+["Кушода (корбарон мебинанд)", "Открыто (видно пользователям)", "Ochiq (foydalanuvchilar koʻradi)", "On (visible to users)"],
+["Китоб нест", "Нет книг", "Kitob yoʻq", "No books"],
+["Сабт шуд", "Сохранено", "Saqlandi", "Saved"],
+["Масалан: Китоби пурра", "Например: Полная книга", "Masalan: Toʻliq kitob", "E.g.: Full book"],
+["Масалан: Як моҳ", "Например: Один месяц", "Masalan: Bir oy", "E.g.: One month"],
+["Рамзи маҳсулот нодуруст", "Неверный код товара", "Mahsulot kodi notoʻgʻri", "Invalid product code"],
+["Номро нависед", "Введите название", "Nomini yozing", "Enter a name"],
+["Навъ нодуруст", "Неверный тип", "Turi notoʻgʻri", "Invalid type"],
+["Нархро дуруст нависед", "Введите правильную цену", "Narxni toʻgʻri yozing", "Enter a valid price"],
+["Муддатро дуруст нависед (барои обуна ҳатмӣ)", "Введите правильный срок (для подписки обязательно)", "Muddatni toʻgʻri yozing (obuna uchun majburiy)", "Enter a valid duration (required for subscriptions)"],
+["Китоб ё рамзи хизмат нодуруст", "Неверная книга или код услуги", "Kitob yoki xizmat kodi notoʻgʻri", "Invalid book or service code"],
+["Иҷозат нест", "Нет доступа", "Ruxsat yoʻq", "Not allowed"]
 ]
 </script>
 <script>
@@ -3138,7 +3177,7 @@ function detail(){
   <div class="bd-hero pad"><div class="bd-cover">${cover(b)}</div><h1>${escH(b.t)}</h1><p class="bd-au">${escH(b.a)}</p>${fmtPill(b)}</div>
   <div class="pad bd-body">
    <div class="bd-stats">${FEAT("social")?`<div><small>Рейтинг</small><b><span style="color:#f2a93b">${FILL(I.star)}</span>—</b></div>`:""}<div><small>Давомнокӣ</small><b><span style="color:#3aa0d8">${P(I.clock,2)}</span>${b.audio?"—":"Матн"}</b></div>${FEAT("social")?`<div><small>Мехонанд</small><b><span style="color:var(--orange)">${P('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4 3.200-6 6.500-6s5.900 2 6.500 6M16 4.500a3.500 3.500 0 010 7M18 14c2 .7 3.300 2.700 3.500 6"/>',2)}</span>0</b></div>`:""}</div>
-   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b)?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
+   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b,"audio")?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
    <div class="bd-q"><button class="${S.lib.q.includes(b.id)?"on":""}" data-qtog="${b.id}">${P(I.list,2)}${S.lib.q.includes(b.id)?"Дар навбат":"Ба навбат гузоштан"}</button><button class="${isDone(b.id)?"on":""}" data-dtog="${b.id}">${P(I.flag,2)}${isDone(b.id)?"Хонда шуд":"Хонда шуд гуфтан"}</button></div>
    <p class="bd-desc">${escH(DESC[b.id]||b.desc||"")}</p>
    <div class="sec"><h2 class="bd-h">Батафсил</h2>
@@ -3156,7 +3195,7 @@ function detail(){
   </div></section>`;
 }
 
-async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){S.payId=id;S.sheet="pay";render();return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
+async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){payFor(id,"book");return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
 const isTx=b=>!!(b&&bpath(b)&&TX[b.id]);
 const mkey=id=>{const b=bk(id);return isTx(b)?(S.rdCh[id]||0)*1e5+(S.pages[id]||0):(S.pages[id]||0)};
 function mlabel(id,k){return isTx(bk(id))?`Боби ${Math.floor(k/1e5)+1}, саҳифаи ${k%1e5+1}`:`Саҳифаи ${k+1}`}
@@ -3214,7 +3253,7 @@ function bindLibrary($$){
  $$("[data-lib-tog]",b=>b.onclick=()=>{const c=S.lib.c.find(x=>x.id===S.libC);if(!c)return;const n=+b.dataset.libTog;c.ids=c.ids.includes(n)?c.ids.filter(x=>x!==n):[...c.ids,n];save();render()});
  $$("[data-qtog]",b=>b.onclick=()=>{const n=+b.dataset.qtog,a=S.lib.q;S.lib.q=a.includes(n)?a.filter(x=>x!==n):[...a,n];save();toast(S.lib.q.includes(n)?"Ба навбат гузошта шуд":"Аз навбат бардошта шуд");render()});
  $$("[data-dtog]",b=>b.onclick=()=>{const n=+b.dataset.dtog,a=S.lib.d;S.lib.d=a.includes(n)?a.filter(x=>x!==n):[...a,n];if(!S.lib.d.includes(n)&&(S.prog[n]||0)>=100)S.prog[n]=99;save();toast(S.lib.d.includes(n)?"Хонда шуд":"Аз «Хонда шуда» бардошта шуд");render()});
- $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){S.payId=id;S.sheet="pay";render();return}
+ $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){payFor(id,"book");return}
   if(bb&&bpath(bb)){if(bb.have){toast("Китоб аллакай дар телефон аст");return}if(DLP[id]!=null)return;
    if(await fetchBook(bb)){render();toast("Боргирӣ шуд. Акнун бе интернет ҳам мехонед")}else toast("Боргирӣ нашуд. Интернетро санҷед");return}S.dlBook[id]=!S.dlBook[id];toast(S.dlBook[id]?"Барои хондан бе интернет нигоҳ дошта шуд":"Аз хотираи телефон тоза шуд");render()});
  $$("[data-author]",b=>b.onclick=()=>{S.q=b.dataset.author;S.chip="all";openSearch()});
@@ -3288,7 +3327,7 @@ function reader(){
 let RD=null,CAL=null;
 const EASE="cubic-bezier(.32,.72,0,1)";
 function cppEst(W,H){const fs=S.pref.fs,lh=S.pref.lh||1.6;return Math.max(300,Math.round((W-48)/(fs*.5)*((H-118)/(fs*lh))*.88))}
-function payNow(){S.payId=S.rdId;S.sheet="pay";render()}
+function payNow(){payFor(S.rdId,"book")}
 function rdUpdate(b,ci,fr,frE){const R=RD,inf=rdInfo(b);let gf,gfE;
  if(inf.tc){const L=inf.tc[ci]._len,c0=inf.cum[ci];gf=(c0+fr*L)/inf.tot;gfE=(c0+frE*L)/inf.tot}else{gf=fr;gfE=frE}
  const dEl=document.getElementById("rdscr"),drag=!!(dEl&&dEl.dataset.drag); // ҳангоми кашидан: ҷамъи саҳифа ва рақамро намеҷунбонем (пештар 2522↔2455 ҷаҳида, слайдер часпида монд)
@@ -3509,7 +3548,7 @@ function canGo(d,act){const p=(S.pages[RD.b.id]||0)+d,id=RD.b.id,tc=isTx(RD.b)?t
  if(tc&&p<0){if(ci>0&&act)goChap(id,ci-1,1e9);return false}
  if(tc&&p>=RD.total){if(ci<tc.length-1){if(act)goChap(id,ci+1,0)}else if(act)toast("Китоб тамом шуд!");return false}
  if(p<0)return false;
- if(locked(RD.b)&&p>=FREE_PAGES){if(act){S.payId=RD.b.id;S.sheet="pay";render()}return false}
+ if(locked(RD.b)&&p>=FREE_PAGES){if(act)payFor(RD.b.id,"book");return false}
  if(p>=RD.total){if(act)toast("Китоб тамом шуд! +5 мукофот (намуна)");return false}
  return true}
 function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))return;
@@ -3521,7 +3560,7 @@ function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))retu
 function bindReader($$){
  $$("[data-closeread]",b=>b.onclick=()=>{fbqLeave();nav(()=>{S.view=S.rdPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down")});
  $$("[data-toct]",b=>b.onclick=()=>{S.tocTab=+b.dataset.toct;render()});
- const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){S.payId=id;S.sheet="pay";render();return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
+ const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){payFor(id,"book");return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
  $$("[data-goch]",b=>b.onclick=()=>jump(RD&&RD.heads?RD.heads[+b.dataset.goch]:0));
  $$("[data-gopg]",b=>b.onclick=()=>{const k=+b.dataset.gopg,id=S.rdId;if(isTx(bk(id)))goChap(id,Math.floor(k/1e5),k%1e5);else jump(k)});
  $$("[data-gotch]",b=>b.onclick=()=>goChap(S.rdId,+b.dataset.gotch,0));
@@ -3723,7 +3762,7 @@ const F10=P('<path d="M19.5 12A7.5 7.5 0 1112 4.5h3.5"/><path d="M13 1.5l3 3-3 3
 const TIMER=P('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',1.8),EQ=P('<path d="M5 10v4M9 7v10M13 9v6M17 6v12"/>',2.2);
 
 function player(){
- const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b),done=(S.dl[b.id]||[]).length===tr.length;
+ const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b,"audio"),done=(S.dl[b.id]||[]).length===tr.length;
  return `<section class="ap" style="--bc:${b.col[0]}">
   <div class="ap-top"><button class="ap-ic" data-apmin aria-label="Хурд кардан">${P('<path d="M6 9l6 6 6-6"/>',2.2)}</button><span class="ap-lbl">Аудиокитоб</span><button class="ap-ic" data-toast="Мубодила — қадами оянда" aria-label="Мубодила">${P('<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',2)}</button></div>
   <div class="ap-cover">${cover(b)}</div>
@@ -3742,11 +3781,11 @@ function player(){
 function aprog(){const a=S.au,tr=tracks(bk(a.id)),tot=tr.reduce((x,t)=>x+t.d,0),dn=tr.slice(0,a.ch).reduce((x,t)=>x+t.d,0)+a.pos;S.aprog[a.id]=Math.round(dn/tot*100)}
 setInterval(()=>{const a=S.au;if(!a||!a.playing)return;const b=bk(a.id),tr=tracks(b);
  a.pos+=a.speed;
- if(locked(b)&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;S.payId=a.id;S.sheet="pay";aprog();render();return}
+ if(locked(b,"audio")&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;aprog();payFor(a.id,"audio");return}
  if(a.sleep>0){a.sleep--;if(!a.sleep){a.sleepSet=0;a.playing=false;toast("Таймер: пахш қатъ шуд");render();return}}
  if(a.pos>=tr[a.ch].d){if(a.ch<tr.length-1){a.ch++;a.pos=0}else{a.pos=tr[a.ch].d;a.playing=false}aprog();render();return}
  aprog();tickUI();if(Math.floor(a.pos)%5===0)save()},1000);
-function dl(list){const id=S.au.id,b=bk(id);if(locked(b)){S.payId=id;S.sheet="pay";render();return}
+function dl(list){const id=S.au.id,b=bk(id);if(locked(b,"audio")){payFor(id,"audio");return}
  const have=S.dl[id]||[],todo=list.filter(i=>!have.includes(i));if(!todo.length){toast("Аллакай боргирифта шудааст");return}
  todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.classList.add("ing")});toast("Боргирифтан…");
  {const T=1400+250*todo.length,t0=Date.now(),iv=setInterval(()=>{const p=Math.min(99,Math.round((Date.now()-t0)/T*100));document.querySelectorAll("[data-dlall]").forEach(e=>{e.classList.add("ing");e.style.setProperty("--p",p+"%");e.textContent="Боргирӣ… "+p+"%"});todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.innerHTML="<small>"+p+"%</small>"})},120);setTimeout(()=>clearInterval(iv),T)}
@@ -3768,9 +3807,9 @@ function nav(fn,dir){
 /* ---- пайвасти тугмаҳо: player (аз bind() даъват мешавад) ---- */
 function bindPlayer($$){
  $$("[data-listen]",b=>b.onclick=()=>openAudio(+b.dataset.listen));
- $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id))&&a.pos>=FREE_SEC){S.payId=a.id;S.sheet="pay";render();return}a.playing=!a.playing;render()});
+ $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id),"audio")&&a.pos>=FREE_SEC){payFor(a.id,"audio");return}a.playing=!a.playing;render()});
  $$("[data-apspeed]",b=>b.onclick=()=>{const L=[1,1.25,1.5,2,0.75];S.au.speed=L[(L.indexOf(S.au.speed)+1)%L.length];render()});
- $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id)))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
+ $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id),"audio"))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
  $$("[data-aptimer]",b=>b.onclick=()=>{const L=[0,900,1800,3600],a=S.au;a.sleepSet=L[(L.indexOf(a.sleepSet||0)+1)%L.length];a.sleep=a.sleepSet;toast(a.sleep?`Таймер: пас аз ${a.sleep/60} дақиқа қатъ мешавад`:"Таймер хомӯш");render()});
  $$("[data-goat]",b=>b.onclick=()=>{const a=S.au;a.ch=+b.dataset.goat;a.pos=0;a.playing=true;S.sheet=null;render()});
  $$("[data-dlt]",b=>b.onclick=()=>dl([+b.dataset.dlt]));
@@ -3779,7 +3818,7 @@ function bindPlayer($$){
  $$("[data-apmin]",b=>b.onclick=()=>nav(()=>{S.view=S.apPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down"));
  $$("[data-mpclose]",b=>b.onclick=()=>{S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};S.au=null;render()});
  const sk=document.getElementById("apseek");
- if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id))&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
+ if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id),"audio")&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
 }
 
 /* ---- варақи atoc ---- */
@@ -4485,30 +4524,42 @@ function bindPrivacy($$){
  $$("[data-ext]",b=>b.onclick=()=>NATIVE.openUrl(b.dataset.ext))}
 const FREE_PAGES=3,FREE_SEC=60;
 const PREM=()=>!!(S.flags&&S.flags.premium===true);
-const locked=b=>!!(PREM()&&b&&b.prem&&!S.premium&&!(typeof canPerm==="function"&&canPerm("books")));
+/* Харидҳо (китоб, аудио, хизмат) аз сервер: entitlements (docs/sql-tolov.sql). Обуна ҳама китоб ва аудиоро мекушояд. */
+const owns=(k,t)=>{const n=Date.now();return(Array.isArray(S.ent)?S.ent:[]).some(e=>e&&e.kind===k&&String(e.target)===String(t)&&!e.revoked_at&&(!e.until||+new Date(e.until)>n))};
+const locked=(b,k)=>!!(PREM()&&b&&b.prem&&!S.premium&&!owns(k||"book",b.id)&&!(typeof canPerm==="function"&&canPerm("books")));
+/* Варақи пардохт барои чӣ: payFor(id,"book") — матни китоб, "audio" — аудио, "sub" — обуна, payFor(null,"service","рамз") — хизмат */
+function payFor(id,kind,target){S.payId=id!=null?id:null;S.payFor={kind:kind||"sub",target:target!=null?String(target):id!=null?String(id):""};PAY.sel.plan="";PAY.err="";PAY.done=false;S.sheet="pay";render()}
 
 /* муштаракии корбар аз сервер (profiles.premium_until, docs/sql-himoya.sql); хато (интернет нест) → қимати пештара мемонад */
-async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;return}
+async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;S.ent=[];return}
  const{data,error}=await c.from("profiles").select("premium_until").eq("id",S.uid).maybeSingle();if(error)return;
- S.pu=data&&data.premium_until?+new Date(data.premium_until):0;S.premium=S.pu>Date.now();save()}catch(_){}}
+ S.pu=data&&data.premium_until?+new Date(data.premium_until):0;S.premium=S.pu>Date.now();
+ try{const r=await c.from("entitlements").select("kind,target,until,revoked_at").eq("user_id",S.uid);if(r&&!r.error&&Array.isArray(r.data))S.ent=r.data.filter(e=>!e.revoked_at)}catch(_){}
+ save()}catch(_){}}
 
 /* ===== Обуна: пардохт (docs/tolov.md, docs/sql-tolov.sql) =====
    Қоидаи тиллоӣ: Премиумро ТАНҲО сервер медиҳад (баъди хабари имзошудаи бонк). Барнома фақат мепурсад: «пардохт шуд?».
    Нарх аз сервер (pay_plans); барнома нарх намефиристад. Агар нақша/провайдери кушода нест — «Ба зудӣ» мемонад. */
 const PAY={plans:null,provs:null,loading:false,t:0,sel:{plan:"",prov:""},busy:false,err:"",done:false,chk:false};
 const somStr=d=>{const v=d/100;return(Number.isInteger(v)?String(v):v.toFixed(2).replace(".",","))+" сомонӣ"};
-const PAY_TXT={auth:"Аввал ба ҳисоби худ ворид шавед",unavailable:"Ин роҳи пардохт ҳоло кушода нест",forbidden:"Ин роҳи пардохт ҳоло кушода нест",too_many:"Пардохтҳои кушода зиёданд. Чанд дақиқа интизор шавед",not_configured:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",provider_error:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",no_profile:"Аввал ба ҳисоби худ ворид шавед"};
+const PAY_TXT={auth:"Аввал ба ҳисоби худ ворид шавед",unavailable:"Ин роҳи пардохт ҳоло кушода нест",forbidden:"Ин роҳи пардохт ҳоло кушода нест",too_many:"Пардохтҳои кушода зиёданд. Чанд дақиқа интизор шавед",not_configured:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",provider_error:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",no_profile:"Аввал ба ҳисоби худ ворид шавед",owned:"Ин аллакай аз они шумост"};
 // Play: пардохти беруна қоидаи Google-ро вайрон мекунад → барои корбарони оддӣ дар нусхаи Play пинҳон (админ метавонад санҷад)
 const payCan=()=>!(NATIVE.isPlay()&&S.role!=="admin");
+/* Кадом маҳсулот нишон дода мешавад: обуна ҳамеша (ғайр аз хизмат); китоб/аудио/хизмат — фақат ҳамонест, ки варақ барояш кушода шуд */
+const payK=x=>x&&x.kind||"sub";
+function payFit(x){const f=S.payFor||{kind:"sub",target:""},k=payK(x);
+ if(k==="sub")return f.kind!=="service";
+ return k===f.kind&&String(x.target)===f.target&&!(x.days==null&&owns(k,x.target))}
+const payTerm=x=>payK(x)==="sub"?"":x.days?x.days+" рӯз":"абадӣ";
 function payOpts(){if(!payCan()||!PAY.plans||!PAY.provs)return null;
- const adm=S.role==="admin",pl=PAY.plans.filter(x=>adm||(x.active&&!x.staff_only)),pv=PAY.provs.filter(x=>adm||(x.enabled&&!x.staff_only));
+ const adm=S.role==="admin",pl=PAY.plans.filter(x=>(adm||(x.active&&!x.staff_only))&&payFit(x)).sort((a,b)=>(payK(a)==="sub")-(payK(b)==="sub")),pv=PAY.provs.filter(x=>adm||(x.enabled&&!x.staff_only));
  if(!pl.length||!pv.length)return null;
  if(!pl.some(x=>x.code===PAY.sel.plan))PAY.sel.plan=(pl.find(x=>!x.staff_only)||pl[0]).code;
  if(!pv.some(x=>x.code===PAY.sel.prov))PAY.sel.prov=(pv.find(x=>!x.staff_only)||pv[0]).code;
  return{pl,pv}}
 async function loadPayOptions(){if(PAY.loading||!S.uid||Date.now()-PAY.t<30000)return;PAY.loading=true;PAY.t=Date.now();
  try{const c=await sbLoad();if(!c)throw 0;
-  const[a,b]=await Promise.all([c.from("pay_plans").select("code,title,days,price,active,staff_only").order("sort"),c.from("pay_providers").select("code,title,enabled,staff_only").order("sort")]);
+  const[a,b]=await Promise.all([c.from("pay_plans").select("*").order("sort"),c.from("pay_providers").select("code,title,enabled,staff_only").order("sort")]);
   if(a.error||b.error)throw 0;PAY.plans=a.data||[];PAY.provs=b.data||[]}
  catch(_){PAY.plans=null;PAY.provs=null}finally{PAY.loading=false}
  if(S.sheet==="pay")render()}
@@ -4519,7 +4570,8 @@ async function payGo(){if(PAY.busy||S.payPend)return;
  try{const c=await sbLoad();if(!c)throw 0;
   const{data,error}=await c.functions.invoke("pay-create",{body:{plan:PAY.sel.plan,provider:PAY.sel.prov}});
   if(error||!data||!data.payment_id){const code=await payErrCode(error,data);PAY.err=PAY_TXT[code]||"Пардохт оғоз нашуд. Интернетро санҷед";return}
-  S.payPend={id:data.payment_id,t:Date.now(),url:data.pay_url||"",test:!!data.test};save();
+  const pl=o.pl.find(x=>x.code===PAY.sel.plan);
+  S.payPend={id:data.payment_id,t:Date.now(),url:data.pay_url||"",test:!!data.test,kind:payK(pl)};save();
   if(data.test){const r=await c.functions.invoke("pay-test-confirm",{body:{payment_id:data.payment_id}});if(r.error){PAY.err="Тасдиқи санҷишӣ нашуд";S.payPend=null;save();return}}
   else if(data.pay_url)NATIVE.openUrl(data.pay_url);
  }catch(_){PAY.err="Пардохт оғоз нашуд. Интернетро санҷед"}
@@ -4530,7 +4582,7 @@ async function payCheck(manual){const pd=S.payPend;if(!pd||PAY.chk)return;PAY.ch
  try{const c=await sbLoad();if(!c)throw 0;
   const{data,error}=await c.from("payments").select("status").eq("id",pd.id).maybeSingle();if(error)throw 0;
   const st=data&&data.status;
-  if(st==="paid"){await loadPremium(c);S.payPend=null;PAY.done=true;PAY.err="";save();toast("Обуна фаъол шуд");render()}
+  if(st==="paid"){await loadPremium(c);const k=pd.kind||"sub";S.payPend=null;PAY.done=true;PAY.doneKind=k;PAY.err="";save();toast(k==="sub"?"Обуна фаъол шуд":"Харид фаъол шуд");render()}
   else if(st==="failed"){S.payPend=null;PAY.err="Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд";save();render()}
   else if(st==="expired"){S.payPend=null;PAY.err="Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад";save();render()}
   else if(st==="refunded"){S.payPend=null;save();render()}
@@ -4548,22 +4600,22 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function bindPremium($$){
  bindPayAdm($$);
  if(S.sheet==="pay")loadPayOptions();
- $$("[data-paywall]",b=>b.onclick=()=>{S.payId=null;PAY.err="";PAY.done=false;S.sheet="pay";render()});
+ $$("[data-paywall]",b=>b.onclick=()=>payFor(null,"sub"));
  $$("[data-payplan]",b=>b.onclick=()=>{PAY.sel.plan=b.dataset.payplan;render()});
  $$("[data-payprov]",b=>b.onclick=()=>{PAY.sel.prov=b.dataset.payprov;render()});
  $$("[data-paygo]",b=>b.onclick=payGo);
  $$("[data-paycheck]",b=>b.onclick=()=>payCheck(true));
  $$("[data-payopen]",b=>b.onclick=()=>{if(S.payPend&&S.payPend.url)NATIVE.openUrl(S.payPend.url)});
  $$("[data-paycancel]",b=>b.onclick=()=>{S.payPend=null;PAY.err="";save();render()});
- $$("[data-paydone]",b=>b.onclick=()=>{const id=S.payId;PAY.done=false;S.sheet=null;S.payId=null;render();if(id)openBook(id)});
+ $$("[data-paydone]",b=>b.onclick=()=>{const id=S.payId,au=S.payFor&&S.payFor.kind==="audio";PAY.done=false;S.sheet=null;S.payId=null;render();if(id)au?openAudio(id):openBook(id)});
 }
 
 /* ---- варақи pay ---- */
-SHEETS.pay=X=>{const b=S.payId?bk(S.payId):null,o=payOpts(),pd=S.payPend;
- const top=`${X}<span class="pay-cr">${CROWN}</span><h2>${PAY.done?"Обуна фаъол шуд":b?"Парчаи ройгон тамом шуд":"Китобхона Премиум"}</h2>`;
+SHEETS.pay=X=>{const b=S.payId?bk(S.payId):null,o=payOpts(),pd=S.payPend,buy=PAY.done&&PAY.doneKind&&PAY.doneKind!=="sub",svc=S.payFor&&S.payFor.kind==="service";
+ const top=`${X}<span class="pay-cr">${CROWN}</span><h2>${buy?"Харид анҷом ёфт":PAY.done?"Обуна фаъол шуд":b?"Парчаи ройгон тамом шуд":svc?"Пардохт":"Китобхона Премиум"}</h2>`;
  let body;
  if(PAY.done){const u=S.pu?new Date(S.pu).toLocaleDateString():"";
-  body=`<p>Ташаккур! Ҳамаи китобҳои пулакӣ барои шумо кушода шуданд.</p>${u?`<div class="pay-price"><span>То</span> <b>${u}</b></div>`:""}<button class="pay-btn" data-paydone>Идома додан</button>`}
+  body=buy?`<p>Ташаккур! Харид барои шумо кушода шуд ва дар ҳамаи дастгоҳҳои шумо дастрас аст.</p><button class="pay-btn" data-paydone>Идома додан</button>`:`<p>Ташаккур! Ҳамаи китобҳои пулакӣ барои шумо кушода шуданд.</p>${u?`<div class="pay-price"><span>То</span> <b>${u}</b></div>`:""}<button class="pay-btn" data-paydone>Идома додан</button>`}
  else if(pd){
   body=`<p>Пардохтро дар иловаи бонк тасдиқ кунед. Баъди тасдиқ ин ҷо худкор нишон дода мешавад.</p>
   <div class="pay-wait"><i class="pay-spin"></i><span>Интизори тасдиқ…</span></div>
@@ -4575,11 +4627,11 @@ SHEETS.pay=X=>{const b=S.payId?bk(S.payId):null,o=payOpts(),pd=S.payPend;
   <ul>${["Ҳамаи китобҳои пулакӣ","Аудиокитобҳо пурра","Бе интернет хондан ва гӯш кардан","Тарифи оила ва мактаб"].map(x=>`<li>${P(IC_OK,2.4)}${x}</li>`).join("")}</ul>
   <div class="pay-price"><b>Ба зудӣ</b></div><p class="hint">Обуна ҳоло омода мешавад. Китобҳои ройгонро бемаҳдудият хонед.</p>
   <button class="pay-btn" data-subscribe disabled aria-disabled="true">Обуна ба зудӣ кушода мешавад</button><button class="pay-later" data-shclose>Баъдтар</button>`}
- else{const pl=o.pl.find(x=>x.code===PAY.sel.plan),adm=S.role==="admin";
-  body=`<p>${b?`Барои идомаи «${escH(b.t)}» ба Премиум гузаред.`:"Ҳамаи китобҳо ва аудиокитобҳо бе маҳдудият."}</p>
-  <ul>${["Ҳамаи китобҳои пулакӣ","Аудиокитобҳо пурра","Бе интернет хондан ва гӯш кардан"].map(x=>`<li>${P(IC_OK,2.4)}${x}</li>`).join("")}</ul>
-  <p class="pay-cap">Муҳлат</p>
-  <div class="pay-opts">${o.pl.map(x=>`<button class="pay-opt${x.code===PAY.sel.plan?" on":""}" data-payplan="${escH(x.code)}"><b>${escH(x.title)}</b><span>${somStr(x.price)}</span>${adm&&(x.staff_only||!x.active)?`<i>танҳо админ</i>`:""}</button>`).join("")}</div>
+ else{const pl=o.pl.find(x=>x.code===PAY.sel.plan),adm=S.role==="admin",one=o.pl.some(x=>payK(x)!=="sub"),subs=o.pl.some(x=>payK(x)==="sub");
+  body=`<p>${b?(one?"Ин китобро харед ё ба Премиум гузаред.":`Барои идомаи «${escH(b.t)}» ба Премиум гузаред.`):svc?"Хизматро интихоб кунед ва пардохт кунед.":"Ҳамаи китобҳо ва аудиокитобҳо бе маҳдудият."}</p>
+  ${subs?`<ul>${["Ҳамаи китобҳои пулакӣ","Аудиокитобҳо пурра","Бе интернет хондан ва гӯш кардан"].map(x=>`<li>${P(IC_OK,2.4)}${x}</li>`).join("")}</ul>`:""}
+  <p class="pay-cap">${one?"Интихоб кунед":"Муҳлат"}</p>
+  <div class="pay-opts">${o.pl.map(x=>`<button class="pay-opt${x.code===PAY.sel.plan?" on":""}" data-payplan="${escH(x.code)}"><b>${escH(x.title)}${payTerm(x)?`<small class="pay-k">${payTerm(x)}</small>`:""}</b><span>${somStr(x.price)}</span>${adm&&(x.staff_only||!x.active)?`<i>танҳо админ</i>`:""}</button>`).join("")}</div>
   <p class="pay-cap">Роҳи пардохт</p>
   <div class="pay-opts">${o.pv.map(x=>`<button class="pay-opt${x.code===PAY.sel.prov?" on":""}" data-payprov="${escH(x.code)}"><b>${escH(x.title)}</b>${adm&&(x.staff_only||!x.enabled)?`<i>танҳо админ</i>`:""}</button>`).join("")}</div>
   <div class="pay-price"><span>Ҳамагӣ</span> <b>${pl?somStr(pl.price):""}</b></div>
@@ -4589,7 +4641,39 @@ SHEETS.pay=X=>{const b=S.payId?bk(S.payId):null,o=payOpts(),pd=S.payPend;
  return `<div class="pay">${top}${body}</div>`};
 /* ---- Админ: пардохтҳо — хулоса, кушодан/пӯшидани нақша ва роҳ, рӯйхат, баргардонидан (docs/sql-tolov.sql) ----
    Пули баргардонидашуда: дар кабинети бонк дастӣ; ин ҷо Премиуми ҳамон пардохт бекор мешавад. */
-const PAD={sum:null,plans:null,provs:null,list:null,err:false,busy:false,loaded:false};
+const PAD={sum:null,plans:null,provs:null,list:null,err:false,busy:false,loaded:false,f:null,saving:false};
+/* Маҳсулот: ҳар чизи фурӯхтанӣ (обуна, китоб, аудио, хизмат) — як сатр дар pay_plans. Нарх бо сомонӣ, дар сервер бо дирам. */
+const PROD_K={sub:"Обуна",book:"Китоб (матн)",audio:"Аудиокитоб",service:"Хизмат"};
+const PROD_ERR={bad_code:"Рамзи маҳсулот нодуруст",bad_title:"Номро нависед",bad_kind:"Навъ нодуруст",bad_price:"Нархро дуруст нависед",bad_days:"Муддатро дуруст нависед (барои обуна ҳатмӣ)",bad_target:"Китоб ё рамзи хизмат нодуруст",forbidden:"Иҷозат нест"};
+const somToDir=v=>{const t=String(v||"").trim().replace(",",".");if(!/^\d+(\.\d{1,2})?$/.test(t))return 0;return Math.round(parseFloat(t)*100)};
+const prodBooks=()=>BOOKS.filter(b=>b&&b.id>=1000).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+function prodNew(){const b=prodBooks()[0];PAD.f={edit:false,code:"",kind:"book",target:b?String(b.id):"",title:"",price:"",days:"",active:false}}
+function prodRead(){const f=PAD.f,v=id=>{const e=document.getElementById(id);return e?e.value:null};if(!f)return;
+ const k=v("pf_kind");if(k!=null)f.kind=k;const bt=v("pf_book");if(bt!=null&&(f.kind==="book"||f.kind==="audio"))f.target=bt;const sv=v("pf_svc");if(sv!=null&&f.kind==="service")f.target=sv.trim().toLowerCase();
+ const t=v("pf_title");if(t!=null)f.title=t;const pr=v("pf_price");if(pr!=null)f.price=pr;const d=v("pf_days");if(d!=null)f.days=d;
+ const a=document.getElementById("pf_act");if(a)f.active=a.checked}
+function prodForm(){const f=PAD.f;if(!f)return `<button class="pill" data-prodnew>+ Маҳсулоти нав</button>`;
+ const bs=prodBooks(),isB=f.kind==="book"||f.kind==="audio";
+ return `<div class="prod-f">
+ <label>Навъ<select id="pf_kind" ${f.edit?"disabled":""}>${Object.keys(PROD_K).map(k=>`<option value="${k}"${k===f.kind?" selected":""}>${PROD_K[k]}</option>`).join("")}</select></label>
+ ${isB?`<label>Китоб<select id="pf_book" ${f.edit?"disabled":""}>${bs.length?bs.map(b=>`<option value="${b.id}"${String(b.id)===f.target?" selected":""}>${escH(b.t)}${b.prem?"":" (ройгон)"}</option>`).join(""):`<option value="">Китоб нест</option>`}</select></label><small class="hint">Китоб бояд «Премиум» бошад, вагарна ройгон аст ва харид лозим намешавад.</small>`:""}
+ ${f.kind==="service"?`<label>Рамзи хизмат (ҳарфҳои лотинӣ)<input id="pf_svc" value="${escH(f.target)}" placeholder="ozmun-ifm" ${f.edit?"disabled":""}></label>`:""}
+ <label>Ном барои харидор<input id="pf_title" value="${escH(f.title)}" placeholder="${isB?"Масалан: Китоби пурра":"Масалан: Як моҳ"}"></label>
+ <label>Нарх (сомонӣ)<input id="pf_price" inputmode="decimal" value="${escH(f.price)}" placeholder="15"></label>
+ <label>Муддат (рӯз)${f.kind==="sub"?"":" — холӣ: абадӣ"}<input id="pf_days" inputmode="numeric" value="${escH(f.days)}" placeholder="${f.kind==="sub"?"30":"абадӣ"}"></label>
+ <label class="chk"><input type="checkbox" id="pf_act" ${f.active?"checked":""}>Кушода (корбарон мебинанд)</label>
+ <div class="prod-b"><button class="pay-btn" data-prodsave ${PAD.saving?"disabled":""}>${PAD.saving?"Интизор шавед…":"Сабт кардан"}</button><button class="pay-later" data-prodx>Бекор кардан</button></div></div>`}
+async function prodSave(){prodRead();const f=PAD.f;if(!f||PAD.saving)return;
+ const price=somToDir(f.price),days=String(f.days||"").trim()?parseInt(f.days,10):null;
+ if(!price){toast(PROD_ERR.bad_price);return}if((days!==null&&!(days>0))||(f.kind==="sub"&&days===null)){toast(PROD_ERR.bad_days);return}
+ const tgt=f.kind==="sub"?null:String(f.target||"");
+ const code=f.code||(f.kind==="sub"?"sub-"+Date.now().toString(36):(f.kind==="book"?"kitob":f.kind==="audio"?"audio":"x")+"-"+String(tgt).replace(/[^a-z0-9_-]/g,"").slice(0,30));
+ const bt=f.kind==="book"||f.kind==="audio"?bk(+tgt):null,title=String(f.title||"").trim()||(bt?`«${bt.t}» — ${f.kind==="book"?"китоб":"аудио"}`:"");
+ PAD.saving=true;render();
+ try{const c=await sbLoad();const{data,error}=await c.rpc("admin_product_save",{p_code:code,p_title:title,p_kind:f.kind,p_target:tgt,p_days:days,p_price:price,p_active:!!f.active});
+  if(error)throw 0;if(data!=="ok"){toast(PROD_ERR[data]||"Нашуд");return}
+  toast("Сабт шуд");PAD.f=null;PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
+ catch(_){toast("Нашуд. Иҷозат ё интернетро санҷед")}finally{PAD.saving=false;render()}}
 const payAlert=()=>{const r=PAD.sum&&PAD.sum.find(x=>x.status==="review");return r&&r.n?"!":""};
 async function loadPayAdm(){if(PAD.busy)return;PAD.busy=true;PAD.err=false;
  try{const c=await sbLoad();if(!c)throw 0;
@@ -4602,14 +4686,20 @@ const PAD_ST={created:"сохта шуд",pending:"интизор",paid:"пар�
 SHEETS.admpay=X=>{
  const err=PAD.err?`<p class="hint">Боргирӣ нашуд. Аввал docs/sql-tolov.sql-ро иҷро кунед ё интернетро санҷед.</p>`:!PAD.list?`<p class="hint">Боргирӣ…</p>`:"";
  const sum=PAD.sum?`<div class="adm-kpi">${PAD.sum.length?PAD.sum.map(x=>`<div><small>${PAD_ST[x.status]||x.status}</small><b>${x.n}</b><em>${somStr(+x.total)}</em></div>`).join(""):`<div><small>Пардохт нест</small><b>0</b><em></em></div>`}</div>`:"";
- const tg=(kind,x,on)=>`<div class="nrow"><div class="ntx"><b>${escH(x.title)}</b><small>${kind==="plan"?somStr(x.price)+" · "+x.days+" рӯз":"роҳи пардохт"}${x.staff_only?" · фақат админ":""}</small></div>${x.staff_only?"":`<button class="swt${on?" on":""}" data-paytog="${kind}:${escH(x.code)}" role="switch" aria-label="${escH(x.title)}"></button>`}</div>`;
- const sets=PAD.plans&&PAD.provs?`<p class="set-cap">Нақшаҳо (кушода = корбар мебинад)</p>${PAD.plans.map(x=>tg("plan",x,x.active)).join("")}<p class="set-cap">Роҳҳои пардохт</p>${PAD.provs.map(x=>tg("provider",x,x.enabled)).join("")}`:"";
+ const tg=(kind,x,on)=>`<div class="nrow"><div class="ntx"><b>${escH(x.title)}</b><small>${kind==="plan"?(PROD_K[x.kind||"sub"]||"")+" · "+somStr(x.price)+" · "+(x.days?x.days+" рӯз":"абадӣ"):"роҳи пардохт"}${x.staff_only?" · фақат админ":""}</small></div>${kind==="plan"&&!x.staff_only?`<button class="pill" data-prodedit="${escH(x.code)}">Таҳрир</button>`:""}${x.staff_only?"":`<button class="swt${on?" on":""}" data-paytog="${kind}:${escH(x.code)}" role="switch" aria-label="${escH(x.title)}"></button>`}</div>`;
+ const sets=PAD.plans&&PAD.provs?`<p class="set-cap">Маҳсулот: обуна, китоб, аудио, хизмат (кушода = корбар мебинад)</p>${PAD.plans.map(x=>tg("plan",x,x.active)).join("")}${prodForm()}<p class="set-cap">Роҳҳои пардохт</p>${PAD.provs.map(x=>tg("provider",x,x.enabled)).join("")}`:"";
  const rows=PAD.list?(PAD.list.length?PAD.list.map(x=>`<div class="nrow"><div class="ntx"><b>${somStr(x.amount)} · ${escH(x.provider)}</b><small>${PAD_ST[x.status]||x.status} · ${new Date(x.created_at).toLocaleString()} · ${escH(String(x.user_id).slice(0,8))}${x.note?" · "+escH(x.note):""}</small></div>${x.status==="paid"?`<button class="pill" data-payrefund="${escH(x.id)}">Бекор кардан</button>`:""}</div>`).join(""):`<p class="hint">Пардохт ҳоло нест.</p>`):"";
  return `<div class="sh-head"><b class="sh-t">Пардохтҳо</b>${X}</div>${err}${sum}
  <p class="set-note">Пардохт танҳо баъди хабари бонк тасдиқ мешавад. «Санҷиш лозим» — маблағ мувофиқ нест ё корбар нест: дастӣ ҳал кунед. «Бекор кардан» Премиуми ҳамон пардохтро бармегардонад; пулро худи бонк медиҳад.</p>
  ${sets}<p class="set-cap">Пардохтҳои охирин</p>${rows}`};
 function bindPayAdm($$){
- if(S.sheet!=="admpay"){PAD.loaded=false;return}
+ if(S.sheet!=="admpay"){PAD.loaded=false;PAD.f=null;return}
+ $$("[data-prodnew]",b=>b.onclick=()=>{prodNew();render()});
+ $$("[data-prodx]",b=>b.onclick=()=>{PAD.f=null;render()});
+ $$("[data-prodsave]",b=>b.onclick=prodSave);
+ $$("#pf_kind",e=>e.onchange=()=>{prodRead();const f=PAD.f;f.target=f.kind==="sub"?"":f.kind==="service"?"":String((prodBooks()[0]||{}).id||"");render()});
+ $$("[data-prodedit]",b=>b.onclick=()=>{const x=(PAD.plans||[]).find(p=>p.code===b.dataset.prodedit);if(!x)return;
+  PAD.f={edit:true,code:x.code,kind:x.kind||"sub",target:x.target==null?"":String(x.target),title:x.title,price:String(x.price/100).replace(".",","),days:x.days?String(x.days):"",active:!!x.active};render()});
  if(!PAD.loaded){PAD.loaded=true;loadPayAdm()}
  $$("[data-paytog]",b=>b.onclick=async()=>{const[k,code]=b.dataset.paytog.split(":"),on=!b.classList.contains("on");b.disabled=true;
   try{const c=await sbLoad();const{data,error}=await c.rpc("admin_pay_toggle",{p_kind:k,p_code:code,p_on:on});if(error||data!=="ok")throw 0;toast(on?"Кушода шуд":"Пӯшида шуд");PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
@@ -4648,7 +4738,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function resetUserData(){
  S.role="";S.perms={};S.staff=null;S.bkCache=[];for(let i=BOOKS.length-1;i>=0;i--)if(BOOKS[i].db)BOOKS.splice(i,1);
  S.gender=undefined;S.genderAt=0;S.obFg=0;S.recent=[];S.newSeen=0;S.qh=[];S.hf="all";S.prog={};S.pages={};S.rdCh={};S.rdFr={};S.marks={};S.aprog={};S.apos={};S.mode={};S.lib={q:[],d:[],c:[]};
- S.libT=0;S.marksT=0;S._lh=undefined;S._mh=undefined;S.pu=0;S.premium=false;S.payPend=null;S.pAv="";S.pBn="";S.pBio="";
+ S.libT=0;S.marksT=0;S._lh=undefined;S._mh=undefined;S.pu=0;S.premium=false;S.ent=[];S.payPend=null;S.pAv="";S.pBn="";S.pBio="";
  S.confirmOut=false;S.step="email";S.email="";S.uname="";S.uid="";syncLast="";save()}
 /* дастгоҳи беном (воронка: «ўрнатган»): ID-и тасодуфӣ, бе почта ва ном; docs/sql-metrika.sql */
 function devId(){try{let d=localStorage.getItem("kitob_dev");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("kitob_dev",d)}return d}catch(_){return""}}
@@ -5348,7 +5438,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="fba6c473ab";
+const WEB_H="3607dc5068";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};
