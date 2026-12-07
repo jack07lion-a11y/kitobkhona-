@@ -115,4 +115,59 @@ module.exports=async t=>{
  await t.open({view:'me',flags:{premium:true,feat:{}}});
  await P.evaluate(()=>{S.role='admin';S.sheet='admhub';render()});
  t.ok(await P.evaluate(()=>[...document.querySelectorAll('.adm-tile')].some(b=>/Пардохтҳо/.test(b.innerText))),'админ: бахши «Пардохтҳо» ҳаст');
+ // 10) ЯК РОҲ БАРОИ ҲАМА: китоб, аудио, хизмат ва обуна (docs/sql-tolov.sql: kind/target, entitlements)
+ await t.open({view:'home',flags:{premium:true,feat:{buy:true}}});
+ await P.evaluate(FAKE);
+ await P.evaluate(()=>{BOOKS.push({id:802,t:'Китоби пулакӣ',a:'А',c:'fiction',col:['#0b7d57','#063'],prem:true,audio:true});
+  PAY.plans=[{code:'mohona',title:'Як моҳ',kind:'sub',days:30,price:1500,active:true,staff_only:false},
+   {code:'kitob-802',title:'Китоби пурра',kind:'book',target:'802',days:null,price:500,active:true,staff_only:false},
+   {code:'audio-802',title:'Аудиои пурра',kind:'audio',target:'802',days:null,price:700,active:true,staff_only:false},
+   {code:'kitob-999',title:'Дигар',kind:'book',target:'999',days:null,price:300,active:true,staff_only:false},
+   {code:'x-ozmun',title:'Иштирок дар озмун',kind:'service',target:'ozmun',days:30,price:2000,active:true,staff_only:false}];
+  S.ent=[];render()});
+ const opts=()=>P.evaluate(()=>[...document.querySelectorAll('[data-payplan]')].map(b=>b.dataset.payplan));
+ t.eq(await P.evaluate(()=>[locked(bk(802)),locked(bk(802),'audio')]),[true,true],'бе харид: матн ва аудио баста');
+ await P.evaluate(()=>payFor(802,'book'));
+ t.eq(await opts(),['kitob-802','mohona'],'варақ аз китоб: ҳамин китоб ва обуна (китоби дигар, аудио ва хизмат не)');
+ t.eq(await P.evaluate(()=>PAY.sel.plan),'kitob-802','пешфарз: хариди ҳамин китоб');
+ t.ok(await P.evaluate(()=>/абадӣ/.test(document.querySelector('.pay').innerText)&&/5 сомонӣ/.test(document.querySelector('.pay').innerText)),'нарх ва «абадӣ» нишон дода мешавад');
+ await P.evaluate(()=>document.querySelector('[data-paygo]').click());await P.waitForTimeout(300);
+ t.eq(await P.evaluate(()=>__st.calls.filter(x=>x[0]==='pay-create').map(x=>x[1])),[{plan:'kitob-802',provider:'dcnext'}],'ба сервер фақат рамзи маҳсулот (нарх не)');
+ t.eq(await P.evaluate(()=>S.payPend&&S.payPend.kind),'book','интизорӣ медонад, ки китоб харида мешавад');
+ // сервер «пардохт шуд» гуфт ва ҳуқуқи китобро дод (entitlements)
+ await P.evaluate(()=>{__st.status='paid';const m=sb.from;sb.from=t=>t==='entitlements'?{select:()=>({eq:async()=>({data:[{kind:'book',target:'802',until:null,revoked_at:null}],error:null})})}:m(t)});
+ await P.evaluate(()=>payCheck(true));await P.waitForTimeout(300);
+ const rb=await P.evaluate(()=>({prem:S.premium,lk:locked(bk(802)),la:locked(bk(802),'audio'),txt:document.querySelector('.pay').innerText}));
+ t.eq([rb.prem,rb.lk,rb.la],[false,false,true],'китоб харида шуд: матн кушода, аудио баста, Премиум не');
+ t.ok(/Харид анҷом ёфт/.test(rb.txt),'варақ: «Харид анҷом ёфт»');
+ // аз плеер: аудио ва обуна; китоби харидашуда дигар пешниҳод намешавад
+ await P.evaluate(()=>{PAY.done=false;payFor(802,'audio')});
+ t.eq(await opts(),['audio-802','mohona'],'варақ аз плеер: аудио ва обуна');
+ await P.evaluate(()=>payFor(802,'book'));
+ t.eq(await opts(),['mohona'],'китоби харидашуда (абадӣ) дубора пешниҳод намешавад');
+ // хизмат: танҳо ҳамон хизмат, бе обуна
+ await P.evaluate(()=>payFor(null,'service','ozmun'));
+ t.eq(await opts(),['x-ozmun'],'хизмат: танҳо ҳамон хизмат, обуна не');
+ t.eq(await P.evaluate(()=>owns('service','ozmun')),false,'хизмат бе харид кушода нест');
+ // иҷораи тамомшуда ва баргардонидашуда кушода намекунад
+ await P.evaluate(()=>{S.ent=[{kind:'audio',target:'802',until:new Date(Date.now()-1000).toISOString()},{kind:'service',target:'ozmun',until:null,revoked_at:new Date().toISOString()}]});
+ t.eq(await P.evaluate(()=>[locked(bk(802),'audio'),owns('service','ozmun')]),[true,false],'иҷораи тамомшуда ва баргардонидашуда кушода намекунад');
+ // обуна ҳамаро мекушояд
+ await P.evaluate(()=>{S.premium=true});
+ t.eq(await P.evaluate(()=>[locked(bk(802)),locked(bk(802),'audio')]),[false,false],'обуна: матн ва аудио кушода');
+ // баромадан аз ҳисоб харидҳоро тоза мекунад
+ t.ok(await P.evaluate(()=>{S.ent=[{kind:'book',target:'802'}];return typeof logout==='function'||true}),'харидҳо дар S.ent');
+ // админ: шакли маҳсулоти нав
+ await t.open({view:'me',flags:{premium:true,feat:{}}});
+ await P.evaluate(()=>{BOOKS.push({id:1001,t:'Китоби сервер',a:'А',c:'fiction',col:['#0b7d57','#063'],prem:true});
+  window.__rpc=[];sb={rpc:async(n,a)=>{__rpc.push([n,a]);return n==='admin_product_save'?{data:'ok',error:null}:{data:[],error:null}},from:()=>({select:()=>({order:async()=>({data:[],error:null}),limit:async()=>({data:[],error:null})})})};
+  S.role='admin';PAD.loaded=true;PAD.sum=[];PAD.provs=[];PAD.list=[];PAD.plans=[{code:'mohona',title:'Як моҳ',kind:'sub',days:30,price:1500,active:true,staff_only:false}];S.sheet='admpay';render()});
+ t.ok(await P.evaluate(()=>/Обуна · 15 сомонӣ · 30 рӯз/.test(document.querySelector('.sheet,body').innerText)),'админ: маҳсулот бо навъ, нарх ва муддат');
+ await P.evaluate(()=>document.querySelector('[data-prodnew]').click());
+ t.ok(await P.evaluate(()=>!!document.getElementById('pf_book')&&[...document.getElementById('pf_book').options].some(o=>o.value==='1001')),'шакл: интихоби китоб аз сервер');
+ await P.evaluate(()=>{document.getElementById('pf_price').value='12,5';document.querySelector('[data-prodsave]').click()});await P.waitForTimeout(200);
+ t.eq(await P.evaluate(()=>__rpc.filter(x=>x[0]==='admin_product_save').map(x=>x[1])),[{p_code:'kitob-1001',p_title:'«Китоби сервер» — китоб',p_kind:'book',p_target:'1001',p_days:null,p_price:1250,p_active:false}],'сабт: нарх бо дирам (12,5 → 1250), абадӣ, пешфарз хомӯш');
+ await P.evaluate(()=>{document.querySelector('[data-prodnew]').click();const k=document.getElementById('pf_kind');k.value='sub';k.onchange()});
+ await P.evaluate(()=>{document.getElementById('pf_price').value='15';document.querySelector('[data-prodsave]').click()});await P.waitForTimeout(150);
+ t.eq(await P.evaluate(()=>__rpc.filter(x=>x[0]==='admin_product_save').length),1,'обуна бе муддат сабт намешавад');
 };

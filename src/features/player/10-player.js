@@ -4,7 +4,7 @@ const F10=P('<path d="M19.5 12A7.5 7.5 0 1112 4.5h3.5"/><path d="M13 1.5l3 3-3 3
 const TIMER=P('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',1.8),EQ=P('<path d="M5 10v4M9 7v10M13 9v6M17 6v12"/>',2.2);
 
 function player(){
- const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b),done=(S.dl[b.id]||[]).length===tr.length;
+ const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b,"audio"),done=(S.dl[b.id]||[]).length===tr.length;
  return `<section class="ap" style="--bc:${b.col[0]}">
   <div class="ap-top"><button class="ap-ic" data-apmin aria-label="Хурд кардан">${P('<path d="M6 9l6 6 6-6"/>',2.2)}</button><span class="ap-lbl">Аудиокитоб</span><button class="ap-ic" data-toast="Мубодила — қадами оянда" aria-label="Мубодила">${P('<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',2)}</button></div>
   <div class="ap-cover">${cover(b)}</div>
@@ -23,11 +23,11 @@ function player(){
 function aprog(){const a=S.au,tr=tracks(bk(a.id)),tot=tr.reduce((x,t)=>x+t.d,0),dn=tr.slice(0,a.ch).reduce((x,t)=>x+t.d,0)+a.pos;S.aprog[a.id]=Math.round(dn/tot*100)}
 setInterval(()=>{const a=S.au;if(!a||!a.playing)return;const b=bk(a.id),tr=tracks(b);
  a.pos+=a.speed;
- if(locked(b)&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;S.payId=a.id;S.sheet="pay";aprog();render();return}
+ if(locked(b,"audio")&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;aprog();payFor(a.id,"audio");return}
  if(a.sleep>0){a.sleep--;if(!a.sleep){a.sleepSet=0;a.playing=false;toast("Таймер: пахш қатъ шуд");render();return}}
  if(a.pos>=tr[a.ch].d){if(a.ch<tr.length-1){a.ch++;a.pos=0}else{a.pos=tr[a.ch].d;a.playing=false}aprog();render();return}
  aprog();tickUI();if(Math.floor(a.pos)%5===0)save()},1000);
-function dl(list){const id=S.au.id,b=bk(id);if(locked(b)){S.payId=id;S.sheet="pay";render();return}
+function dl(list){const id=S.au.id,b=bk(id);if(locked(b,"audio")){payFor(id,"audio");return}
  const have=S.dl[id]||[],todo=list.filter(i=>!have.includes(i));if(!todo.length){toast("Аллакай боргирифта шудааст");return}
  todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.classList.add("ing")});toast("Боргирифтан…");
  {const T=1400+250*todo.length,t0=Date.now(),iv=setInterval(()=>{const p=Math.min(99,Math.round((Date.now()-t0)/T*100));document.querySelectorAll("[data-dlall]").forEach(e=>{e.classList.add("ing");e.style.setProperty("--p",p+"%");e.textContent="Боргирӣ… "+p+"%"});todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.innerHTML="<small>"+p+"%</small>"})},120);setTimeout(()=>clearInterval(iv),T)}
@@ -49,9 +49,9 @@ function nav(fn,dir){
 /* ---- пайвасти тугмаҳо: player (аз bind() даъват мешавад) ---- */
 function bindPlayer($$){
  $$("[data-listen]",b=>b.onclick=()=>openAudio(+b.dataset.listen));
- $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id))&&a.pos>=FREE_SEC){S.payId=a.id;S.sheet="pay";render();return}a.playing=!a.playing;render()});
+ $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id),"audio")&&a.pos>=FREE_SEC){payFor(a.id,"audio");return}a.playing=!a.playing;render()});
  $$("[data-apspeed]",b=>b.onclick=()=>{const L=[1,1.25,1.5,2,0.75];S.au.speed=L[(L.indexOf(S.au.speed)+1)%L.length];render()});
- $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id)))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
+ $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id),"audio"))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
  $$("[data-aptimer]",b=>b.onclick=()=>{const L=[0,900,1800,3600],a=S.au;a.sleepSet=L[(L.indexOf(a.sleepSet||0)+1)%L.length];a.sleep=a.sleepSet;toast(a.sleep?`Таймер: пас аз ${a.sleep/60} дақиқа қатъ мешавад`:"Таймер хомӯш");render()});
  $$("[data-goat]",b=>b.onclick=()=>{const a=S.au;a.ch=+b.dataset.goat;a.pos=0;a.playing=true;S.sheet=null;render()});
  $$("[data-dlt]",b=>b.onclick=()=>dl([+b.dataset.dlt]));
@@ -60,7 +60,7 @@ function bindPlayer($$){
  $$("[data-apmin]",b=>b.onclick=()=>nav(()=>{S.view=S.apPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down"));
  $$("[data-mpclose]",b=>b.onclick=()=>{S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};S.au=null;render()});
  const sk=document.getElementById("apseek");
- if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id))&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
+ if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id),"audio")&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
 }
 
 /* ---- варақи atoc ---- */

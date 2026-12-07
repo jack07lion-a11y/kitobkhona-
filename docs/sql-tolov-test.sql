@@ -15,6 +15,7 @@ do $t$
 declare
   u1 uuid := '00000000-0000-4000-8000-0000000000b1'; u2 uuid := '00000000-0000-4000-8000-0000000000b2'; ad uuid := '00000000-0000-4000-8000-0000000000b3';
   lid uuid; p public.payments; p2 public.payments; p3 public.payments; r text; pu timestamptz; pu2 timestamptz; n int; ok boolean;
+  u4 uuid := '00000000-0000-4000-8000-0000000000b4'; u5 uuid := '00000000-0000-4000-8000-0000000000b5'; pb public.payments; eu timestamptz; eu2 timestamptz;
 begin
   -- ===== нақша ва провайдер пешфарз баста =====
   begin perform public.pay_start(u1, 'mohona', 'dcnext'); raise exception 'ФАЛ: нақшаи хомӯш бо провайдери хомӯш харида шуд';
@@ -142,6 +143,105 @@ begin
   r := public.admin_pay_toggle('plan','sinov',false); if r <> 'not_found' then execute 'reset role'; raise exception 'ФАЛ: нақшаи синовиро хомӯш кардан мумкин: %', r; end if;
   select count(*) into n from public.admin_pay_summary(); if n = 0 then execute 'reset role'; raise exception 'ФАЛ: summary холӣ'; end if;
   execute 'reset role';
+
+  -- ================= МАҲСУЛОТ: китоб, аудио, иҷора, хизмат (як роҳ барои ҳама) =================
+  insert into auth.users(id, email) values (u4,'p-buyer@test.local'),(u5,'p-none@test.local');
+  insert into public.profiles(id, name, name_key, role) values (u4,'P-buyer','p-buyer','user'),(u5,'P-none','p-none','user');
+  insert into public.books(id, t, a, c, slug, premium, text_path, cover_path, published)
+    values (990001,'Т','А','fiction','pk990001',true,'pk990001/book.json','pk990001/c.jpg',true);
+  update public.app_flags set premium_on = true where id = 1;
+  insert into public.pay_plans(code, title, kind, target, days, price, active) values
+    ('k-990001','Китоб','book','990001',null,500,true), ('a-990001','Аудио','audio','990001',null,700,true),
+    ('ijora','Иҷора','book','990001',7,100,true), ('xizmat','Машварат','service','maslihat',null,2000,true);
+  begin insert into public.pay_plans(code,title,kind,target,days,price) values ('bad1','b','sub','x',30,1); raise exception 'ФАЛ: обуна бо target қабул шуд';
+  exception when check_violation then null; end;
+  begin insert into public.pay_plans(code,title,kind,target,days,price) values ('bad2','b','book',null,null,1); raise exception 'ФАЛ: китоб бе target қабул шуд';
+  exception when check_violation then null; end;
+  begin insert into public.pay_plans(code,title,kind,target,days,price) values ('bad3','b','sub',null,null,1); raise exception 'ФАЛ: обуна бе муддат қабул шуд';
+  exception when check_violation then null; end;
+
+  -- харидани китоб (абадӣ)
+  pb := public.pay_start(u4, 'k-990001', 'dcnext');
+  if pb.kind <> 'book' or pb.target <> '990001' or pb.days is not null or pb.amount <> 500 then raise exception 'ФАЛ: пардохти китоб: % % % %', pb.kind, pb.target, pb.days, pb.amount; end if;
+  r := public.pay_confirm(pb.id, 'TXN-B1', 500, null); if r <> 'ok' then raise exception 'ФАЛ: тасдиқи китоб %', r; end if;
+  select count(*) into n from public.entitlements where user_id = u4 and kind = 'book' and target = '990001' and until is null and revoked_at is null;
+  if n <> 1 then raise exception 'ФАЛ: ҳуқуқи китоб дода нашуд (%)', n; end if;
+  select premium_until into pu from public.profiles where id = u4; if pu is not null then raise exception 'ФАЛ: харидани китоб Премиум дод'; end if;
+  r := public.pay_confirm(pb.id, 'TXN-B1', 500, null); if r <> 'already' then raise exception 'ФАЛ: такрори китоб %', r; end if;
+  select count(*) into n from public.entitlements where user_id = u4; if n <> 1 then raise exception 'ФАЛ: хабари такрорӣ ҳуқуқи дуюм дод'; end if;
+  begin perform public.pay_start(u4, 'k-990001', 'dcnext'); raise exception 'ФАЛ: китоби харидашуда дубора фурӯхта шуд';
+  exception when others then if sqlerrm not like '%owned%' then raise; end if; end;
+  -- маблағи нодуруст барои китоб → ҳуқуқ нест
+  p := public.pay_start(u4, 'a-990001', 'dcnext');
+  r := public.pay_confirm(p.id, 'TXN-A0', 500, null); if r <> 'amount_mismatch' then raise exception 'ФАЛ: аудио бо нархи китоб %', r; end if;
+  if exists (select 1 from public.entitlements where user_id = u4 and kind = 'audio') then raise exception 'ФАЛ: бо маблағи нодуруст аудио дода шуд'; end if;
+  -- хизмат
+  p := public.pay_start(u4, 'xizmat', 'dcnext');
+  r := public.pay_confirm(p.id, 'TXN-S1', 2000, null); if r <> 'ok' then raise exception 'ФАЛ: хизмат %', r; end if;
+  -- иҷора: 7 рӯз, дубора — аз охираш дароз мешавад
+  p := public.pay_start(u5, 'ijora', 'dcnext'); r := public.pay_confirm(p.id, 'TXN-R1', 100, null);
+  select max(until) into eu from public.entitlements where user_id = u5;
+  if eu is null or eu < now() + interval '6 days 23 hours' or eu > now() + interval '7 days 1 hour' then raise exception 'ФАЛ: иҷора %', eu; end if;
+  p2 := public.pay_start(u5, 'ijora', 'dcnext'); r := public.pay_confirm(p2.id, 'TXN-R2', 100, null);
+  select max(until) into eu2 from public.entitlements where user_id = u5;
+  if eu2 < eu + interval '6 days 23 hours' then raise exception 'ФАЛ: иҷора ҷамъ нашуд'; end if;
+  r := public.pay_refund(p2.id, 'тест'); if r <> 'ok' then raise exception 'ФАЛ: refund-и иҷора %', r; end if;
+  select max(until) into eu2 from public.entitlements where user_id = u5 and revoked_at is null;
+  if eu2 is distinct from eu then raise exception 'ФАЛ: баъди refund иҷораи дуюм монд'; end if;
+
+  -- дастрасӣ ва файлҳо аз чашми корбар
+  perform set_config('request.jwt.claim.sub', u4::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u4)::text, true);
+  execute 'set local role authenticated';
+  if not public.has_access('book','990001') then execute 'reset role'; raise exception 'ФАЛ: китоби харидашуда кушода нест'; end if;
+  if public.has_access('audio','990001') then execute 'reset role'; raise exception 'ФАЛ: аудио бе харид кушода шуд'; end if;
+  if not public.has_access('service','maslihat') then execute 'reset role'; raise exception 'ФАЛ: хизмати харидашуда кушода нест'; end if;
+  if public.has_access('service','digar') then execute 'reset role'; raise exception 'ФАЛ: хизмати дигар кушода шуд'; end if;
+  if not public.can_read_book_file('pk990001/book.json') then execute 'reset role'; raise exception 'ФАЛ: файли китоби харидашуда баста'; end if;
+  select count(*) into n from public.entitlements where user_id <> u4; if n <> 0 then execute 'reset role'; raise exception 'ФАЛ: корбар хариди дигаронро мебинад'; end if;
+  begin insert into public.entitlements(user_id, kind, target) values (u4,'audio','990001'); execute 'reset role'; raise exception 'ФАЛ: корбар худаш ҳуқуқ сохт';
+  exception when others then if sqlerrm like 'ФАЛ%' then raise; end if; execute 'set local role authenticated'; end;
+  begin update public.entitlements set until = null, revoked_at = null; get diagnostics n = row_count; if n <> 0 then execute 'reset role'; raise exception 'ФАЛ: корбар ҳуқуқро тағйир дод'; end if;
+  exception when others then if sqlerrm like 'ФАЛ%' then raise; end if; execute 'set local role authenticated'; end;
+  begin perform public.admin_product_save('x1','X','book','990001',null,1,true); execute 'reset role'; raise exception 'ФАЛ: корбар маҳсулот сохт';
+  exception when others then if sqlerrm like 'ФАЛ%' then raise; end if; execute 'set local role authenticated'; end;
+  execute 'reset role';
+  perform set_config('request.jwt.claim.sub', u5::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u5)::text, true);
+  execute 'set local role authenticated';
+  if public.has_access('service','maslihat') then execute 'reset role'; raise exception 'ФАЛ: хизмат бе харид кушода шуд'; end if;
+  if not public.can_read_book_file('pk990001/c.jpg') then execute 'reset role'; raise exception 'ФАЛ: муқова баста'; end if;
+  execute 'reset role';
+  -- баргардонидани китоб → ҳуқуқ мегирад, файл баста, дубора харидан мумкин
+  r := public.pay_refund(pb.id, 'тест'); if r <> 'ok' then raise exception 'ФАЛ: refund-и китоб %', r; end if;
+  perform set_config('request.jwt.claim.sub', u4::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u4)::text, true);
+  execute 'set local role authenticated';
+  if public.has_access('book','990001') then execute 'reset role'; raise exception 'ФАЛ: баъди refund китоб кушода монд'; end if;
+  if public.can_read_book_file('pk990001/book.json') then execute 'reset role'; raise exception 'ФАЛ: баъди refund файл кушода монд'; end if;
+  execute 'reset role';
+  p := public.pay_start(u4, 'k-990001', 'dcnext'); if p.id is null then raise exception 'ФАЛ: баъди refund харидан нашуд'; end if;
+  -- обуна китоб ва аудиоро мекушояд, вале хизматро не
+  update public.profiles set premium_until = now() + interval '1 day' where id = u5;
+  perform set_config('request.jwt.claim.sub', u5::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', u5)::text, true);
+  execute 'set local role authenticated';
+  if not (public.has_access('book','990001') and public.has_access('audio','990001')) then execute 'reset role'; raise exception 'ФАЛ: обуна китобро накушод'; end if;
+  if public.has_access('service','maslihat') then execute 'reset role'; raise exception 'ФАЛ: обуна хизматро кушод'; end if;
+  execute 'reset role';
+  -- админ: маҳсулот месозад ва нархро иваз мекунад
+  perform set_config('request.jwt.claim.sub', ad::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', ad)::text, true);
+  execute 'set local role authenticated';
+  r := public.admin_product_save('k-990001','Китоб','book','990001',null,900,true); if r <> 'ok' then execute 'reset role'; raise exception 'ФАЛ: нархи нав %', r; end if;
+  r := public.admin_product_save('nav','Нав','book','123456789',null,900,true); if r <> 'bad_target' then execute 'reset role'; raise exception 'ФАЛ: китоби нест %', r; end if;
+  r := public.admin_product_save('Bad Code','Нав','service','x',null,900,true); if r <> 'bad_code' then execute 'reset role'; raise exception 'ФАЛ: рамзи нодуруст %', r; end if;
+  r := public.admin_product_save('sinov','X','sub',null,1,1,true); if r <> 'forbidden' then execute 'reset role'; raise exception 'ФАЛ: нақшаи синов иваз шуд %', r; end if;
+  r := public.admin_product_save('hafta','Як ҳафта','sub',null,null,500,false); if r <> 'bad_days' then execute 'reset role'; raise exception 'ФАЛ: обуна бе муддат %', r; end if;
+  r := public.admin_product_save('xizmat2','Хизмат','service','ozmun-ifm',null,1000,false); if r <> 'ok' then execute 'reset role'; raise exception 'ФАЛ: хизмат %', r; end if;
+  execute 'reset role';
+  select amount into n from public.payments where id = p.id; if n <> 500 then raise exception 'ФАЛ: нархи нав пардохти кӯҳнаро иваз кард'; end if;
+  p := public.pay_start(u4, 'k-990001', 'dcnext'); if p.amount <> 900 then raise exception 'ФАЛ: нархи нав истифода нашуд'; end if;
 
   raise notice 'ҲАМА ГУЗАШТ';
 end $t$;
