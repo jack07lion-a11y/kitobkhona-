@@ -115,4 +115,12 @@ module.exports=async t=>{
  await t.open({view:'me',flags:{premium:true,feat:{}}});
  await P.evaluate(()=>{S.role='admin';S.sheet='admhub';render()});
  t.ok(await P.evaluate(()=>[...document.querySelectorAll('.adm-tile')].some(b=>/Пардохтҳо/.test(b.innerText))),'админ: бахши «Пардохтҳо» ҳаст');
+ // 10) «Намоиши корбар»: админ мебинад, ки корбар чӣ мебинад
+ await t.open({view:'home',flags:{premium:true,feat:{}}});
+ await P.evaluate(()=>{S.role='admin';BOOKS.push({id:810,t:'Пулакӣ',a:'А',c:'fiction',col:['#0b7d57','#063'],prem:true})});
+ t.eq(await P.evaluate(()=>[locked(bk(810)),!!S.asUser]),[false,false],'админ: китоби пуллик кушода');
+ await P.evaluate(()=>{S.asUser=true});
+ t.eq(await P.evaluate(()=>locked(bk(810))),true,'«Намоиши корбар»: китоби пуллик баста');
+ await P.evaluate(()=>{S.asUser=true;S.premium=true});
+ t.eq(await P.evaluate(()=>locked(bk(810))),true,'«Намоиши корбар»: ҳатто бо Премиум баста (намоиш)');
 };
