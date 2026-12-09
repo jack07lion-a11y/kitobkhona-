@@ -1,6 +1,7 @@
 /* ---------- Liquid-glass tab bar (persistent, outside #app) ---------- */
 const TB={x:0,v:0,tx:0,lift:0,lv:0,tl:0,raf:0,drag:false,key:null,iw:0};
 const tabKeys=()=>TAB.map(t=>t[0]);
+const TB_BOOK='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M23 14.2C19 11.1 13.4 10.2 7.6 11.6c-.9.2-1.6 1-1.6 2v20.7c0 1.3 1.2 2.2 2.4 1.9 5-1.1 10.2-.4 14.6 2.4z"/><path fill="#fff" d="M25 14.2c4-3.1 9.6-4 15.4-2.6.9.2 1.6 1 1.6 2v20.7c0 1.3-1.2 2.2-2.4 1.9-5-1.1-10.2-.4-14.6 2.4z"/><path d="M12 17.2c3-.5 6 0 8.4 1.3M12 22.2c3-.5 6 0 8.4 1.3M36 17.2c-3-.5-6 0-8.4 1.3M36 22.2c-3-.5-6 0-8.4 1.3" fill="none" stroke="#13a56d" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></svg>';
 function tbMeasure(){const el=document.getElementById("tabbar"),row=el.querySelector(".tb-row");TB.row=row;TB.H=el.clientHeight;TB.iw=row.clientWidth/TAB.length;TB.ox=row.offsetLeft}
 const tbCenter=i=>TB.ox+TB.iw*(i+.5);
 const tbClamp=x=>Math.max(tbCenter(0),Math.min(tbCenter(TAB.length-1),x));
@@ -13,7 +14,8 @@ function tbDraw(){const el=document.getElementById("tabbar");if(!el||el.hidden||
  pill.style.cssText=`width:${pw}px;height:${ph}px;transform:translate3d(${TB.x-pw/2}px,5px,0);opacity:${Math.max(0,1-L*1.4)}`;
  lens.style.cssText=`width:${w}px;height:${h}px;transform:translate3d(${left}px,${top}px,0) scale(${1+sv},${1-sv*.55});opacity:${Math.min(1,L*1.6)}`;
  acc.style.cssText=`left:${row.offsetLeft-left}px;top:${row.offsetTop-top}px;width:${row.clientWidth}px;height:${row.clientHeight}px;transform-origin:${TB.x-row.offsetLeft}px 50%;transform:scale(${1+.16*Math.min(1,L)})`;
- const i=tbNearest(TB.x);el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>b.classList.toggle("hov",TB.lift>.05&&j===i))}
+ const i=tbNearest(TB.x),cc=i===tabKeys().indexOf("goal"),fab=el.querySelector(".tb-fab");el.classList.toggle("cc",cc);if(fab)fab.style.transform=cc?`scale(${1+.07*Math.min(1,L)})`:"";
+ el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>b.classList.toggle("hov",TB.lift>.05&&j===i))}
 function tbLoop(){const k=TB.drag?.32:.17,d=TB.drag?.62:.72;
  TB.v=(TB.v+(TB.tx-TB.x)*k)*d;TB.x+=TB.v;
  TB.lv=(TB.lv+(TB.tl-TB.lift)*.16)*.7;TB.lift+=TB.lv;
@@ -42,10 +44,10 @@ function syncTabs(){
  const key=S.gender||"-";
  if(TB.key!==key){TB.key=key;
   const items=TAB.map(([k,n,d])=>`<button class="tb-i" data-k="${k}">${P(k==="goal"?gi():d,2)}<span>${n}</span></button>`).join("");
-  el.innerHTML=`<div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div>`;
+  el.innerHTML=`<div class="tb-sh"><i></i></div><div class="tb-bg"></div><div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div><div class="tb-fab" aria-hidden="true">${TB_BOOK}</div>`;
   tbBind(el);TB.iw=0}
  const show=["home","lib","goal","comm","me"].includes(S.view);el.hidden=!show;if(!show)return;
- const i=tabKeys().indexOf(S.view);
+ const i=tabKeys().indexOf(S.view);const fb=el.querySelector(".tb-fab");if(fb)fb.classList.toggle("on",S.view==="goal");
  el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>{b.classList.toggle("on",j===i);if(j===i)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(!TB.drag&&!TB.raf){tbMeasure();TB.x=TB.tx=tbCenter(i);TB.lift=TB.tl=0;tbDraw()}
 }

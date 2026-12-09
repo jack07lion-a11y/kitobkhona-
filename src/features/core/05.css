@@ -1,10 +1,22 @@
 /* ---------- v12: liquid-glass tab bar ---------- */
-:root{--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
-.tb{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(min(100vw,460px) - 24px);height:66px;z-index:8;border-radius:999px;
- background:var(--tbbg);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
- box-shadow:var(--tbsh),inset 0 0 0 1px var(--tbedge),inset 0 1px 0 var(--tbedge);touch-action:none;user-select:none;-webkit-user-select:none;view-transition-name:tabbar}
+:root{--tbbg2:rgba(255,255,255,.9);--tbshc:rgba(0,0,0,.11);--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
+.tb{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(min(100vw,460px) - 24px);height:66px;z-index:8;
+ --R:min(41px,calc((min(100vw,460px) - 24px)/5*.56));--cy:11px;--d:calc(var(--R)*2 - 16px);
+ --tbm:radial-gradient(circle var(--R) at 50% var(--cy),#0000 97%,#000 98%),linear-gradient(90deg,#000 calc(50% - var(--R)),#0000 0),linear-gradient(90deg,#0000 calc(50% + var(--R)),#000 0),linear-gradient(#0000 var(--cy),#000 0);
+ touch-action:none;user-select:none;-webkit-user-select:none;view-transition-name:tabbar}
+/* ёфт: панел яклухт, аз боло «U» бурида; доира дар ичи бурида бо фосила меистад (сояву шиша дар ду қабати алоҳида: mask сояро намебурад) */
+.tb-bg,.tb-sh i{position:absolute;inset:0;border-radius:999px;-webkit-mask-image:var(--tbm);mask-image:var(--tbm);-webkit-mask-composite:source-in,source-over,source-over,source-over;mask-composite:intersect,add,add,add}
+.tb-bg{background:var(--tbbg2);box-shadow:inset 0 0 0 1px var(--tbedge),inset 0 1px 0 var(--tbedge)}
+.tb-sh{position:absolute;inset:0;filter:blur(10px);transform:translateY(6px);pointer-events:none}
+.tb-sh i{background:var(--tbshc)}
+.tb-fab{position:absolute;left:50%;top:calc(var(--cy) - var(--d)/2);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 38% 28%,#3ccb8a,#17a56e 60%,#0e8a5c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.24),0 6px 20px rgba(19,165,109,.42);transition:box-shadow .25s}
+.tb-fab svg{width:58%;height:58%;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.2))}
+.tb-fab.on{box-shadow:inset 0 0 0 3px rgba(255,255,255,.34),0 6px 26px rgba(19,165,109,.7)}
+.tb-i[data-k="goal"]{opacity:0}
+.tb.cc .tb-pill,.tb.cc .tb-lens{visibility:hidden}
 .tb[hidden]{display:none}
 .tb-row{position:absolute;inset:4px;display:flex}
 .tb-i{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;padding:0;color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:color .2s}
@@ -47,7 +59,7 @@ html.cx-editing .tb{pointer-events:none}
 .tb-acc{right:auto;bottom:auto;position:absolute}
 .tb-acc .tb-i{color:var(--orange)}
 .screen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-.mini{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.mini{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ppill{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tb{background:var(--bg)}}

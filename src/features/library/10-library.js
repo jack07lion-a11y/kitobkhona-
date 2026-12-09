@@ -36,7 +36,7 @@ function cover(b){
  const au=b.audio?`<span class="au">${FILL('<path d="M6 4v16l14-8z"/>')}</span>`:"";
  const cu=(b.cp&&CVU[b.cp])||b.cover;
  // зери расм ҳамеша муқоваи рангии худи китоб меистад (сиёҳ нест); расм баъди боршавӣ оҳиста пайдо мешавад
- const face=cu?coverFallback(b)+`<img src="${escH(cu)}" alt="" data-cb="${b.id}" data-cp="${escH(b.cp||"")}" onload="this.classList.add('ld')" onerror="coverErr(this)">`:coverFallback(b);
+ const face=cu?coverFallback(b)+`<img src="${escH(cu)}" alt="" loading="lazy" decoding="async" data-cb="${b.id}" data-cp="${escH(b.cp||"")}" onload="this.classList.add('ld')" onerror="coverErr(this)">`:coverFallback(b);
  return `<div class="cover art img b3d" style="--cvc:${escH((b.col&&b.col[1])||"#3a2f24")}"><div class="b3d-in"><div class="f f-front">${face}${au}</div><i class="f f-right"></i><i class="f f-back"></i><i class="f f-left"></i></div></div>`;
 }
 
@@ -62,7 +62,7 @@ function detail(){
   <div class="bd-hero pad"><div class="bd-cover">${cover(b)}</div><h1>${escH(b.t)}</h1><p class="bd-au">${escH(b.a)}</p>${fmtPill(b)}</div>
   <div class="pad bd-body">
    <div class="bd-stats">${FEAT("social")?`<div><small>Рейтинг</small><b><span style="color:#f2a93b">${FILL(I.star)}</span>—</b></div>`:""}<div><small>Давомнокӣ</small><b><span style="color:#3aa0d8">${P(I.clock,2)}</span>${b.audio?"—":"Матн"}</b></div>${FEAT("social")?`<div><small>Мехонанд</small><b><span style="color:var(--orange)">${P('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4 3.200-6 6.500-6s5.900 2 6.500 6M16 4.500a3.500 3.500 0 010 7M18 14c2 .7 3.300 2.700 3.500 6"/>',2)}</span>0</b></div>`:""}</div>
-   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b)?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
+   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b,"audio")?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
    <div class="bd-q"><button class="${S.lib.q.includes(b.id)?"on":""}" data-qtog="${b.id}">${P(I.list,2)}${S.lib.q.includes(b.id)?"Дар навбат":"Ба навбат гузоштан"}</button><button class="${isDone(b.id)?"on":""}" data-dtog="${b.id}">${P(I.flag,2)}${isDone(b.id)?"Хонда шуд":"Хонда шуд гуфтан"}</button></div>
    <p class="bd-desc">${escH(DESC[b.id]||b.desc||"")}</p>
    <div class="sec"><h2 class="bd-h">Батафсил</h2>
@@ -80,12 +80,12 @@ function detail(){
   </div></section>`;
 }
 
-async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){S.payId=id;S.sheet="pay";render();return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
+async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){payFor(id,"book");return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
 const isTx=b=>!!(b&&bpath(b)&&TX[b.id]);
 const mkey=id=>{const b=bk(id);return isTx(b)?(S.rdCh[id]||0)*1e5+(S.pages[id]||0):(S.pages[id]||0)};
 function mlabel(id,k){return isTx(bk(id))?`Боби ${Math.floor(k/1e5)+1}, саҳифаи ${k%1e5+1}`:`Саҳифаи ${k+1}`}
 function goChap(id,ci,p){S.rdCh[id]=ci;S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()}
-function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0)}
+function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0);try{bookNotice(id)}catch(_){}}
 function openAudio(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="audio";
  if(!S.au||S.au.id!==id){if(S.au)S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};const sv=S.apos[id]||{ch:0,pos:0};S.au={id,ch:sv.ch,pos:sv.pos,playing:true,speed:S.au?S.au.speed:1,sleep:0,sleepSet:0}}else S.au.playing=true;
  if(S.view!=="audio")S.apPrev=S.view;S.sheet=null;S.view="audio";render();window.scrollTo(0,0)}
@@ -138,7 +138,7 @@ function bindLibrary($$){
  $$("[data-lib-tog]",b=>b.onclick=()=>{const c=S.lib.c.find(x=>x.id===S.libC);if(!c)return;const n=+b.dataset.libTog;c.ids=c.ids.includes(n)?c.ids.filter(x=>x!==n):[...c.ids,n];save();render()});
  $$("[data-qtog]",b=>b.onclick=()=>{const n=+b.dataset.qtog,a=S.lib.q;S.lib.q=a.includes(n)?a.filter(x=>x!==n):[...a,n];save();toast(S.lib.q.includes(n)?"Ба навбат гузошта шуд":"Аз навбат бардошта шуд");render()});
  $$("[data-dtog]",b=>b.onclick=()=>{const n=+b.dataset.dtog,a=S.lib.d;S.lib.d=a.includes(n)?a.filter(x=>x!==n):[...a,n];if(!S.lib.d.includes(n)&&(S.prog[n]||0)>=100)S.prog[n]=99;save();toast(S.lib.d.includes(n)?"Хонда шуд":"Аз «Хонда шуда» бардошта шуд");render()});
- $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){S.payId=id;S.sheet="pay";render();return}
+ $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){payFor(id,"book");return}
   if(bb&&bpath(bb)){if(bb.have){toast("Китоб аллакай дар телефон аст");return}if(DLP[id]!=null)return;
    if(await fetchBook(bb)){render();toast("Боргирӣ шуд. Акнун бе интернет ҳам мехонед")}else toast("Боргирӣ нашуд. Интернетро санҷед");return}S.dlBook[id]=!S.dlBook[id];toast(S.dlBook[id]?"Барои хондан бе интернет нигоҳ дошта шуд":"Аз хотираи телефон тоза шуд");render()});
  $$("[data-author]",b=>b.onclick=()=>{S.q=b.dataset.author;S.chip="all";openSearch()});

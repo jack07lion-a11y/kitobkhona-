@@ -480,12 +480,24 @@ html[data-vt=down]::view-transition-new(root){animation-name:vt-stay}
 @media (prefers-reduced-motion:reduce){.sheet,.sh-bg{animation:none}}
 
 /* ---------- v12: liquid-glass tab bar ---------- */
-:root{--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
-.tb{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(min(100vw,460px) - 24px);height:66px;z-index:8;border-radius:999px;
- background:var(--tbbg);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
- box-shadow:var(--tbsh),inset 0 0 0 1px var(--tbedge),inset 0 1px 0 var(--tbedge);touch-action:none;user-select:none;-webkit-user-select:none;view-transition-name:tabbar}
+:root{--tbbg2:rgba(255,255,255,.9);--tbshc:rgba(0,0,0,.11);--tbbg:rgba(255,255,255,.72);--tbpill:rgba(0,0,0,.07);--tblens:rgba(253,253,253,.93);--tbedge:rgba(255,255,255,.75);--tbsh:0 10px 34px rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--tbbg2:rgba(32,31,30,.92);--tbshc:rgba(0,0,0,.5);--tbbg:rgba(32,31,30,.7);--tbpill:rgba(255,255,255,.13);--tblens:rgba(48,47,45,.93);--tbedge:rgba(255,255,255,.13);--tbsh:0 10px 34px rgba(0,0,0,.5)}
+.tb{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(min(100vw,460px) - 24px);height:66px;z-index:8;
+ --R:min(41px,calc((min(100vw,460px) - 24px)/5*.56));--cy:11px;--d:calc(var(--R)*2 - 16px);
+ --tbm:radial-gradient(circle var(--R) at 50% var(--cy),#0000 97%,#000 98%),linear-gradient(90deg,#000 calc(50% - var(--R)),#0000 0),linear-gradient(90deg,#0000 calc(50% + var(--R)),#000 0),linear-gradient(#0000 var(--cy),#000 0);
+ touch-action:none;user-select:none;-webkit-user-select:none;view-transition-name:tabbar}
+/* ёфт: панел яклухт, аз боло «U» бурида; доира дар ичи бурида бо фосила меистад (сояву шиша дар ду қабати алоҳида: mask сояро намебурад) */
+.tb-bg,.tb-sh i{position:absolute;inset:0;border-radius:999px;-webkit-mask-image:var(--tbm);mask-image:var(--tbm);-webkit-mask-composite:source-in,source-over,source-over,source-over;mask-composite:intersect,add,add,add}
+.tb-bg{background:var(--tbbg2);box-shadow:inset 0 0 0 1px var(--tbedge),inset 0 1px 0 var(--tbedge)}
+.tb-sh{position:absolute;inset:0;filter:blur(10px);transform:translateY(6px);pointer-events:none}
+.tb-sh i{background:var(--tbshc)}
+.tb-fab{position:absolute;left:50%;top:calc(var(--cy) - var(--d)/2);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 38% 28%,#3ccb8a,#17a56e 60%,#0e8a5c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.24),0 6px 20px rgba(19,165,109,.42);transition:box-shadow .25s}
+.tb-fab svg{width:58%;height:58%;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.2))}
+.tb-fab.on{box-shadow:inset 0 0 0 3px rgba(255,255,255,.34),0 6px 26px rgba(19,165,109,.7)}
+.tb-i[data-k="goal"]{opacity:0}
+.tb.cc .tb-pill,.tb.cc .tb-lens{visibility:hidden}
 .tb[hidden]{display:none}
 .tb-row{position:absolute;inset:4px;display:flex}
 .tb-i{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;padding:0;color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:color .2s}
@@ -528,7 +540,7 @@ html.cx-editing .tb{pointer-events:none}
 .tb-acc{right:auto;bottom:auto;position:absolute}
 .tb-acc .tb-i{color:var(--orange)}
 .screen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-.mini{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.mini{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .ppill{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tb{background:var(--bg)}}
@@ -902,14 +914,50 @@ html{overscroll-behavior-y:contain}
 @keyframes ptrs{to{transform:rotate(360deg)}}
 .ptr-m{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 26px);text-align:center;font:800 14px var(--font);color:var(--ink);opacity:0;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){.ptr.spin .ptr-r{animation-duration:1.7s}}
+/* ---- Суръат: намоиши сабук барои телефонҳои суст (data-perf на <html>) ----
+   mid  — шишаи нимшаффоф ва ҳаракатҳои беохир хомӯш, гузариши саҳифа бе View Transition.
+   low  — илова: соя ва филтрҳои вазнин, ҳаракатҳои кӯтоҳ, рӯйхатҳои дароз бо content-visibility. */
+.pf-b{min-height:44px;flex-direction:row;justify-content:center;padding:10px 4px;font-size:13px}
+/* ҳамаи рӯйхатҳои дароз: сатрҳои берун аз экран ҳисоб карда намешаванд (ҳама дараҷа) */
+.rt-row{content-visibility:auto;contain-intrinsic-size:auto 72px}
+
+html[data-perf="mid"] *,html[data-perf="low"] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-perf="mid"] .tb-bg,html[data-perf="low"] .tb-bg{background:var(--bg)}
+html[data-perf="low"] .tb-sh{display:none}
+html[data-perf="mid"] .nb,html[data-perf="low"] .nb{background:color-mix(in srgb,var(--bg) 97%,transparent)}
+html[data-perf="mid"] .rd-gl,html[data-perf="mid"] .rd-gc,html[data-perf="mid"] .rd-gp,html[data-perf="low"] .rd-gl,html[data-perf="low"] .rd-gc,html[data-perf="low"] .rd-gp{background:rgba(255,255,255,.9)}
+html[data-perf="mid"] .rd.dark .rd-gl,html[data-perf="mid"] .rd.dark .rd-gc,html[data-perf="mid"] .rd.dark .rd-gp,html[data-perf="low"] .rd.dark .rd-gl,html[data-perf="low"] .rd.dark .rd-gc,html[data-perf="low"] .rd.dark .rd-gp,
+html[data-perf="mid"] .dk .rd-gl,html[data-perf="mid"] .dk .rd-gc,html[data-perf="mid"] .dk .rd-gp,html[data-perf="low"] .dk .rd-gl,html[data-perf="low"] .dk .rd-gc,html[data-perf="low"] .dk .rd-gp{background:rgba(40,40,44,.92)}
+/* ҳаракатҳои беохири ороишӣ (спиннер ва скелет мемонад) */
+html[data-perf="mid"] .witem.focus .readbtn,html[data-perf="low"] .witem.focus .readbtn,
+html[data-perf="mid"] .c3-t,html[data-perf="low"] .c3-t,
+html[data-perf="mid"] .rel-dot,html[data-perf="low"] .rel-dot,
+html[data-perf="mid"] .fab,html[data-perf="low"] .fab,html[data-perf="mid"] .fab::after,html[data-perf="low"] .fab::after{animation:none!important}
+
+html[data-perf="low"] .enter>*,html[data-perf="low"] .enter .pad>*,html[data-perf="low"] .login.enter .lg{animation-duration:.12s!important;animation-delay:0s!important}
+html[data-perf="low"] .pd-blk{animation:none}
+html[data-perf="low"] .cover.b3d{filter:none}
+html[data-perf="low"] .c3-sh{filter:none}
+html[data-perf="low"] .rt-row,html[data-perf="low"] .row,html[data-perf="low"] .card{box-shadow:none}
+html[data-perf="low"] .rt-hero::before{display:none}
 /* муқова: расм оҳиста пайдо мешавад, зери он муқоваи рангии китоб (сиёҳ не) */
 .b3d .f-front img{opacity:0;transition:opacity .35s ease}
 .b3d .f-front img.ld{opacity:1}
 @media (prefers-reduced-motion:reduce){.b3d .f-front img{transition:none}}
+.bknotice{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:200;max-width:520px;margin:0 auto;border:0;text-align:left;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:16px;font:600 13px/1.45 inherit;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:bknin .3s ease both}
+.bknotice.out{opacity:0;transform:translateY(-8px);transition:.3s}
+@keyframes bknin{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.bknotice{animation:none}}
 /* Китоб: ўлчови катта ҳангоми сурилиш */
 .rd-scr.big{touch-action:none;-webkit-tap-highlight-color:transparent}
 .rd-zb{position:absolute;bottom:100%;transform:translateX(-50%);margin-bottom:4px;padding:8px 16px;border-radius:14px;background:var(--orange,#0b7d57);color:#fff;font-weight:800;font-size:22px;letter-spacing:.3px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
 .rd-scr.zoom::-webkit-slider-thumb{transform:scale(1.35)}
+/* сухани дастаи Китобхона дар оғози китоб: саҳифаи алоҳида, баъд ном */
+.rd-flow .rd-pre{break-after:column;-webkit-column-break-after:always;padding-bottom:.4em;font-size:.86em;line-height:1.48}
+.rd-flow .rd-pre h3{font-family:var(--ff);font-size:1.15em;text-align:center;margin:.2em 0 .7em}
+.rd-flow .rd-pre .rd-sig{text-align:right;text-indent:0;font-style:italic;color:var(--pgmut)}
+.rd-flow.vm .rd-pre,.vm .rd-flow .rd-pre{break-after:auto;margin-bottom:1.6em;padding-bottom:1em;border-bottom:1px solid rgba(128,128,128,.3)}
+@media (max-height:700px){.rd-flow .rd-pre{font-size:.76em;line-height:1.42}.rd-flow .rd-pre p{margin-bottom:.5em}}
 /* ---------- слайдери саҳифа: қабати ламс (range-и ҷойи худ ламсро намегирад) ---------- */
 .rd-sw{position:relative;flex:1;min-width:0;display:flex;align-items:center}
 .rd-sw .rd-scr{pointer-events:none;flex:1;margin:0 4px}
@@ -961,6 +1009,58 @@ html{overscroll-behavior-y:contain}
 .rd.dock .rd-as{transform:translate(124px,calc(-50% - 64px)) scale(.7,1)}
 .rd.dock .rd-gl,.rd.dock .rd-as{transform-origin:100% 50%}
 @media (prefers-reduced-motion:reduce){.rd .rd-gl,.rd .rd-as{transition:opacity .2s}}
+.qt-menu{position:fixed;z-index:40;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(112px + env(safe-area-inset-bottom,0px));display:flex;background:#1f1d1b;color:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);overflow:hidden;animation:qtin .16s ease-out}
+.qt-menu button{border:0;background:none;color:#fff;font-weight:600;font-size:15px;padding:12px 18px;-webkit-tap-highlight-color:transparent}
+.qt-menu button+button{border-left:1px solid rgba(255,255,255,.18)}
+.qt-menu button:active{background:rgba(255,255,255,.14)}
+@keyframes qtin{from{opacity:0;transform:translateY(-4px)}}
+.qt-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.qt-sh{width:100%;max-width:460px;max-height:94vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;animation:sheetup .4s cubic-bezier(.32,.72,0,1)}
+.qt-hd{display:flex;align-items:center;justify-content:center;position:relative;min-height:36px}
+.qt-hd b{font-size:19px;font-weight:800}
+.qt-hd .sh-x{position:absolute;right:0}
+.qt-pv{display:flex;justify-content:center}
+.qt-pv canvas{max-width:100%;max-height:52vh;width:auto;height:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.qt-fm{display:flex;justify-content:center;gap:18px}
+.qt-fm button{width:56px;height:56px;border:0;background:none;display:grid;place-items:center;border-radius:12px}
+.qt-fm i{display:block;border:2px solid var(--muted);border-radius:4px}
+.qt-fm .sq{width:28px;height:28px}.qt-fm .tl{width:28px;height:44px}
+.qt-fm .on i{background:#13a56d;border-color:#13a56d}
+.qt-go{display:flex;align-items:center;justify-content:center;gap:10px}
+.qt-go .ico{width:22px;height:22px}
+/* ИФМ: чархи номинатсияҳо */
+:root{--ifo:#3a2d1c;--ifi:#f7f0e1;--ifh:#fffaf0}
+:root[data-theme="dark"]{--ifo:#55504a;--ifi:#f4f0e8;--ifh:#1d2621}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="paper"]){--ifo:#55504a;--ifi:#f4f0e8;--ifh:#1d2621}}
+.ifm{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.ifm-top{display:flex;align-items:center;gap:12px;padding:16px 20px 0;font-size:14px;font-weight:600;color:var(--muted)}
+.ifm-rb{width:40px;height:40px;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ifm-rb svg{width:20px;height:20px}
+.ifm-h{margin:14px 20px 0;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.ifm-s{margin:6px 20px 0;color:var(--muted);font-size:15px;font-weight:500}
+.ifm-st{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;flex:1;min-height:320px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;outline:none;
+ background:radial-gradient(70% 55% at 50% 50%,var(--ifh),transparent 75%)}
+.ifm-halo{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;will-change:opacity}
+.ifm-halo i:first-child{position:absolute;left:-145px;top:-145px;width:290px;height:290px;border-radius:50%;background:radial-gradient(closest-side,#13a56d6b,#13a56d24 50%,#13a56d00)}
+.ifm-halo i:last-child{position:absolute;left:-76px;top:86px;width:152px;height:22px;border-radius:50%;background:radial-gradient(closest-side,#0b6b4a52,#0b6b4a00)}
+.ifm-it{position:absolute;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;will-change:transform;backface-visibility:hidden}
+.ifm-orb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--ifo);
+ box-shadow:0 0 0 3px var(--bg),0 16px 30px -18px #00000080,inset 0 1px 0 #ffffff26}
+.ifm-orb:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #ffffff1f}
+.ifm-gl{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1cc084,#0f9a64 70%,#0b7f52);opacity:0;box-shadow:0 18px 40px -12px #13a56da6,0 0 70px -10px #13a56d8c}
+.ifm-orb svg{width:62px;height:62px;fill:var(--ifi);position:relative;z-index:1}
+.ifm-info{padding:0 20px 24px;text-align:center}
+.ifm-nm{min-height:56px;display:flex;align-items:flex-end;justify-content:center;font-size:24px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.ifm-ds{margin-top:4px;font-size:14px;color:var(--muted);font-weight:500;min-height:21px}
+.ifm-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.ifm-dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s,background .25s}
+.ifm-dots i.on{width:20px;background:var(--ink)}
+.ifm-hint{margin-top:12px;font-size:13px;color:var(--muted)}
+.ifm-hero{margin:16px 20px 0;border-radius:28px;padding:22px;background:var(--ink);color:var(--bg);display:flex;gap:16px;align-items:center}
+.ifm-hi{width:68px;height:68px;border-radius:50%;background:#13a56d;display:grid;place-items:center;flex:none}
+.ifm-hi svg{width:38px;height:38px;fill:#fff}
+.ifm-hero b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.015em}.ifm-hero span{font-size:13px;opacity:.75}
+.ifm-soon{margin:16px 20px 0;padding:18px;border-radius:22px;background:var(--card);font-size:15px;line-height:1.5}.ifm-soon b{display:block;margin-bottom:4px}
 /* Асосӣ: тугмаҳои жанр, корти «Нав», нишони НАВ дар муқова */
 .hchips{margin-top:2px}
 .chip .cnt{margin-left:8px;background:#f4b73c;color:#3a2700;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px;vertical-align:middle}
@@ -1022,8 +1122,42 @@ html{overscroll-behavior-y:contain}
 .rbadge.g{color:#8a5a00;box-shadow:0 0 16px rgba(242,169,59,.5)}.rbadge.g::before{background:conic-gradient(from 210deg,#b57a00,#ffe27a 32%,#f2a93b 58%,#ffe27a 82%,#b57a00)}
 .rbadge.s{color:#4a5568;box-shadow:0 0 14px rgba(170,179,192,.5)}.rbadge.s::before{background:conic-gradient(from 210deg,#8e98a8,#f4f6f9 32%,#aab3c0 58%,#f4f6f9 82%,#8e98a8)}
 .rbadge.b{color:#7a4318;box-shadow:0 0 14px rgba(185,112,58,.45)}.rbadge.b::before{background:conic-gradient(from 210deg,#8a4a1c,#f6c79a 32%,#b9703a 58%,#f6c79a 82%,#8a4a1c)}
+.rt-hero{position:relative;overflow:hidden;color:#fff;padding:14px max(14px,env(safe-area-inset-left,0px)) 0;margin:-8px -8px 0;background:linear-gradient(180deg,#2f5f38,#6aab62)}
+.rt-hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from -6deg at 50% 78%,rgba(255,255,255,.075) 0 7deg,transparent 7deg 14deg);-webkit-mask:radial-gradient(ellipse at 50% 78%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 78%,#000 20%,transparent 75%)}
+.rt-hero>*{position:relative}
+.rt-hero .round{background:rgba(255,255,255,.18);color:#fff}
+.rt-body{display:flex;flex-direction:column}
 .rt-top{display:flex;align-items:center;gap:14px;margin:6px 0 2px}.rt-top h1{margin:0;font:700 30px/1.1 Lora,Georgia,serif}
-.rt-sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.rt-sub{margin:0 0 4px;color:rgba(255,255,255,.92);font-size:14px}
+.rt-body .rt-tabs{margin-top:2px}
+/* подиум */
+.pd{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;margin-top:22px}
+.pd-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pd-who{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 4px 30px;text-align:center;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;font:inherit}
+.pd-av{position:relative;width:78px;height:78px;border-radius:50%;padding:3px;background:var(--rg);display:block}
+.pd-col.p1 .pd-av{width:100px;height:100px}
+.pd-face{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.92);background:linear-gradient(135deg,#0b7d57,#63d48f)}
+.pd-face img{width:100%;height:100%;object-fit:cover;display:block}.pd-face svg{width:56%;height:56%}
+.pd-medal{position:absolute;right:-8px;bottom:-4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 Inter,system-ui,sans-serif;color:var(--mt);background:var(--rg);border:2.5px solid rgba(255,255,255,.95);box-shadow:0 3px 9px rgba(0,0,0,.3)}
+.pd-col.p1 .pd-medal{width:38px;height:38px;font-size:19px}
+.pd-nm{font:700 14px/1.2 Inter,system-ui,sans-serif;max-width:100%;overflow-wrap:anywhere;word-break:break-word;display:block}
+.pd-col.p1 .pd-nm{font-size:15px}
+.pd-mn{font:700 13px/1.1 Inter,system-ui,sans-serif;opacity:.92;font-variant-numeric:tabular-nums}
+.pd-col.p1{--rg:linear-gradient(135deg,#ffe27a,#f2a93b);--mt:#6b4300}
+.pd-col.p2{--rg:linear-gradient(135deg,#f4f6f9,#aab3c0);--mt:#38414f}
+.pd-col.p3{--rg:linear-gradient(135deg,#f6c79a,#b9703a);--mt:#4a2508}
+.pd-blk{position:relative;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,#3b3b3b,#262626);transform-origin:bottom;animation:pdrise .7s cubic-bezier(.2,.8,.2,1) both}
+.pd-blk span{font:800 64px/1 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#9a9a9a,#5a5a5a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-top:10px}
+.pd-blk::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:#4d5a4a;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.pd-col.p1 .pd-blk{height:150px}.pd-col.p1 .pd-blk span{font-size:76px}
+.pd-col.p2 .pd-blk{height:108px;animation-delay:.08s}.pd-col.p2 .pd-blk::before{clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.pd-col.p3 .pd-blk{height:80px;animation-delay:.16s}.pd-col.p3 .pd-blk::before{clip-path:polygon(0 0,91% 0,100% 100%,0 100%)}
+@keyframes pdrise{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.pd-col:empty{min-height:1px}
+.rt-body{padding-top:18px}
+.rt-tabs{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.rt-tabs::-webkit-scrollbar{display:none}
+.rt-tab{flex:none;border:0;border-radius:99px;padding:9px 13px;background:var(--card);color:var(--ink);font:700 15px Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt-tab.on{background:linear-gradient(135deg,#0b7d57,#13a56d);color:#fff}
 .rt-list{display:flex;flex-direction:column;gap:10px}
 .rt-row{display:grid;grid-template-columns:44px 50px 1fr 20px;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:22px;padding:11px 14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .rt-row:active{transform:scale(.98)}
@@ -1057,7 +1191,8 @@ html{overscroll-behavior-y:contain}
 .ru-bio{margin:6px 0 0;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.ru-bio.mut{color:var(--muted)}
 /* доираи «Рейтинг» дар маркази Озмун: хурдтар */
 .cx-b.sm{width:72px;height:72px;margin:-36px 0 0 -36px}
-@media (prefers-reduced-motion:reduce){.rt-row{transition:none}}
+@media (prefers-reduced-motion:reduce){.rt-row{transition:none}.pd-blk{animation:none}}
+.rt-more{display:grid;place-items:center;padding:14px 0 4px;min-height:48px}
 .cons{display:flex;flex-direction:column;gap:10px;text-align:left}
 .cons-age{display:flex;gap:8px}
 .cons-age .pill{flex:1;opacity:.75}
@@ -1074,6 +1209,31 @@ html{overscroll-behavior-y:contain}
 .del-n span{font-variant-numeric:tabular-nums}
 .del-bar{height:10px;border-radius:6px;background:rgba(198,40,40,.18);overflow:hidden;margin:8px 0 10px}
 .del-bar i{display:block;height:100%;background:#c62828;transition:width .25s linear}
+/* Пардохт: интихоби муҳлат ва роҳ, интизор, хато */
+.pay-cap{font-size:12.5px;font-weight:800;color:var(--muted);text-align:left;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.pay-opts{display:flex;flex-direction:column;gap:8px}
+.pay-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border:2px solid transparent;border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left}
+.pay-opt b{flex:1;font-size:15px}.pay-opt span{font-weight:800}.pay-opt i{font-style:normal;font-size:11px;color:var(--orange);font-weight:800}
+.pay-opt.on{border-color:#0aa86a;background:rgba(10,168,106,.08)}
+.pay-price{margin-top:14px}.pay-price span{font-size:14px}
+.pay-err{color:#d6453d;font-weight:700;font-size:14px;margin:10px 0}
+.pay-btn:disabled{opacity:.55;box-shadow:none}
+.pay-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-weight:700}
+.pay-spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--card);border-top-color:#0aa86a;animation:pay-sp 1s linear infinite}
+@keyframes pay-sp{to{transform:rotate(360deg)}}
+.pay-k{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.prod-f{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:14px;border-radius:16px;background:var(--card)}
+.prod-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.prod-f label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.prod-f input:not([type=checkbox]),.prod-f select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.prod-b{display:flex;flex-direction:column;gap:6px}
+/* Ойнаи «Ҳоло ҳам хонда истодаед?» (хониши худкор) */
+.rcask{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(12,18,14,.62)}
+.rcask-c{width:100%;max-width:340px;text-align:center;background:var(--bg);color:var(--ink);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:12px}
+.rcask-i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0b7d57,#13a56d)}.rcask-i .ico{width:28px;height:28px}
+.rcask-c h2{margin:4px 0 0;font:700 22px/1.25 Lora,Georgia,serif;overflow-wrap:anywhere}
+.rcask-c p{margin:0;color:var(--muted);font-size:15px;line-height:1.4}
+.rcask-b{margin-top:8px;width:100%;min-height:52px;font-size:17px}
 
 /* ---------- алоқа бо корбарон ---------- */
 .stg b.sm{font-size:17px;line-height:1.2}
@@ -1226,7 +1386,7 @@ select.pe-i{appearance:auto}
 .wuadm small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
 </style>
 
-<script>window.__t0=performance.now();window.__after=[];window.afterSplash=function(f){if(window.__splDone)f();else window.__after.push(f)};try{var __o=JSON.parse(localStorage.getItem("kitob10")||"null"),__t=(__o&&__o.theme)||"paper";if(__t!=="auto")document.documentElement.dataset.theme=__t}catch(e){}setTimeout(function(){var e=document.getElementById("spl");e&&e.remove();if(!window.__splDone){window.__splDone=true;while(window.__after.length){try{window.__after.shift()()}catch(_){}}}},9000)</script>
+<script>window.__t0=performance.now();window.__after=[];window.afterSplash=function(f){if(window.__splDone)f();else window.__after.push(f)};try{var __o=JSON.parse(localStorage.getItem("kitob10")||"null"),__t=(__o&&__o.theme)||"paper";if(__t!=="auto")document.documentElement.dataset.theme=__t}catch(e){}try{var __p=JSON.parse(localStorage.getItem("kitob_perf")||"null"),__q=__p&&(["low","mid","high"].indexOf(__p.m)>=0?__p.m:__p.a);if(__q)document.documentElement.dataset.perf=__q}catch(e){}setTimeout(function(){var e=document.getElementById("spl");e&&e.remove();if(!window.__splDone){window.__splDone=true;while(window.__after.length){try{window.__after.shift()()}catch(_){}}}},9000)</script>
 <div id="spl" aria-hidden="true"><div class="sx-fly"><svg class="sx-fill" viewBox="0 0 100 100" shape-rendering="geometricPrecision"><defs>
 <linearGradient id="sgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#075a42"/><stop offset="1" stop-color="#2fb583"/></linearGradient>
 <linearGradient id="sgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14a06b"/><stop offset="1" stop-color="#93e6b8"/></linearGradient>
@@ -2315,7 +2475,96 @@ function bindMake(){if(S.sheet!=="admmake")return;const d=MKS,$=id=>document.get
 ["китоби нав","новых книг","ta yangi kitob","new books"],
 ["Аз рӯи хондан ва ҷустуҷӯи шумо","По вашему чтению и поиску","Oʻqishingiz va qidiruvingiz asosida","Based on your reading and searches"],
 ["Барои оғоз, китобҳои гуногун","Для начала — разные книги","Boshlash uchun turli kitoblar","To start, a mix of books"],
-["Ҳоло китоб нест","Пока книг нет","Hozircha kitob yoʻq","No books yet"]
+["Ҳоло китоб нест","Пока книг нет","Hozircha kitob yoʻq","No books yet"],
+["Ахлоқ ва ҳикмати шарқӣ","Восточная этика и мудрость","Sharq axloqi va hikmati","Eastern ethics and wisdom"],
+["Андарз, ҳикмат ва тарбия аз адибони мо","Наставления, мудрость и воспитание от наших классиков","Bizning adiblardan pand, hikmat va tarbiya","Advice, wisdom and upbringing from our own writers"],
+["Дар китоб ҷо-ҷо хатои ҳарфӣ, ҷумла ё сохтор метавонад бошад: бубахшед. Корҳои техникӣ душвор аст ва вақт, қувват, маблағ ва китобҳои аслӣ мехоҳад. Агар хоҳед кумак кунед, ба мо дар Телеграм нависед (@kitobkhona_official) ва нусхаи аслии ин китобро ҳамчун PDF бо МАТНИ электронӣ (на расм) фиристед.","В книге местами возможны опечатки, ошибки в предложениях или в структуре: просим прощения. Технические работы сложны и требуют времени, сил, денег и подлинных книг. Если хотите помочь, напишите нам в Телеграм (@kitobkhona_official) и пришлите оригинал этой книги в виде PDF с ЭЛЕКТРОННЫМ ТЕКСТОМ (не картинкой).","Kitobda ba'zi joylarda harf, gap yoki tuzilish xatolari bo'lishi mumkin: uzr so'raymiz. Texnik ishlar qiyin va vaqt, kuch, mablag' hamda asl kitoblarni talab qiladi. Yordam bermoqchi bo'lsangiz, Telegramda (@kitobkhona_official) yozing va shu kitobning asl nusxasini ELEKTRON MATNLI PDF (rasm emas) shaklida yuboring.","The book may contain occasional typos or errors in sentences or structure: we apologize. Technical work is hard and needs time, effort, money and original books. If you want to help, write to us on Telegram (@kitobkhona_official) and send the original of this book as a PDF with ELECTRONIC TEXT (not an image)."],
+["Топ 10", "Топ 10", "Top 10", "Top 10"],
+["Топ 100", "Топ 100", "Top 100", "Top 100"],
+["Топ 1000", "Топ 1000", "Top 1000", "Top 1000"],
+["Ба хонандаи азиз!", "Дорогой читатель!", "Aziz oʻquvchi!", "Dear reader,", "x"],
+["Салом ва хуш омадед ба Китобхона! Мо дастаи Китобхонаем ва орзу дорем, ки китобҳои классикӣ, умумӣ ва бестселлерҳои тоҷикӣ дар телефони ҳар хонанда дастрас бошанд.", "Здравствуйте и добро пожаловать в Китобхона! Мы — команда Китобхона и мечтаем, чтобы классические, общие и бестселлеры таджикской книги были доступны каждому читателю в его телефоне.", "Assalomu alaykum, Kitobxonaga xush kelibsiz! Biz Kitobxona jamoasimiz va tojik klassik, umumiy kitoblari hamda bestsellerlari har bir oʻquvchining telefonida qoʻl ostida boʻlishini orzu qilamiz.", "Hello, and welcome to Kitobkhona! We are the Kitobkhona team, and we dream of every reader having classic, general-interest and bestselling Tajik books on their phone.", "x"],
+["Матни китобҳо бо ёрии зеҳни сунъӣ омода шудааст. Баъзе китобҳо аз файлҳои PDF гирифта шудаанд, баъзеи дигар нусхаҳои куҳани аксбардоришудаанд, ки саҳифаҳояшон бо гузашти замон осеб дидаанд: ҳарфҳо каҷ ё норавшан, сатрҳо нохонда ё аз об вайрон шудаанд. Аз ин рӯ дар матн хато ё сатри афтода вомехӯрад.", "Тексты книг подготовлены с помощью искусственного интеллекта. Часть книг получена из PDF-файлов, другие — старые сфотографированные издания, страницы которых со временем пострадали: буквы искривлены или нечётки, строки не читаются или испорчены водой. Поэтому в тексте встречаются ошибки или пропущенные строки.", "Kitoblar matni sunʼiy intellekt yordamida tayyorlangan. Ba’zi kitoblar PDF fayllardan olingan, boshqalari esa suratga olingan eski nusxalar boʻlib, ularning sahifalari vaqt oʻtishi bilan shikastlangan: harflar qiyshaygan yoki xira, satrlar oʻqilmaydi yoki suvdan buzilgan. Shu sababli matnda xato yoki tushib qolgan satr uchrashi mumkin.", "The books’ text was prepared with the help of artificial intelligence. Some books come from PDF files, others are old photographed copies whose pages have been damaged over time: letters are bent or blurred, lines are unreadable or ruined by water. So you may find a mistake or a missing line.", "x"],
+["Пешакӣ узр мепурсем ва кӯшиш мекунем, ки хатоҳоро ислоҳ кунем. Агар файли аслии китобро (Word ё шакли электронии дуруст) дошта бошед ва бо иҷозати соҳибони ҳуқуқ ба мо диҳед, ин ёрии бузург мешавад.", "Заранее просим прощения и постараемся исправить ошибки. Если у вас есть исходный файл книги (Word или верная электронная версия) и вы передадите его нам с разрешения правообладателей, это будет большой помощью.", "Oldindan uzr soʻraymiz va xatolarni tuzatishga harakat qilamiz. Agar kitobning asl fayli (Word yoki toʻgʻri elektron shakli) sizda boʻlsa va huquq egalarining ruxsati bilan bizga bersangiz, bu katta yordam boʻladi.", "We apologize in advance and will try to correct the mistakes. If you have the original file of a book (Word or a correct electronic version) and pass it to us with the rights holders’ permission, it will be a great help.", "x"],
+["Мутолиаи хуш орзу мекунем. Ташаккур, ки бо мо ҳастед!", "Желаем приятного чтения. Спасибо, что вы с нами!", "Yoqimli mutolaa tilaymiz. Biz bilan boʻlganingiz uchun rahmat!", "We wish you pleasant reading. Thank you for being with us!", "x"],
+["Дастаи Китобхона", "Команда Китобхона", "Kitobxona jamoasi", "The Kitobkhona team", "x"],
+["Суръати барнома", "Скорость приложения", "Ilova tezligi", "App speed"],
+["Сабук", "Лёгкий", "Yengil", "Light"],
+["Миёна", "Средний", "Oʻrtacha", "Medium"],
+["Пурра", "Полный", "Toʻliq", "Full"],
+["Худкор: барнома телефонро ҳуди худ месанҷад ва ба он мувофиқ мешавад.", "Авто: приложение само проверяет телефон и подстраивается под него.", "Avto: ilova telefonni oʻzi tekshiradi va unga moslashadi.", "Auto: the app checks your phone by itself and adapts to it."],
+["Сабук: ҳаракатҳо ва шишаи нимшаффоф хомӯш, барои телефонҳои суст.", "Лёгкий: анимации и полупрозрачное стекло отключены, для слабых телефонов.", "Yengil: harakatlar va yarim shaffof shisha oʻchirilgan, zaif telefonlar uchun.", "Light: animations and frosted glass are off, for slower phones."],
+["Миёна: шишаи нимшаффоф хомӯш, ҳаракатҳои асосӣ мемонанд.", "Средний: полупрозрачное стекло отключено, основные анимации остаются.", "Oʻrtacha: yarim shaffof shisha oʻchirilgan, asosiy harakatlar qoladi.", "Medium: frosted glass is off, main animations stay."],
+["Пурра: ҳамаи ҳаракатҳо ва зебоӣ, барои телефонҳои қавӣ.", "Полный: все анимации и красота, для мощных телефонов.", "Toʻliq: barcha harakatlar va goʻzallik, kuchli telefonlar uchun.", "Full: all animations and visual effects, for powerful phones."],
+["Хониши худкор истод. Барои давом додан тугмаро пахш кунед.", "Автопрокрутка остановлена. Нажмите кнопку, чтобы продолжить.", "Avtomatik oʻqish toʻxtadi. Davom etish uchun tugmani bosing.", "Auto-scroll has stopped. Tap the button to continue."],
+["Ҳа, мехонам", "Да, читаю", "Ha, oʻqiyapman", "Yes, I'm reading"],
+["Нусха", "Копировать", "Nusxa", "Copy"],
+["Иқтибос", "Цитата", "Iqtibos", "Quote"],
+["Иқтибос гирифтан", "Создать цитату", "Iqtibos olish", "Create a quote"],
+["Нусха шуд", "Скопировано", "Nusxalandi", "Copied"],
+["Мураббаъ", "Квадрат", "Kvadrat", "Square"],
+["Амудӣ", "Вертикальный", "Vertikal", "Vertical"],
+["Тасвир захира шуд", "Изображение сохранено", "Rasm saqlandi", "Image saved"],
+["Иқтибос тайёр нашуд", "Не удалось создать цитату", "Iqtibos tayyorlanmadi", "Could not create the quote"],
+["Обуна фаъол шуд", "Подписка активна", "Obuna faollashdi", "Subscription is active"],
+["Ташаккур! Ҳамаи китобҳои пулакӣ барои шумо кушода шуданд.", "Спасибо! Все платные книги для вас открыты.", "Rahmat! Barcha pullik kitoblar siz uchun ochildi.", "Thank you! All paid books are now unlocked for you."],
+["То", "До", "Gacha", "Until"],
+["Пардохтро дар иловаи бонк тасдиқ кунед. Баъди тасдиқ ин ҷо худкор нишон дода мешавад.", "Подтвердите оплату в приложении банка. После подтверждения здесь всё обновится само.", "Toʻlovni bank ilovasida tasdiqlang. Tasdiqdan keyin bu yerda oʻzi koʻrinadi.", "Confirm the payment in your bank app. It will show here automatically once confirmed."],
+["Интизори тасдиқ…", "Ожидаем подтверждение…", "Tasdiq kutilmoqda…", "Waiting for confirmation…"],
+["Боз кушодани пардохт", "Открыть оплату снова", "Toʻlovni qayta ochish", "Reopen payment"],
+["Агар пул аллакай гирифта шуда бошад, Премиум худкор фаъол мешавад.", "Если деньги уже списаны, Премиум включится автоматически.", "Agar pul allaqachon yechilgan boʻlsa, Premium oʻzi yoqiladi.", "If the money has already been taken, Premium will turn on automatically."],
+["Муҳлат", "Срок", "Muddat", "Period"],
+["Роҳи пардохт", "Способ оплаты", "Toʻlov usuli", "Payment method"],
+["Ҳамагӣ", "Итого", "Jami", "Total"],
+["Интизор шавед…", "Подождите…", "Kuting…", "Please wait…"],
+["Пардохт кардан", "Оплатить", "Toʻlash", "Pay"],
+["Аввал ворид шавед", "Сначала войдите", "Avval kiring", "Sign in first"],
+["Як моҳ", "Один месяц", "Bir oy", "One month"],
+["Як сол", "Один год", "Bir yil", "One year"],
+["Барои пардохт аввал ворид шавед", "Для оплаты сначала войдите", "Toʻlov uchun avval kiring", "Sign in first to pay"],
+["Аввал ба ҳисоби худ ворид шавед", "Сначала войдите в свой аккаунт", "Avval hisobingizga kiring", "Sign in to your account first"],
+["Ин роҳи пардохт ҳоло кушода нест", "Этот способ оплаты пока недоступен", "Bu toʻlov usuli hozircha ochiq emas", "This payment method is not available yet"],
+["Пардохтҳои кушода зиёданд. Чанд дақиқа интизор шавед", "Слишком много открытых платежей. Подождите несколько минут", "Ochiq toʻlovlar koʻp. Bir necha daqiqa kuting", "Too many open payments. Wait a few minutes"],
+["Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед", "Оплата пока недоступна. Попробуйте позже", "Toʻlov hozircha mavjud emas. Keyinroq urinib koʻring", "Payment is not available right now. Try again later"],
+["Пардохт оғоз нашуд. Интернетро санҷед", "Не удалось начать оплату. Проверьте интернет", "Toʻlov boshlanmadi. Internetni tekshiring", "Could not start the payment. Check your internet"],
+["Тасдиқи санҷишӣ нашуд", "Тестовое подтверждение не удалось", "Sinov tasdigʻi amalga oshmadi", "Test confirmation failed"],
+["Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд", "Оплата не прошла. Деньги с вашего счёта не списаны", "Toʻlov amalga oshmadi. Hisobingizdan pul yechilmadi", "The payment failed. No money was taken from your account"],
+["Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад", "Время оплаты истекло. Если деньги списаны, Премиум включится автоматически", "Toʻlov muddati tugadi. Agar pul yechilgan boʻlsa, Premium oʻzi yoqiladi", "The payment time ran out. If money was taken, Premium will turn on automatically"],
+["Пардохт қабул шуд, вале барои санҷиш монд. Бо мо тамос гиред: Телеграм @kitobkhona_official", "Платёж принят, но оставлен на проверку. Свяжитесь с нами: Телеграм @kitobkhona_official", "Toʻlov qabul qilindi, lekin tekshiruvga qoldi. Biz bilan bogʻlaning: Telegram @kitobkhona_official", "The payment was received but is held for review. Contact us: Telegram @kitobkhona_official"],
+["Пардохт ҳоло тасдиқ нашудааст", "Оплата пока не подтверждена", "Toʻlov hozircha tasdiqlanmagan", "The payment is not confirmed yet"],
+["Ин китобро харед ё ба Премиум гузаред.", "Купите эту книгу или перейдите на Премиум.", "Ushbu kitobni sotib oling yoki Premiumga oʻting.", "Buy this book or go Premium."],
+["Ин аллакай аз они шумост", "Это уже ваше", "Bu allaqachon sizniki", "You already own this"],
+["Харид фаъол шуд", "Покупка активирована", "Xarid faollashdi", "Purchase activated"],
+["Харид анҷом ёфт", "Покупка завершена", "Xarid yakunlandi", "Purchase complete"],
+["Ташаккур! Харид барои шумо кушода шуд ва дар ҳамаи дастгоҳҳои шумо дастрас аст.", "Спасибо! Покупка открыта и доступна на всех ваших устройствах.", "Rahmat! Xarid siz uchun ochildi va barcha qurilmalaringizda mavjud.", "Thank you! Your purchase is unlocked on all your devices."],
+["Хизматро интихоб кунед ва пардохт кунед.", "Выберите услугу и оплатите.", "Xizmatni tanlang va toʻlang.", "Choose the service and pay."],
+["Интихоб кунед", "Выберите", "Tanlang", "Choose"],
+["абадӣ", "навсегда", "abadiy", "forever"],
+["Пардохт", "Оплата", "Toʻlov", "Payment"],
+["Маҳсулот: обуна, китоб, аудио, хизмат (кушода = корбар мебинад)", "Товары: подписка, книга, аудио, услуга (открыто = видно пользователям)", "Mahsulotlar: obuna, kitob, audio, xizmat (ochiq = foydalanuvchi koʻradi)", "Products: subscription, book, audio, service (on = visible to users)"],
+["+ Маҳсулоти нав", "+ Новый товар", "+ Yangi mahsulot", "+ New product"],
+["Навъ", "Тип", "Turi", "Type"],
+["Китоб (матн)", "Книга (текст)", "Kitob (matn)", "Book (text)"],
+["Хизмат", "Услуга", "Xizmat", "Service"],
+["Обуна", "Подписка", "Obuna", "Subscription"],
+["Китоб бояд «Премиум» бошад, вагарна ройгон аст ва харид лозим намешавад.", "Книга должна быть «Премиум», иначе она бесплатна и покупка не нужна.", "Kitob «Premium» boʻlishi kerak, aks holda u bepul va xarid kerak emas.", "The book must be Premium; otherwise it is free and needs no purchase."],
+["Рамзи хизмат (ҳарфҳои лотинӣ)", "Код услуги (латиницей)", "Xizmat kodi (lotin harflari)", "Service code (Latin letters)"],
+["Ном барои харидор", "Название для покупателя", "Xaridor uchun nom", "Name shown to buyer"],
+["Нарх (сомонӣ)", "Цена (сомони)", "Narx (somoniy)", "Price (somoni)"],
+["Муддат (рӯз)", "Срок (дней)", "Muddat (kun)", "Duration (days)"],
+["Муддат (рӯз) — холӣ: абадӣ", "Срок (дней) — пусто: навсегда", "Muddat (kun) — boʻsh: abadiy", "Duration (days) — empty: forever"],
+["Кушода (корбарон мебинанд)", "Открыто (видно пользователям)", "Ochiq (foydalanuvchilar koʻradi)", "On (visible to users)"],
+["Китоб нест", "Нет книг", "Kitob yoʻq", "No books"],
+["Сабт шуд", "Сохранено", "Saqlandi", "Saved"],
+["Масалан: Китоби пурра", "Например: Полная книга", "Masalan: Toʻliq kitob", "E.g.: Full book"],
+["Масалан: Як моҳ", "Например: Один месяц", "Masalan: Bir oy", "E.g.: One month"],
+["Рамзи маҳсулот нодуруст", "Неверный код товара", "Mahsulot kodi notoʻgʻri", "Invalid product code"],
+["Номро нависед", "Введите название", "Nomini yozing", "Enter a name"],
+["Навъ нодуруст", "Неверный тип", "Turi notoʻgʻri", "Invalid type"],
+["Нархро дуруст нависед", "Введите правильную цену", "Narxni toʻgʻri yozing", "Enter a valid price"],
+["Муддатро дуруст нависед (барои обуна ҳатмӣ)", "Введите правильный срок (для подписки обязательно)", "Muddatni toʻgʻri yozing (obuna uchun majburiy)", "Enter a valid duration (required for subscriptions)"],
+["Китоб ё рамзи хизмат нодуруст", "Неверная книга или код услуги", "Kitob yoki xizmat kodi notoʻgʻri", "Invalid book or service code"],
+["Иҷозат нест", "Нет доступа", "Ruxsat yoʻq", "Not allowed"]
 ]
 </script>
 <script>
@@ -2393,7 +2642,7 @@ async function loadFlags(c){try{const{data,error}=await c.from("app_flags").sele
 async function loadStats(){if(S.role!=="admin"&&S.role!=="subadmin")return;try{const c=await sbLoad();if(!c)return;const{data,error}=await c.rpc("user_stats");if(error||!data)return;S.stats=data;
   const set=(k,v)=>{const e=document.getElementById("st_"+k);if(e)e.textContent=v};set("admin",data.admins);set("sub",data.subadmins);set("user",data.users);set("all",data.total);set("unv",data.unverified);set("np",data.no_profile);
   const{data:r}=await c.rpc("stats_summary");if(r){S.rs=r;set("dau",r.dau);set("wau",r.wau);set("mt",fmtT(r.sec_today));set("m7",fmtT(r.sec_7d))}try{admKpiUpdate()}catch(_){}loadFunnel(c)}catch(_){}}
-async function syncServer(){const c=await sbLoad();if(!c)return;trackInstall(c);await loadBooks(c);await loadRole(c);await loadPerms(c);await loadFlags(c);await loadProfile(c);await loadPremium(c);loadMyRank(c);await syncState(c,true);flushConsent(c);checkConsent(c);loadStats();save();await markHave();loadNotifCfg();if(S.view!=="login")render();pushNotifyCfg();tryRef();flushReports();flushErrs();sendRead();trackActive();bkCheck();if(canPerm("release"))loadRelAdmin();if(S.role==="admin"){loadStaff();if(/[?&]doira\b/.test(location.search))cxEditOn()}}
+async function syncServer(){const c=await sbLoad();if(!c)return;trackInstall(c);await loadBooks(c);await loadRole(c);await loadPerms(c);await loadFlags(c);await loadProfile(c);await loadPremium(c);payResume();loadMyRank(c);await syncState(c,true);flushConsent(c);checkConsent(c);loadStats();save();await markHave();loadNotifCfg();if(S.view!=="login")render();pushNotifyCfg();tryRef();flushReports();flushErrs();sendRead();trackActive();bkCheck();if(canPerm("release"))loadRelAdmin();if(S.role==="admin"){loadStaff();if(/[?&]doira\b/.test(location.search))cxEditOn()}}
 const TX={};
 function txChapters(b){const d=TX[b.id];if(!d)return null;if(d._ch)return d._ch;const out=[];(d.parts||[]).forEach(pt=>(pt.chapters||[]).forEach((c,i)=>out.push({n:c.title||"",part:i===0?pt.title||"":"",bl:c.blocks||[]})));return d._ch=out}
 async function gunzipJSON(blob){const st=blob.stream().pipeThrough(new DecompressionStream("gzip"));return JSON.parse(await new Response(st).text())}
@@ -2497,14 +2746,20 @@ let S={view:"login",step:"email",email:"",uname:"",uid:"",chip:"all",q:"",ptab:0
 const FEAT=k=>!!(S.flags&&S.flags.feat&&S.flags.feat[k]===true);
 const FEATS=[["audio","Аудиокитоб","Плеер (ҳоло намуна аст)"],["buy","Харид / обуна","Тугмаи обуна ва нарх"],["contest","Озмун: ИФМ, Фурӯғ, Баҳс","Саҳифаҳои озмун"],["coin","Тавозуни хирад","Нишондиҳандаи танга"],["rank","Рейтинг ва мақом","Ҷойи шумо дар Озмун"],["social","Баҳо ва фикри корбарон","Рейтинг ва шарҳ дар китоб"],["ai","Ёрдамчии китоб (АИ)","Савол додан аз рӯи китоб"],["quiz","Санҷиши донишҳо","Озмуни санҷишӣ"],["teacher","Кабинети муаллим","Гурӯҳ ва топшириқ"]];
 const app=document.getElementById("app");
-try{const o=JSON.parse(localStorage.getItem("kitob10")||"null");if(o){Object.assign(S,o);S.upd=null;S.updSt="";S.updP=0;S.staff=null;S.sheet=null;S.loading=false;if(S.au)S.au.playing=false}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("kitob10")||"null");if(o){Object.assign(S,o);S.upd=null;S.rt=null;S.updSt="";S.updP=0;S.staff=null;S.sheet=null;S.loading=false;if(S.au)S.au.playing=false}}catch(e){}
 if(["read","audio","book"].includes(S.view))S.view="home";S.au=null;if(!S.rdCh)S.rdCh={};if(!S.rdFr)S.rdFr={};if(!S.lib)S.lib={q:[],d:[],c:[]};if(!S.flags)S.flags={premium:false};if(!S.pref.v2){S.pref.fs=16;S.pref.v2=1}S.pref.fs=Math.max(13,Math.min(28,Math.round((S.pref.fs-13)/3)*3+13));S.rdUI=false;if(Array.isArray(S.bkCache))S.bkCache.forEach(b=>{if(b&&b.id&&!BOOKS.some(x=>x.id===b.id))BOOKS.push(b)});BOOKS.forEach(mkAud);S.premium=!!(S.pu&&S.pu>Date.now());if(!S.pref.lh)S.pref.lh=1.6;
 /* Вақти тағйири токчаҳо ва хатчӯбҳо (барои ҳалли ихтилоф дар синхронизатсия, docs/sql-holat.sql) */
 const hasAny=o=>{try{const j=JSON.stringify(o);return !!j&&!/^(\{\}|\[\]|null|\{"q":\[\],"d":\[\],"c":\[\]\})$/.test(j)}catch(_){return false}};
 function stamp(){const a=JSON.stringify(S.lib),b=JSON.stringify(S.marks);
  if(S._lh===undefined||S._mh===undefined){S._lh=a;S._mh=b;if(S.libT===undefined)S.libT=hasAny(S.lib)?Date.now():0;if(S.marksT===undefined)S.marksT=hasAny(S.marks)?Date.now():0;return}
  if(a!==S._lh){S._lh=a;S.libT=Date.now()}if(b!==S._mh){S._mh=b;S.marksT=Date.now()}}
-function save(){stamp();try{localStorage.setItem("kitob10",JSON.stringify({...S,sheet:null,loading:false}))}catch(e){}}
+/* save(): ҳар render() онро мехонад; ҳар дафъа тамоми S-ро ба JSON табдил додан дар телефони суст кадрҳоро мебурид.
+   Ҳоло: як маротиба дар 300 мс (ҳамаи тағйирот якҷоя) ва фавран ҳангоми баромадан/пинҳон шудан. Рӯйхати рейтинг ва профили кушодашуда дар хотира мемонад, на дар localStorage. */
+let _svT=0;
+function saveNow(){clearTimeout(_svT);_svT=0;stamp();try{localStorage.setItem("kitob10",JSON.stringify({...S,sheet:null,loading:false,rt:undefined,ru:undefined}))}catch(e){}}
+function save(){if(!_svT)_svT=setTimeout(saveNow,300)}
+addEventListener("pagehide",()=>{if(_svT)saveNow()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&_svT)saveNow()});
 const esc=s=>escH(s==null?"":s); // & < > " — ҳам барои аттрибут, ҳам барои матн бехатарlet lastSheet=null;
 /* Агар варақ аз панели идоракунӣ кушода шуда бошад — пӯшидан ба панел бармегардонад (на ба «Ҳисоб») */
 function sheetNext(){const was=S.sheet;if(S.hubBack&&S.hubBack===was){S.hubBack=null;return"admhub"}S.hubBack=null;return null}
@@ -2582,6 +2837,7 @@ SHEETS.app=X=>{let h="";{const t=S.theme||"paper";
   <p class="set-cap">Намуди барнома</p>
   <div class="thg" role="radiogroup" aria-label="Намуди барнома">${THEMES.map(([k,n])=>`<button class="thb ${t===k?"on":""}" data-theme-set="${k}" role="radio" aria-checked="${t===k}"><span class="thp thp-${k}"><i></i><i></i><i></i></span>${n}</button>`).join("")}</div>
   <p class="set-note">${t==="auto"?"Мисли телефон: рӯз рӯшан, шаб торик.":t==="paper"?"Ранги коғази кӯҳна, чашм камтар хаста мешавад.":t==="dark"?"Барои шаб ва батареяро сарфа мекунад.":"Ҳамеша рӯшан."}</p>
+  ${typeof perfCtl==="function"?perfCtl():""}
   <div class="sh-list">
    <button class="sh-row" data-sheet="report"><span>${P('<path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.800a2 2 0 001.700-3L13.700 3.900a2 2 0 00-3.400 0z"/>')}Хато фиристодан</span><em>›</em></button>
    ${S.uid?`<button class="sh-row" data-rt-vis><span>${P('<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/>')}Дар рейтинг нишон дода шавам</span><em>${S.myRank&&S.myRank.hidden?"Не":"Ҳа"}</em></button>`:""}
@@ -2593,6 +2849,7 @@ SHEETS.app=X=>{let h="";{const t=S.theme||"paper";
 /* ---------- Liquid-glass tab bar (persistent, outside #app) ---------- */
 const TB={x:0,v:0,tx:0,lift:0,lv:0,tl:0,raf:0,drag:false,key:null,iw:0};
 const tabKeys=()=>TAB.map(t=>t[0]);
+const TB_BOOK='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M23 14.2C19 11.1 13.4 10.2 7.6 11.6c-.9.2-1.6 1-1.6 2v20.7c0 1.3 1.2 2.2 2.4 1.9 5-1.1 10.2-.4 14.6 2.4z"/><path fill="#fff" d="M25 14.2c4-3.1 9.6-4 15.4-2.6.9.2 1.6 1 1.6 2v20.7c0 1.3-1.2 2.2-2.4 1.9-5-1.1-10.2-.4-14.6 2.4z"/><path d="M12 17.2c3-.5 6 0 8.4 1.3M12 22.2c3-.5 6 0 8.4 1.3M36 17.2c-3-.5-6 0-8.4 1.3M36 22.2c-3-.5-6 0-8.4 1.3" fill="none" stroke="#13a56d" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/></svg>';
 function tbMeasure(){const el=document.getElementById("tabbar"),row=el.querySelector(".tb-row");TB.row=row;TB.H=el.clientHeight;TB.iw=row.clientWidth/TAB.length;TB.ox=row.offsetLeft}
 const tbCenter=i=>TB.ox+TB.iw*(i+.5);
 const tbClamp=x=>Math.max(tbCenter(0),Math.min(tbCenter(TAB.length-1),x));
@@ -2605,7 +2862,8 @@ function tbDraw(){const el=document.getElementById("tabbar");if(!el||el.hidden||
  pill.style.cssText=`width:${pw}px;height:${ph}px;transform:translate3d(${TB.x-pw/2}px,5px,0);opacity:${Math.max(0,1-L*1.4)}`;
  lens.style.cssText=`width:${w}px;height:${h}px;transform:translate3d(${left}px,${top}px,0) scale(${1+sv},${1-sv*.55});opacity:${Math.min(1,L*1.6)}`;
  acc.style.cssText=`left:${row.offsetLeft-left}px;top:${row.offsetTop-top}px;width:${row.clientWidth}px;height:${row.clientHeight}px;transform-origin:${TB.x-row.offsetLeft}px 50%;transform:scale(${1+.16*Math.min(1,L)})`;
- const i=tbNearest(TB.x);el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>b.classList.toggle("hov",TB.lift>.05&&j===i))}
+ const i=tbNearest(TB.x),cc=i===tabKeys().indexOf("goal"),fab=el.querySelector(".tb-fab");el.classList.toggle("cc",cc);if(fab)fab.style.transform=cc?`scale(${1+.07*Math.min(1,L)})`:"";
+ el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>b.classList.toggle("hov",TB.lift>.05&&j===i))}
 function tbLoop(){const k=TB.drag?.32:.17,d=TB.drag?.62:.72;
  TB.v=(TB.v+(TB.tx-TB.x)*k)*d;TB.x+=TB.v;
  TB.lv=(TB.lv+(TB.tl-TB.lift)*.16)*.7;TB.lift+=TB.lv;
@@ -2634,10 +2892,10 @@ function syncTabs(){
  const key=S.gender||"-";
  if(TB.key!==key){TB.key=key;
   const items=TAB.map(([k,n,d])=>`<button class="tb-i" data-k="${k}">${P(k==="goal"?gi():d,2)}<span>${n}</span></button>`).join("");
-  el.innerHTML=`<div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div>`;
+  el.innerHTML=`<div class="tb-sh"><i></i></div><div class="tb-bg"></div><div class="tb-pill"></div><div class="tb-row">${items}</div><div class="tb-lens"><div class="tb-row tb-acc" aria-hidden="true">${items.replace(/<button class="tb-i"/g,'<span class="tb-i"').replace(/<\/button>/g,"</span>")}</div></div><div class="tb-fab" aria-hidden="true">${TB_BOOK}</div>`;
   tbBind(el);TB.iw=0}
  const show=["home","lib","goal","comm","me"].includes(S.view);el.hidden=!show;if(!show)return;
- const i=tabKeys().indexOf(S.view);
+ const i=tabKeys().indexOf(S.view);const fb=el.querySelector(".tb-fab");if(fb)fb.classList.toggle("on",S.view==="goal");
  el.querySelectorAll(".tb-row:not(.tb-acc) .tb-i").forEach((b,j)=>{b.classList.toggle("on",j===i);if(j===i)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(!TB.drag&&!TB.raf){tbMeasure();TB.x=TB.tx=tbCenter(i);TB.lift=TB.tl=0;tbDraw()}
 }
@@ -2646,7 +2904,7 @@ function ring(done,goal){const r=19,C=2*Math.PI*r;return `<div class="ringmini">
  if((S.view==="audio"&&!(S.au&&bk(S.au.id)))||(S.view==="read"&&!bk(S.rdId))||(S.view==="book"&&!bk(S.bookId)))S.view="home";
  const v=S.view;
  app.innerHTML=(v==="read"?reader(): v==="audio"?player(): v==="book"?detail(): v==="login"?login(): v==="home"?home(): v==="lib"?lib(): v==="me"?me():
-  v==="goal"?goal(): v==="rating"?ratingView(): comm())+sheetHTML();
+  v==="goal"?goal(): v==="rating"?ratingView(): v==="ifm"?ifmView(): comm())+sheetHTML();
  if(fq){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
  bind();
  syncTabs();
@@ -2678,7 +2936,7 @@ function bind(){
  if(S.sheet==="admrel"&&!S._rl){S._rl=1;loadRelAdmin()}
  Object.keys(DLP).forEach(k=>setDLP(+k,DLP[k]));
  const $$=(s,f)=>app.querySelectorAll(s).forEach(f);
- bindFeedbackQuick($$);bindAdmin($$);bindSusp($$);bindStaffDel($$);bindPlayer($$);bindReader($$);bindBackup($$);bindLibrary($$);bindAccount($$);bindUpdate($$);bindNotifications($$);bindI18n($$);bindPremium($$);bindCategory($$);bindPrivacy($$);bindRating($$);bindAdminDeleted($$); // тугмаҳои ҳар феатур: функсияи bindXxx($$) дар папкаи феатури худ
+ bindFeedbackQuick($$);bindAdmin($$);bindSusp($$);bindStaffDel($$);bindPlayer($$);bindReader($$);bindBackup($$);bindLibrary($$);bindAccount($$);bindUpdate($$);bindNotifications($$);bindI18n($$);bindPremium($$);bindCategory($$);bindPrivacy($$);bindRating($$);bindAdminDeleted($$);bindIfm($$); // тугмаҳои ҳар феатур: функсияи bindXxx($$) дар папкаи феатури худ
  $$("[data-go]",b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-toast]",b=>b.onclick=()=>toast(b.dataset.toast));
  $$("[data-book]",b=>b.onclick=()=>openDetail(+b.dataset.book));
@@ -2802,7 +3060,60 @@ window.__back=()=>{if(cxOpen){cxClose();return true}const q=sel=>{const e=docume
  if(S.view==="book"||S.view==="rating")return q("[data-back]");
  if(S.search)return q("[data-closesearch]");
  if(S.view!=="home"&&S.view!=="login"){go("home");return true}
- return false};/* ---------- illustrated covers (100x150) ---------- */
+ return false};/* ---- Суръат ва мувофиқшавӣ ба телефон ----
+   Се дараҷа: high (пурра), mid (миёна), low (сабук). Дар <html data-perf="…"> гузошта мешавад; намоиш: perf/20-perf.css.
+   1) Тахмини аввалия аз сахтафзор (хотира, ядроҳо, Android API): ҳанӯз пеш аз расмкашии аввал.
+   2) Ченаки воқеӣ: агар кадрҳо ҳангоми сплэш, гардонидан ё хондан бурида шаванд (аксар кадрҳо >40 мс), дараҷа як зина паст мешавад ва нигоҳ дошта мешавад. Худ ба боло намеравад.
+   3) Дастӣ: Танзимот → «Суръати барнома»: Худкор / Сабук / Миёна / Пурра. «Худкор» ҳисобро аз нав оғоз мекунад.
+   Ҳолат дар localStorage калити kitob_perf (на дар S, то ки ҳар save() онро ҳамроҳ накунад). */
+const PERF_KEY="kitob_perf",PERF_T=["low","mid","high"];
+let PF={m:"auto",a:null,n:0};   // m: интихоби дастӣ (auto|low|mid|high), a: дараҷаи худкор, n: чанд маротиба паст шуд
+try{const o=JSON.parse(localStorage.getItem(PERF_KEY)||"null");if(o&&typeof o==="object")PF=Object.assign(PF,o)}catch(_){}
+/* g={mem,cores,touch,save,sdk,ua} → 0 low, 1 mid, 2 high. Тоза (бе ҷаҳони берун) — барои санҷиш. */
+function perfEstimate(g){
+ const ua=g.ua||"",ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&(+g.touch||0)>1);
+ if(ios)return g.cores&&g.cores<=2?1:2;                    // iPhone/iPad: ҳамеша қавӣ
+ const mem=+g.mem||0,cores=+g.cores||0,sdk=+g.sdk||0;let s=2;
+ if(g.save)s=Math.min(s,1);                                 // «сарфаи трафик» дар телефон
+ if(mem){if(mem<=2)s=0;else if(mem<=4)s=Math.min(s,1)}      // deviceMemory: тахминан 0.25…8 ГБ
+ if(cores){if(cores<=2)s=0;else if(cores<=4)s=Math.min(s,mem&&mem<=3?0:1);else if(cores<=6&&!mem)s=Math.min(s,1)}
+ if(sdk){if(sdk<=27)s=0;else if(sdk<=29)s=Math.min(s,1)}    // Android 8.1 ва кӯҳнатар — сабук; Android 9–10 — аз миёна боло не
+ return s}
+function perfSignals(){const n=navigator,o={mem:n.deviceMemory,cores:n.hardwareConcurrency,touch:n.maxTouchPoints,ua:n.userAgent,save:!!(n.connection&&n.connection.saveData),sdk:0};
+ try{const A=window.KitobAndroid;if(A&&A.deviceInfo)o.sdk=+JSON.parse(A.deviceInfo()||"{}").sdk||0}catch(_){}   // UA-и Chrome версияи Android-ро намедиҳад, аз ин рӯ фақат аз APK
+ return o}
+const perfManual=()=>PERF_T.includes(PF.m);
+const perfTier=()=>perfManual()?PF.m:(PERF_T.includes(PF.a)?PF.a:"high");
+const perfLite=()=>perfTier()!=="high";   // миёна ва сабук: бе шишаи нимшаффоф ва ҳаракатҳои вазнин
+const perfLow=()=>perfTier()==="low";
+function perfSave(){try{localStorage.setItem(PERF_KEY,JSON.stringify(PF))}catch(_){}}
+function perfApply(){document.documentElement.dataset.perf=perfTier()}
+/* Оғоз: тахмин. Агар пештар ченак паст карда бошад, аз он болотар намеравем. */
+(function(){const e=PERF_T[perfEstimate(perfSignals())],i=PERF_T.indexOf(PF.a);PF.a=i>=0?PERF_T[Math.min(i,PERF_T.indexOf(e))]:e;perfSave();perfApply()})();
+
+/* Ченаки кадрҳо: 1.6–2 сония дар вақти гардонидан. 2 «зарбаи» пай дар пай → як зина паст. */
+let PW=0,PS=0,PWT=0,PWN=0;
+function perfDown(){if(perfManual())return;const i=PERF_T.indexOf(perfTier());if(i<=0)return;PF.a=PERF_T[i-1];PF.n=(PF.n||0)+1;PS=0;perfSave();perfApply()}
+function perfStrike(){if(perfManual()||perfTier()==="low")return;PS++;if(PS>=2)perfDown()}
+function perfJudge(n,jk,lg){if(n<18)return;if(jk/n>=.3||lg>=3)perfStrike();else PS=0}
+function perfWatch(ms){if(PW||perfManual()||perfTier()==="low"||PWN>=40||document.visibilityState!=="visible")return;
+ PWN++;let last=0,n=0,jk=0,lg=0;const t0=performance.now();
+ PW=requestAnimationFrame(function f(now){
+  if(last){const d=now-last;if(d<1000){n++;if(d>=40)jk++;if(d>=120)lg++}}last=now;
+  if(now-t0<(ms||1700)&&document.visibilityState==="visible"){PW=requestAnimationFrame(f);return}
+  PW=0;perfJudge(n,jk,lg)})}
+addEventListener("scroll",()=>{const t=Date.now();if(t-PWT>5000){PWT=t;perfWatch(1700)}},{passive:true,capture:true});
+addEventListener("touchstart",()=>{const t=Date.now();if(t-PWT>5000){PWT=t;perfWatch(1700)}},{passive:true,capture:true});
+afterSplash(()=>setTimeout(()=>perfWatch(2000),1200));
+
+/* Танзимот → «Суръати барнома» */
+function perfCtl(){const m=perfManual()?PF.m:"auto",O=[["auto","Худкор"],["low","Сабук"],["mid","Миёна"],["high","Пурра"]],
+  N={auto:"Худкор: барнома телефонро ҳуди худ месанҷад ва ба он мувофиқ мешавад.",low:"Сабук: ҳаракатҳо ва шишаи нимшаффоф хомӯш, барои телефонҳои суст.",mid:"Миёна: шишаи нимшаффоф хомӯш, ҳаракатҳои асосӣ мемонанд.",high:"Пурра: ҳамаи ҳаракатҳо ва зебоӣ, барои телефонҳои қавӣ."};
+ return `<p class="set-cap">Суръати барнома</p><div class="thg" role="radiogroup" aria-label="Суръати барнома">${O.map(([k,n])=>`<button class="thb pf-b ${m===k?"on":""}" data-perf-set="${k}" role="radio" aria-checked="${m===k}">${n}</button>`).join("")}</div><p class="set-note">${N[m]}</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-perf-set]");if(!b)return;const k=b.dataset.perfSet;
+ if(k==="auto"){PF.m="auto";PF.a=PERF_T[perfEstimate(perfSignals())];PF.n=0;PS=0;PWN=0}else PF.m=k;
+ perfSave();perfApply();render()});
+/* ---------- illustrated covers (100x150) ---------- */
 const A={
  bg:(id,c1,c2)=>`<defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100" height="150" fill="url(#s${id})"/>`,
  stars:(n,seed,maxY=70)=>{let r="",x=seed;for(let i=0;i<n;i++){x=(x*9301+49297)%233280;const a=x/233280;x=(x*9301+49297)%233280;const b=x/233280;r+=`<circle cx="${(a*96+2).toFixed(1)}" cy="${(b*maxY+2).toFixed(1)}" r="${(.4+((a*b*10)%1)*.9).toFixed(2)}" fill="#fff" fill-opacity="${(.45+((a*7)%1)*.55).toFixed(2)}"/>`}return r},
@@ -2840,7 +3151,7 @@ function cover(b){
  const au=b.audio?`<span class="au">${FILL('<path d="M6 4v16l14-8z"/>')}</span>`:"";
  const cu=(b.cp&&CVU[b.cp])||b.cover;
  // зери расм ҳамеша муқоваи рангии худи китоб меистад (сиёҳ нест); расм баъди боршавӣ оҳиста пайдо мешавад
- const face=cu?coverFallback(b)+`<img src="${escH(cu)}" alt="" data-cb="${b.id}" data-cp="${escH(b.cp||"")}" onload="this.classList.add('ld')" onerror="coverErr(this)">`:coverFallback(b);
+ const face=cu?coverFallback(b)+`<img src="${escH(cu)}" alt="" loading="lazy" decoding="async" data-cb="${b.id}" data-cp="${escH(b.cp||"")}" onload="this.classList.add('ld')" onerror="coverErr(this)">`:coverFallback(b);
  return `<div class="cover art img b3d" style="--cvc:${escH((b.col&&b.col[1])||"#3a2f24")}"><div class="b3d-in"><div class="f f-front">${face}${au}</div><i class="f f-right"></i><i class="f f-back"></i><i class="f f-left"></i></div></div>`;
 }
 
@@ -2866,7 +3177,7 @@ function detail(){
   <div class="bd-hero pad"><div class="bd-cover">${cover(b)}</div><h1>${escH(b.t)}</h1><p class="bd-au">${escH(b.a)}</p>${fmtPill(b)}</div>
   <div class="pad bd-body">
    <div class="bd-stats">${FEAT("social")?`<div><small>Рейтинг</small><b><span style="color:#f2a93b">${FILL(I.star)}</span>—</b></div>`:""}<div><small>Давомнокӣ</small><b><span style="color:#3aa0d8">${P(I.clock,2)}</span>${b.audio?"—":"Матн"}</b></div>${FEAT("social")?`<div><small>Мехонанд</small><b><span style="color:var(--orange)">${P('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4 3.200-6 6.500-6s5.900 2 6.500 6M16 4.500a3.500 3.500 0 010 7M18 14c2 .7 3.300 2.700 3.500 6"/>',2)}</span>0</b></div>`:""}</div>
-   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b)?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
+   <div class="bd-act ${locked(b)?"sm":""}">${b.ebook===false?"":`<button class="bd-btn" data-read="${b.id}">${P('<path d="M3 5c3-1.500 6-1.500 9 0v14c-3-1.500-6-1.500-9 0zM21 5c-3-1.500-6-1.500-9 0v14c3-1.500 6-1.500 9 0z"/>',2)}<span class="lb">${locked(b)?"Бо Премиум хондан":(bpath(b)&&!b.have?"Боргирӣ ва хондан":"Хондан")}</span>${pr&&!locked(b)?` <small>(${pr}%)</small>`:""}</button>`}${b.audio?`${b.ebook===false?"":"<i></i>"}<button class="bd-btn" data-listen="${b.id}">${P(I.head,2)}Гӯш кардан${S.aprog[b.id]&&!locked(b,"audio")?` <small>(${S.aprog[b.id]}%)</small>`:""}</button>`:""}</div>
    <div class="bd-q"><button class="${S.lib.q.includes(b.id)?"on":""}" data-qtog="${b.id}">${P(I.list,2)}${S.lib.q.includes(b.id)?"Дар навбат":"Ба навбат гузоштан"}</button><button class="${isDone(b.id)?"on":""}" data-dtog="${b.id}">${P(I.flag,2)}${isDone(b.id)?"Хонда шуд":"Хонда шуд гуфтан"}</button></div>
    <p class="bd-desc">${escH(DESC[b.id]||b.desc||"")}</p>
    <div class="sec"><h2 class="bd-h">Батафсил</h2>
@@ -2884,12 +3195,12 @@ function detail(){
   </div></section>`;
 }
 
-async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){S.payId=id;S.sheet="pay";render();return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
+async function openBook(id){const b=bk(id);if(b&&locked(b)&&!TX[id]){payFor(id,"book");return}if(b&&bpath(b)&&!TX[id]){if(DLP[id]!=null)return;if(S.view!=="book"||b.have)toast("Китоб кушода мешавад…");if(!await fetchBook(b)){toast("Китоб боргирӣ нашуд. Интернетро санҷед");return}}openBook0(id)}
 const isTx=b=>!!(b&&bpath(b)&&TX[b.id]);
 const mkey=id=>{const b=bk(id);return isTx(b)?(S.rdCh[id]||0)*1e5+(S.pages[id]||0):(S.pages[id]||0)};
 function mlabel(id,k){return isTx(bk(id))?`Боби ${Math.floor(k/1e5)+1}, саҳифаи ${k%1e5+1}`:`Саҳифаи ${k+1}`}
 function goChap(id,ci,p){S.rdCh[id]=ci;S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()}
-function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0)}
+function openBook0(id){window.__rdT=Date.now();if(S.rdId!==id){RQ="";RQT="";HITS=[];HI=-1}S.rdUI=false;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="read";if(S.view!=="read")S.rdPrev=S.view;S.rdId=id;S.sheet=null;S.view="read";render();window.scrollTo(0,0);try{bookNotice(id)}catch(_){}}
 function openAudio(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,10);S.mode[id]="audio";
  if(!S.au||S.au.id!==id){if(S.au)S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};const sv=S.apos[id]||{ch:0,pos:0};S.au={id,ch:sv.ch,pos:sv.pos,playing:true,speed:S.au?S.au.speed:1,sleep:0,sleepSet:0}}else S.au.playing=true;
  if(S.view!=="audio")S.apPrev=S.view;S.sheet=null;S.view="audio";render();window.scrollTo(0,0)}
@@ -2942,7 +3253,7 @@ function bindLibrary($$){
  $$("[data-lib-tog]",b=>b.onclick=()=>{const c=S.lib.c.find(x=>x.id===S.libC);if(!c)return;const n=+b.dataset.libTog;c.ids=c.ids.includes(n)?c.ids.filter(x=>x!==n):[...c.ids,n];save();render()});
  $$("[data-qtog]",b=>b.onclick=()=>{const n=+b.dataset.qtog,a=S.lib.q;S.lib.q=a.includes(n)?a.filter(x=>x!==n):[...a,n];save();toast(S.lib.q.includes(n)?"Ба навбат гузошта шуд":"Аз навбат бардошта шуд");render()});
  $$("[data-dtog]",b=>b.onclick=()=>{const n=+b.dataset.dtog,a=S.lib.d;S.lib.d=a.includes(n)?a.filter(x=>x!==n):[...a,n];if(!S.lib.d.includes(n)&&(S.prog[n]||0)>=100)S.prog[n]=99;save();toast(S.lib.d.includes(n)?"Хонда шуд":"Аз «Хонда шуда» бардошта шуд");render()});
- $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){S.payId=id;S.sheet="pay";render();return}
+ $$("[data-dlbook]",b=>b.onclick=async()=>{const id=+b.dataset.dlbook,bb=bk(id);if(locked(bb)){payFor(id,"book");return}
   if(bb&&bpath(bb)){if(bb.have){toast("Китоб аллакай дар телефон аст");return}if(DLP[id]!=null)return;
    if(await fetchBook(bb)){render();toast("Боргирӣ шуд. Акнун бе интернет ҳам мехонед")}else toast("Боргирӣ нашуд. Интернетро санҷед");return}S.dlBook[id]=!S.dlBook[id];toast(S.dlBook[id]?"Барои хондан бе интернет нигоҳ дошта шуд":"Аз хотираи телефон тоза шуд");render()});
  $$("[data-author]",b=>b.onclick=()=>{S.q=b.dataset.author;S.chip="all";openSearch()});
@@ -2974,6 +3285,15 @@ async function cvStore(){if(CVBUSY||!cvOK()||!navigator.onLine)return;CVBUSY=tru
     if(!want.has(p)){await c.delete(rq);if(CVU[p]){try{URL.revokeObjectURL(CVU[p])}catch(_){}delete CVU[p]}}}}
   cvSwap()}catch(_){}finally{CVBUSY=false}}
 cvLoad();
+/* Огоҳӣ ҳангоми кушодани китоб: 5 сония, барои ҳар китоб як бор (дар ин дастгоҳ) */
+const BK_NOTICE="Дар китоб ҷо-ҷо хатои ҳарфӣ, ҷумла ё сохтор метавонад бошад: бубахшед. Корҳои техникӣ душвор аст ва вақт, қувват, маблағ ва китобҳои аслӣ мехоҳад. Агар хоҳед кумак кунед, ба мо дар Телеграм нависед (@kitobkhona_official) ва нусхаи аслии ин китобро ҳамчун PDF бо МАТНИ электронӣ (на расм) фиристед.";
+let BKN_T=0;
+function bookNotice(id){
+ S.nsn=S.nsn||{};if(S.nsn[id])return;S.nsn[id]=1;save();
+ const old=document.getElementById("bknotice");if(old)old.remove();clearTimeout(BKN_T);
+ const d=document.createElement("button");d.id="bknotice";d.type="button";d.className="bknotice";d.setAttribute("role","status");d.textContent=I18N&&I18N.tr?I18N.tr(BK_NOTICE):BK_NOTICE;
+ const gone=()=>{d.classList.add("out");setTimeout(()=>d.remove(),300)};d.onclick=gone;
+ document.body.appendChild(d);BKN_T=setTimeout(gone,5000)}
 let RQ="",RQT="",HITS=[],HI=-1,HITCI=-1,HITK=-1,HC=0,HCI=0;
 function hl(s){s=String(s);if(!RQ)return escH(s);const l=s.toLowerCase(),q=RQ.toLowerCase();let i=0,o="",j;
  while((j=l.indexOf(q,i))>=0){o+=escH(s.slice(i,j))+`<mark class="rd-hit${HCI===HITCI&&HC===HITK?" cur":""}">`+escH(s.slice(j,j+q.length))+"</mark>";i=j+q.length;HC++}
@@ -2984,8 +3304,12 @@ function nch(b){return isTx(b)?txChapters(b).length:1}
 function rdInfo(b){if(!isTx(b))return{tc:null,cum:[0,1],tot:1};const d=TX[b.id];if(d._inf)return d._inf;const tc=txChapters(b),cum=[0];
  tc.forEach(c=>{if(!c._t){c._t=[];c._o=[];let o=0;c.bl.forEach(x=>{const a=x[0]==="p"||x[0]==="sub"?[x[1]]:x[0]==="v"?(x[1]||[]):[];a.forEach(s=>{s=String(s==null?"":s);c._t.push(s);c._o.push(o);o+=s.length})});c._len=Math.max(1,o)}cum.push(cum[cum.length-1]+c._len)});
  return d._inf={tc,cum,tot:Math.max(1,cum[cum.length-1])}}
+/* Сухани дастаи Китобхона: дар оғози ҳар китоб (боби якум), пеш аз ном. Матн дар i18n/rows.json тарҷума шудааст. */
+const PREF=["Ба хонандаи азиз!", "Салом ва хуш омадед ба Китобхона! Мо дастаи Китобхонаем ва орзу дорем, ки китобҳои классикӣ, умумӣ ва бестселлерҳои тоҷикӣ дар телефони ҳар хонанда дастрас бошанд.", "Матни китобҳо бо ёрии зеҳни сунъӣ омода шудааст. Баъзе китобҳо аз файлҳои PDF гирифта шудаанд, баъзеи дигар нусхаҳои куҳани аксбардоришудаанд, ки саҳифаҳояшон бо гузашти замон осеб дидаанд: ҳарфҳо каҷ ё норавшан, сатрҳо нохонда ё аз об вайрон шудаанд. Аз ин рӯ дар матн хато ё сатри афтода вомехӯрад.", "Пешакӣ узр мепурсем ва кӯшиш мекунем, ки хатоҳоро ислоҳ кунем. Агар файли аслии китобро (Word ё шакли электронии дуруст) дошта бошед ва бо иҷозати соҳибони ҳуқуқ ба мо диҳед, ин ёрии бузург мешавад.", "Мутолиаи хуш орзу мекунем. Ташаккур, ки бо мо ҳастед!", "Дастаи Китобхона"];
+function prefHTML(){const t=s=>escH(I18N.tr(s)),L=PREF.length;
+ return `<div class="rd-pre"><h3>${t(PREF[0])}</h3>${PREF.slice(1,L-1).map(x=>`<p>${t(x)}</p>`).join("")}<p class="rd-sig">${t(PREF[L-1])}</p></div>`}
 function chHTML(b,ci){HC=0;HCI=ci;
- if(isTx(b)){const c=txChapters(b)[ci];return `${c.part?`<p class="rd-part">${escH(c.part)}</p>`:""}${ci===0?`<h1 class="rd-title">${escH(b.t)}</h1><p class="rd-au">${escH(b.a)}</p>`:""}<h2 class="rd-h" data-ch="0" style="break-before:auto">${escH(c.n)}</h2>${blocksHTML(c.bl)}`}
+ if(isTx(b)){const c=txChapters(b)[ci];return `${ci===0?prefHTML():""}${c.part?`<p class="rd-part">${escH(c.part)}</p>`:""}${ci===0?`<h1 class="rd-title">${escH(b.t)}</h1><p class="rd-au">${escH(b.a)}</p>`:""}<h2 class="rd-h" data-ch="0" style="break-before:auto">${escH(c.n)}</h2>${blocksHTML(c.bl)}`}
  const chs=chapters(b);return `<p class="rd-note">${locked(b)?"Парчаи ройгон · Премиум":"Матни намуна"}</p><h1 class="rd-title">${escH(b.t)}</h1><p class="rd-au">${escH(b.a)}</p>${chs.map((c,i)=>`<h2 class="rd-h" data-ch="${i}">${escH(c.n)}</h2>${c.ps.map(p=>`<p>${p}</p>`).join("")}`).join("")}`}
 function reader(){
  const b=bk(S.rdId),f=S.pref,ci=Math.min(S.rdCh[b.id]||0,nch(b)-1),vm=f.dir==="v";
@@ -3003,7 +3327,7 @@ function reader(){
 let RD=null,CAL=null;
 const EASE="cubic-bezier(.32,.72,0,1)";
 function cppEst(W,H){const fs=S.pref.fs,lh=S.pref.lh||1.6;return Math.max(300,Math.round((W-48)/(fs*.5)*((H-118)/(fs*lh))*.88))}
-function payNow(){S.payId=S.rdId;S.sheet="pay";render()}
+function payNow(){payFor(S.rdId,"book")}
 function rdUpdate(b,ci,fr,frE){const R=RD,inf=rdInfo(b);let gf,gfE;
  if(inf.tc){const L=inf.tc[ci]._len,c0=inf.cum[ci];gf=(c0+fr*L)/inf.tot;gfE=(c0+frE*L)/inf.tot}else{gf=fr;gfE=frE}
  const dEl=document.getElementById("rdscr"),drag=!!(dEl&&dEl.dataset.drag); // ҳангоми кашидан: ҷамъи саҳифа ва рақамро намеҷунбонем (пештар 2522↔2455 ҷаҳида, слайдер часпида монд)
@@ -3224,7 +3548,7 @@ function canGo(d,act){const p=(S.pages[RD.b.id]||0)+d,id=RD.b.id,tc=isTx(RD.b)?t
  if(tc&&p<0){if(ci>0&&act)goChap(id,ci-1,1e9);return false}
  if(tc&&p>=RD.total){if(ci<tc.length-1){if(act)goChap(id,ci+1,0)}else if(act)toast("Китоб тамом шуд!");return false}
  if(p<0)return false;
- if(locked(RD.b)&&p>=FREE_PAGES){if(act){S.payId=RD.b.id;S.sheet="pay";render()}return false}
+ if(locked(RD.b)&&p>=FREE_PAGES){if(act)payFor(RD.b.id,"book");return false}
  if(p>=RD.total){if(act)toast("Китоб тамом шуд! +5 мукофот (намуна)");return false}
  return true}
 function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))return;
@@ -3236,7 +3560,7 @@ function turn(d){if(!RD||RD.vert||S.sheet||RD.busy)return;if(!canGo(d,true))retu
 function bindReader($$){
  $$("[data-closeread]",b=>b.onclick=()=>{fbqLeave();nav(()=>{S.view=S.rdPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down")});
  $$("[data-toct]",b=>b.onclick=()=>{S.tocTab=+b.dataset.toct;render()});
- const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){S.payId=id;S.sheet="pay";render();return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
+ const jump=p=>{const id=S.rdId;if(locked(bk(id))&&p>=FREE_PAGES){payFor(id,"book");return}S.pages[id]=p;delete S.rdFr[id];S.sheet=null;render()};
  $$("[data-goch]",b=>b.onclick=()=>jump(RD&&RD.heads?RD.heads[+b.dataset.goch]:0));
  $$("[data-gopg]",b=>b.onclick=()=>{const k=+b.dataset.gopg,id=S.rdId;if(isTx(bk(id)))goChap(id,Math.floor(k/1e5),k%1e5);else jump(k)});
  $$("[data-gotch]",b=>b.onclick=()=>goChap(S.rdId,+b.dataset.gotch,0));
@@ -3364,13 +3688,81 @@ function rdExtra(){if(S.view!=="read"){asStop();clearTimeout(UIT);return}
  if(!r.__ui){r.__ui=1;r.addEventListener("pointerdown",e=>{uiKeep();if(e.target.closest&&e.target.closest(".rd-gl,.rd-gc,.rd-as,.rd-asp"))dockKeep()},true)}
  if(!S.rdUI)r.classList.add("dock");
  rdAS(r,v);uiKeep();dockKeep()}
+/* ===== Иқтибос: матнро дар хонанда (ҳолати «Аз боло ба поён») ишора кунед → «Нусха» / «Иқтибос» → корти зебо (матн + муқова + номи китоб ва муаллиф) → «Мубодила» ===== */
+const QT={txt:"",fmt:"t",el:null,menu:null,t:0,cv:null,img:null};
+const QT_MAX=600,QT_SZ={t:[1080,1920],q:[1080,1080]};
+function qtClean(s){s=String(s||"").replace(/\s+/g," ").trim();if(s.length>QT_MAX){s=s.slice(0,QT_MAX);const k=s.lastIndexOf(" ");s=s.slice(0,k>QT_MAX*.6?k:QT_MAX)+"…"}return s}
+function qtSel(){const sel=window.getSelection&&window.getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return null;
+ const v=document.getElementById("rdview");if(!v)return null;const r=sel.getRangeAt(0);
+ if(!v.contains(r.commonAncestorContainer))return null;
+ const t=qtClean(sel.toString());if(t.length<3)return null;
+ const rs=r.getClientRects(),last=rs.length?rs[rs.length-1]:r.getBoundingClientRect();return{t,rect:last}}
+function qtMenuHide(){clearInterval(QT.iv);if(QT.menu){QT.menu.remove();QT.menu=null}}
+function qtAct(f){let lk=0;return e=>{e.preventDefault();e.stopPropagation();if(lk)return;lk=1;setTimeout(()=>lk=0,500);f()}} // iPhone: touchstart-ро манъ намекунем, амал дар touchend (дар click не: preventDefault дар touchstart click-ро мекушад)
+function qtMenuShow(s){
+ QT.txt=s.t;if(QT.menu)return; // меню дар поёни экран устувор меистад: ҷаҳида намегардад ва бо менюи худи iPhone (болову поён аз интихоб) бархӯрд надорад
+ const m=document.createElement("div");m.className="qt-menu";m.innerHTML=`<button data-qtcopy>Нусха</button><button data-qtgo>Иқтибос</button>`;
+ m.addEventListener("pointerdown",e=>e.preventDefault()); // интихоб нашавад
+ m.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+ for(const [q,f] of [["[data-qtcopy]",()=>{NATIVE.copy(QT.txt);toast("Нусха шуд");qtClear()}],["[data-qtgo]",()=>qtOpen(QT.txt)]]){const bt=m.querySelector(q),h=qtAct(f);bt.addEventListener("touchend",h,{passive:false});bt.addEventListener("click",h)}
+ document.body.appendChild(m);QT.menu=m;QT.iv=setInterval(()=>{if(S.view!=="read"||!qtSel())qtMenuHide()},700)} // агар аз хонанда баромада бошед, меню намемонад
+function qtClear(){try{window.getSelection().removeAllRanges()}catch(_){}qtMenuHide()}
+function qtWatch(){if(QT.el)return;if(S.view!=="read"){qtMenuHide();return}const s=qtSel();clearTimeout(QT.t);if(s)qtMenuShow(s);else QT.t=setTimeout(()=>{if(!qtSel())qtMenuHide()},120)} // пайдо шудан — фавран; нопадид шудан — бо таъхири хурд (дар вақти кашидани дастакҳо)
+document.addEventListener("selectionchange",qtWatch);
+/* ---- сурат ---- */
+function qtCover(b){return new Promise(ok=>{const u=(b.cp&&typeof CVU!=="undefined"&&CVU[b.cp])||b.cover;if(!u)return ok(null);
+ const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=u;setTimeout(()=>ok(null),4000)})}
+function qtRR(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function qtWrap(x,t,w){const ws=t.split(" "),L=[];let c="";for(const s of ws){const n=c?c+" "+s:s;if(c&&x.measureText(n).width>w){L.push(c);c=s}else c=n}if(c)L.push(c);return L}
+function qtDraw(cv,fmt,txt,b,im){
+ const [W,H]=QT_SZ[fmt];cv.width=W;cv.height=H;const x=cv.getContext("2d"),F="Lora,Georgia,'Times New Roman',serif",PAD=96;
+ x.fillStyle="#f1f3ee";x.fillRect(0,0,W,H);
+ x.fillStyle="#13a56d";x.font=`700 260px ${F}`;x.textBaseline="alphabetic";x.fillText("“",PAD-8,PAD+210);
+ const top=PAD+250,fh=fmt==="t"?230:200,bot=H-PAD-fh-40,aw=W-2*PAD;
+ let fs=fmt==="t"?72:64,L,lh;
+ for(;;){x.font=`500 ${fs}px ${F}`;L=qtWrap(x,txt,aw);lh=Math.round(fs*1.42);if(L.length*lh<=bot-top||fs<=30)break;fs-=2}
+ x.fillStyle="#1c1b19";L.forEach((s,i)=>x.fillText(s,PAD,top+fs+i*lh));
+ // поён: муқова + ном + муаллиф
+ const ch=fh-20,cw=Math.round(ch*.68),cy=H-PAD-ch;
+ x.save();qtRR(x,PAD,cy,cw,ch,12);x.clip();
+ if(im){const s=Math.max(cw/im.width,ch/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,PAD+(cw-dw)/2,cy+(ch-dh)/2,dw,dh)}
+ else{const g=x.createLinearGradient(PAD,cy,PAD+cw,cy+ch),c=b.col||["#0b7d57","#063"];g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(PAD,cy,cw,ch)}
+ x.restore();x.strokeStyle="rgba(0,0,0,.12)";x.lineWidth=2;qtRR(x,PAD,cy,cw,ch,12);x.stroke();
+ const tx=PAD+cw+36,tw=W-PAD-tx;x.fillStyle="#1c1b19";x.font=`700 44px ${F}`;
+ const tl=qtWrap(x,String(b.t||""),tw).slice(0,2);tl.forEach((s,i)=>x.fillText(s+(i===1&&qtWrap(x,String(b.t||""),tw).length>2?"…":""),tx,cy+54+i*54));
+ x.fillStyle="#7d7a74";x.font=`500 38px ${F}`;x.fillText(qtWrap(x,String(b.a||""),tw)[0]||"",tx,cy+54+tl.length*54+10);
+ x.fillStyle="#13a56d";x.font=`700 32px ${F}`;x.textAlign="right";x.fillText("Китобхона",W-PAD,H-PAD+6);x.textAlign="left"}
+async function qtRender(){const cv=QT.cv;if(!cv)return;try{await (document.fonts&&document.fonts.ready)}catch(_){}
+ qtDraw(cv,QT.fmt,QT.txt,bk(S.rdId),QT.img)}
+async function qtOpen(txt){qtClear();if(QT.el)return;const b=bk(S.rdId);if(!b)return;QT.txt=txt;
+ const el=document.createElement("div");el.className="qt-bg";QT.el=el;
+ el.innerHTML=`<div class="qt-sh" role="dialog" aria-label="Иқтибос гирифтан"><div class="qt-hd"><b>Иқтибос гирифтан</b><button class="sh-x" data-qtx aria-label="Пӯшидан">${P(IC_X,2)}</button></div>
+  <div class="qt-pv"><canvas id="qtcv"></canvas></div>
+  <div class="qt-fm"><button data-qtf="q" aria-label="Мураббаъ"><i class="sq"></i></button><button data-qtf="t" aria-label="Амудӣ"><i class="tl"></i></button></div>
+  <button class="pay-btn qt-go" data-qtshare>${P('<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',2)}<span>Мубодила</span></button></div>`;
+ document.body.appendChild(el);QT.cv=el.querySelector("#qtcv");
+ const fmk=()=>el.querySelectorAll("[data-qtf]").forEach(x=>x.classList.toggle("on",x.dataset.qtf===QT.fmt));fmk();
+ const close=()=>{el.remove();QT.el=null;QT.cv=null;QT.img=null;qtClear()};
+ el.onclick=e=>{if(e.target===el||e.target.closest("[data-qtx]"))close()};
+ el.querySelectorAll("[data-qtf]").forEach(x=>x.onclick=()=>{QT.fmt=x.dataset.qtf;fmk();qtRender()});
+ el.querySelector("[data-qtshare]").onclick=()=>qtShare(b);
+ await qtRender();QT.img=await qtCover(b);if(QT.el===el)qtRender()}
+async function qtShare(b){const cv=QT.cv;if(!cv)return;
+ const blob=await new Promise(r=>{try{cv.toBlob(r,"image/png")}catch(_){r(null)}});
+ if(!blob){toast("Иқтибос тайёр нашуд");return}
+ const f=new File([blob],"iqtibos.png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const A=window.KitobAndroid;
+ if(A&&typeof A.shareImage==="function"){try{A.shareImage(cv.toDataURL("image/png").split(",")[1],SITE_URL);return}catch(_){}} // Android (APK-и нав): худи тасвир
+ if(A){NATIVE.share("«"+QT.txt+"»\n— "+b.a+", "+b.t,SITE_URL);return} // APK-и кӯҳна: тасвирро намефиристад, матн мефиристад
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="iqtibos.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Тасвир захира шуд")}
 const PLAY=FILL('<path d="M7 4.5v15l12.5-7.5z"/>'),PAUSE=FILL('<rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/>');
 const B10=P('<path d="M4.5 12a7.5 7.5 0 107.5-7.5H8.5"/><path d="M11 1.5L8 4.5l3 3"/><text x="12.2" y="15.4" font-size="7" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter">10</text>',1.7);
 const F10=P('<path d="M19.5 12A7.5 7.5 0 1112 4.5h3.5"/><path d="M13 1.5l3 3-3 3"/><text x="11.8" y="15.4" font-size="7" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter">10</text>',1.7);
 const TIMER=P('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>',1.8),EQ=P('<path d="M5 10v4M9 7v10M13 9v6M17 6v12"/>',2.2);
 
 function player(){
- const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b),done=(S.dl[b.id]||[]).length===tr.length;
+ const a=S.au,b=bk(a.id),tr=tracks(b),t=tr[a.ch],lk=locked(b,"audio"),done=(S.dl[b.id]||[]).length===tr.length;
  return `<section class="ap" style="--bc:${b.col[0]}">
   <div class="ap-top"><button class="ap-ic" data-apmin aria-label="Хурд кардан">${P('<path d="M6 9l6 6 6-6"/>',2.2)}</button><span class="ap-lbl">Аудиокитоб</span><button class="ap-ic" data-toast="Мубодила — қадами оянда" aria-label="Мубодила">${P('<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',2)}</button></div>
   <div class="ap-cover">${cover(b)}</div>
@@ -3389,11 +3781,11 @@ function player(){
 function aprog(){const a=S.au,tr=tracks(bk(a.id)),tot=tr.reduce((x,t)=>x+t.d,0),dn=tr.slice(0,a.ch).reduce((x,t)=>x+t.d,0)+a.pos;S.aprog[a.id]=Math.round(dn/tot*100)}
 setInterval(()=>{const a=S.au;if(!a||!a.playing)return;const b=bk(a.id),tr=tracks(b);
  a.pos+=a.speed;
- if(locked(b)&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;S.payId=a.id;S.sheet="pay";aprog();render();return}
+ if(locked(b,"audio")&&a.pos>=FREE_SEC){a.pos=FREE_SEC;a.playing=false;aprog();payFor(a.id,"audio");return}
  if(a.sleep>0){a.sleep--;if(!a.sleep){a.sleepSet=0;a.playing=false;toast("Таймер: пахш қатъ шуд");render();return}}
  if(a.pos>=tr[a.ch].d){if(a.ch<tr.length-1){a.ch++;a.pos=0}else{a.pos=tr[a.ch].d;a.playing=false}aprog();render();return}
  aprog();tickUI();if(Math.floor(a.pos)%5===0)save()},1000);
-function dl(list){const id=S.au.id,b=bk(id);if(locked(b)){S.payId=id;S.sheet="pay";render();return}
+function dl(list){const id=S.au.id,b=bk(id);if(locked(b,"audio")){payFor(id,"audio");return}
  const have=S.dl[id]||[],todo=list.filter(i=>!have.includes(i));if(!todo.length){toast("Аллакай боргирифта шудааст");return}
  todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.classList.add("ing")});toast("Боргирифтан…");
  {const T=1400+250*todo.length,t0=Date.now(),iv=setInterval(()=>{const p=Math.min(99,Math.round((Date.now()-t0)/T*100));document.querySelectorAll("[data-dlall]").forEach(e=>{e.classList.add("ing");e.style.setProperty("--p",p+"%");e.textContent="Боргирӣ… "+p+"%"});todo.forEach(i=>{const e=document.getElementById("dlt"+i);if(e)e.innerHTML="<small>"+p+"%</small>"})},120);setTimeout(()=>clearInterval(iv),T)}
@@ -3403,7 +3795,7 @@ function mini(){const a=S.au;if(!a)return "";const b=bk(a.id),t=tracks(b)[a.ch];
 
 function nav(fn,dir){
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(!document.startViewTransition||reduce||dir==="none"){fn();return}
+ if(!document.startViewTransition||reduce||dir==="none"||(typeof perfLite==="function"&&perfLite())){fn();return}
  document.documentElement.dataset.vt=dir;
  try{const t=document.startViewTransition(fn);t.finished.finally(()=>{delete document.documentElement.dataset.vt})}catch(e){delete document.documentElement.dataset.vt;fn()}
 }
@@ -3415,9 +3807,9 @@ function nav(fn,dir){
 /* ---- пайвасти тугмаҳо: player (аз bind() даъват мешавад) ---- */
 function bindPlayer($$){
  $$("[data-listen]",b=>b.onclick=()=>openAudio(+b.dataset.listen));
- $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id))&&a.pos>=FREE_SEC){S.payId=a.id;S.sheet="pay";render();return}a.playing=!a.playing;render()});
+ $$("[data-applay]",b=>b.onclick=()=>{const a=S.au;if(locked(bk(a.id),"audio")&&a.pos>=FREE_SEC){payFor(a.id,"audio");return}a.playing=!a.playing;render()});
  $$("[data-apspeed]",b=>b.onclick=()=>{const L=[1,1.25,1.5,2,0.75];S.au.speed=L[(L.indexOf(S.au.speed)+1)%L.length];render()});
- $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id)))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
+ $$("[data-apskip]",b=>b.onclick=()=>{const a=S.au,t=tracks(bk(a.id))[a.ch];let p=a.pos+ +b.dataset.apskip;if(locked(bk(a.id),"audio"))p=Math.min(p,FREE_SEC);a.pos=Math.max(0,Math.min(t.d,p));aprog();tickUI()});
  $$("[data-aptimer]",b=>b.onclick=()=>{const L=[0,900,1800,3600],a=S.au;a.sleepSet=L[(L.indexOf(a.sleepSet||0)+1)%L.length];a.sleep=a.sleepSet;toast(a.sleep?`Таймер: пас аз ${a.sleep/60} дақиқа қатъ мешавад`:"Таймер хомӯш");render()});
  $$("[data-goat]",b=>b.onclick=()=>{const a=S.au;a.ch=+b.dataset.goat;a.pos=0;a.playing=true;S.sheet=null;render()});
  $$("[data-dlt]",b=>b.onclick=()=>dl([+b.dataset.dlt]));
@@ -3426,13 +3818,15 @@ function bindPlayer($$){
  $$("[data-apmin]",b=>b.onclick=()=>nav(()=>{S.view=S.apPrev||"home";S.sheet=null;render();window.scrollTo(0,0)},"down"));
  $$("[data-mpclose]",b=>b.onclick=()=>{S.apos[S.au.id]={ch:S.au.ch,pos:S.au.pos};S.au=null;render()});
  const sk=document.getElementById("apseek");
- if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id))&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
+ if(sk){sk.oninput=()=>{sk.dataset.drag=1;const a=S.au;let p=+sk.value;if(locked(bk(a.id),"audio")&&p>FREE_SEC){p=FREE_SEC;sk.value=p}a.pos=p;aprog();tickUI()};sk.onchange=()=>{delete sk.dataset.drag}}
 }
 
 /* ---- варақи atoc ---- */
 SHEETS.atoc=X=>{if(!(S.au))return "";let h="";{const b=bk(S.au.id),tr=tracks(b),d=S.dl[b.id]||[];
   h=`<div class="sh-head"><b class="sh-t">Мундариҷа</b>${X}</div><div class="sh-list">${tr.map((t,i)=>`<div class="sh-row ${S.au.ch===i?"cur":""}"><button class="sh-main" data-goat="${i}"><span>${S.au.ch===i?EQ:""}${t.n}</span><em>${fmt(t.d)} · ${Math.max(1,Math.round(t.d/60))} мб</em></button><button class="dlb ${d.includes(i)?"done":""}" data-dlt="${i}" id="dlt${i}" aria-label="${d.includes(i)?"Боргирифта шуд":"Боргирифтан"}">${d.includes(i)?P(IC_OK,2.4):P(IC_DL,2)}</button></div>`).join("")}</div>
   <button class="pay-later full" data-dlall>${P(IC_DL,2)}${d.length===tr.length?"Ҳама боргирифта шуд":"Пурра боргирифтан"}</button>`};return h};
+/* Нишони расмии озмуни «Илм – фурӯғи маърифат» (WebP 288×288, дар худи index.html — бе интернет ҳам) */
+const IFM_LOGO="data:image/webp;base64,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";
 /* ---------- Доираҳои силлиқ: «Озмун» (4 доира) ва «Account» (Муҳаррир, танҳо барои админ) ---------- */
 const CXF={
  goal:[
@@ -3447,9 +3841,10 @@ const fanKey=i=>{const k=tabKeys()[i];return k==="goal"?"goal":(k==="me"&&S.role
 function cxBuild(key){cxKey=key;
  if(!cxEl){cxEl=document.createElement("div");cxEl.id="cx";cxEl.hidden=true;document.body.appendChild(cxEl)}
  cxEl.innerHTML='<div class="cx-bg"></div>'+CXF[key].map(([k,n,c1,c2,ic],i)=>{const id=key+i,fs=n.length>5?9.4:11,ls=n.length>5?.9:1.3;
+  if(k==="ifm")return `<button class="cx-b cx-logo" data-cx="ifm" aria-label="Илм – фурӯғи маърифат"><svg viewBox="0 0 84 84"><defs><clipPath id="cxcl${id}"><circle cx="42" cy="42" r="40.500"/></clipPath></defs><circle cx="42" cy="42" r="41" fill="#fff"/><image href="${IFM_LOGO}" x="1.500" y="1.500" width="81" height="81" clip-path="url(#cxcl${id})"/><circle cx="42" cy="42" r="41" fill="none" stroke="#1d3f9e" stroke-opacity=".25" stroke-width="1"/></svg></button>`;
   return `<button class="cx-b${k==="rating"?" sm":""}" data-cx="${k}" aria-label="${n}"><svg viewBox="0 0 84 84"><defs><linearGradient id="cxg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><path id="cxp${id}" d="M11,42A31,31 0 0 0 73,42"/></defs><circle cx="42" cy="42" r="41" fill="url(#cxg${id})"/><circle cx="42" cy="42" r="39" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.400"/><g transform="translate(30,12) scale(1)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">${ic}</g><text font-size="${fs}" letter-spacing="${ls}" fill="#fff" text-anchor="middle"><textPath href="#cxp${id}" startOffset="50%"${k==="ifm"||k==="furug"?' translate="no"':""}>${n}</textPath></text></svg></button>`}).join("");
  cxEl.querySelector(".cx-bg").onclick=cxClose;cxEl.querySelectorAll(".cx-b").forEach(b=>b.onclick=()=>{if(!cxEd)cxPick(b.dataset.cx)})}
-function cxGeo(){const r=document.getElementById("tabbar").getBoundingClientRect();tbMeasure();const gi=tabKeys().indexOf(cxKey);return{ax:r.left+tbCenter(gi),ay:r.top+r.height/2,top:r.top,W:innerWidth}}
+function cxGeo(){const r=document.getElementById("tabbar").getBoundingClientRect();tbMeasure();const gi=tabKeys().indexOf(cxKey);const fb=document.querySelector(".tb-fab"),fr=fb&&fb.offsetHeight?fb.getBoundingClientRect():null;return{ax:r.left+tbCenter(gi),ay:fr&&cxKey==="goal"?fr.top+fr.height/2:r.top+r.height/2,top:r.top,W:innerWidth}}
 function cxOff(i,g){const o=cxKey==="goal"&&S.cxPos&&S.cxPos[CXF.goal[i][0]];if(o)return o;
  if(cxKey==="goal"&&CXF.goal[i][0]==="rating")return[0,-74];   // маркази камон: дар байни Ilm ва Фурӯғ, поёнтар
  if(cxKey==="me")return[Math.round(Math.min(g.W-46,g.ax)-g.ax),-80];
@@ -3490,7 +3885,67 @@ function cxEditOn(){if(cxEd||S.role!=="admin")return;cxEd=true;if(!["home","lib"
 function cxSet(k,o){S.cxPos=S.cxPos||{};const g=cxGeo();CXF.goal.forEach(([kk],i)=>{if(!S.cxPos[kk])S.cxPos[kk]=cxOff(i,g)});S.cxPos[k]=o;save();cxPlace();cxSync&&cxSync()}
 function cxEditOff(){cxEd=false;cxSync=null;document.documentElement.classList.remove("cx-editing");cxEl.classList.remove("edit");const g=cxEl.querySelector(".cx-grid");g&&g.remove();const p=document.getElementById("cxp");p&&p.remove();
  cxEl.querySelectorAll(".cx-b").forEach(b=>{b.onpointerdown=b.onpointermove=b.onpointerup=b.onpointercancel=null});cxClose();try{history.replaceState(null,"",location.pathname+location.hash)}catch(_){}}
-function cxPick(k){cxClose();if(k==="edit")setTimeout(cxEditOn,70);else if(k==="rating")openRating();else if(k==="goal"){if(S.view!=="goal")go("goal")}else toast(FEAT("contest")?"Ин саҳифа ҳоло омода мешавад":"Ба зудӣ кушода мешавад")}/* ---- Асосӣ: қисмҳои тақсимшуда (Ҳама / Барои шумо / Нав / жанр) ---- */
+function cxPick(k){cxClose();if(k==="edit")setTimeout(cxEditOn,70);else if(k==="rating")openRating();else if(k==="goal"){if(S.view!=="goal")go("goal")}else if(k==="ifm"&&ifmCan()){IW.in=null;go("ifm")}else toast(FEAT("contest")?"Ин саҳифа ҳоло омода мешавад":"Ба зудӣ кушода мешавад")}/* ---------- ИФМ: чархи 8 номинатсия (Озмун → ИФМ). Танҳо админ ва ёрдамчӣ, то кушодани «Озмун» ---------- */
+// Номинатсияҳо: Амри Президент № АП-950, 1.01.2026, Низомнома, банди 3 (тартиб ҳамон). docs/ilm.md
+const IFM_IC={"math": "<path d=\"M230,172a34,34,0,0,1-68,0V70H94V200a6,6,0,0,1-12,0V70H72a42,42,0,0,0-42,42,6,6,0,0,1-12,0A54.06,54.06,0,0,1,72,58H224a6,6,0,0,1,0,12H174V172a22,22,0,0,0,44,0,6,6,0,0,1,12,0Z\"/>", "phys": "<path d=\"M193.83,128a195.73,195.73,0,0,0,19.9-33.65c10.74-23.88,11-42.66.8-52.88s-29-9.94-52.88.8A195.73,195.73,0,0,0,128,62.17a195.73,195.73,0,0,0-33.65-19.9c-23.88-10.74-42.66-11-52.88-.8s-9.94,29,.8,52.88A195.73,195.73,0,0,0,62.17,128a195.73,195.73,0,0,0-19.9,33.65c-10.74,23.88-11,42.66-.8,52.88h0c5,5,12,7.47,20.63,7.47,9.1,0,20-2.76,32.25-8.27A195.73,195.73,0,0,0,128,193.83a195.73,195.73,0,0,0,33.65,19.9C173.9,219.24,184.8,222,193.9,222c8.64,0,15.65-2.49,20.63-7.47h0c10.23-10.22,9.94-29-.8-52.88A195.73,195.73,0,0,0,193.83,128ZM206,50c9.28,9.28,2.36,36.29-19.8,68a306.2,306.2,0,0,0-22.78-25.45A306.2,306.2,0,0,0,138,69.76C169.75,47.61,196.77,40.68,206,50Zm-27.19,78A289.17,289.17,0,0,1,155,155a289.17,289.17,0,0,1-27,23.88A289.17,289.17,0,0,1,101,155a290.62,290.62,0,0,1-23.88-27A297.06,297.06,0,0,1,128,77.14,290.74,290.74,0,0,1,155,101,289.17,289.17,0,0,1,178.85,128ZM50,50c2.68-2.69,6.84-4,12.17-4,13.11,0,33.3,8,55.87,23.81A302.94,302.94,0,0,0,92.54,92.54,306.2,306.2,0,0,0,69.76,118C47.6,86.25,40.68,59.24,50,50ZM50,206h0c-9.28-9.28-2.35-36.29,19.8-68a306.2,306.2,0,0,0,22.78,25.45A306.2,306.2,0,0,0,118,186.24C86.25,208.4,59.24,215.32,50,206ZM206,206c-9.28,9.28-36.29,2.35-68-19.81a304.26,304.26,0,0,0,25.45-22.77A306.2,306.2,0,0,0,186.24,138C208.4,169.75,215.32,196.76,206,206Zm-68-78a10,10,0,1,1-10-10A10,10,0,0,1,138,128Z\"/>", "chem": "<path d=\"M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z\"/>", "bio": "<path d=\"M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z\"/>", "geo": "<path d=\"M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,12a89.53,89.53,0,0,1,50,15.2V74a2,2,0,0,1-.48,1.31L155.35,101a2,2,0,0,1-1.25.68L122.63,106a2,2,0,0,1-1.44-.36l-.24-.16-19.7-12.89a14,14,0,0,0-19.71,3.64l-21,31.3a13.94,13.94,0,0,0-2.36,7.71L58,171.45a2,2,0,0,1-.9,1.66l-5,3.27A90,90,0,0,1,128,38ZM59.28,186.05l4.43-2.9A14,14,0,0,0,70,171.52l.21-36.23a2.05,2.05,0,0,1,.33-1.1l21-31.3a2,2,0,0,1,1.31-.86,2,2,0,0,1,1.52.35l.24.16,19.7,12.89a13.93,13.93,0,0,0,10,2.44l31.47-4.26a14,14,0,0,0,8.73-4.74l22.17-25.76A14,14,0,0,0,190,74V62.82a89.91,89.91,0,0,1,22.68,95.67l-18.4-16.82a14,14,0,0,0-14.82-2.6L149,151.73a14.11,14.11,0,0,0-8.48,10.89l-2.38,16.19a14,14,0,0,0,10.3,15.58L169.9,200a2.09,2.09,0,0,1,.91.53l4.18,4.18A89.86,89.86,0,0,1,59.28,186.05ZM184.9,197.68l-5.59-5.61a14,14,0,0,0-6.36-3.65l-21.46-5.63a2,2,0,0,1-1.47-2.23l2.39-16.19a2,2,0,0,1,1.21-1.56l30.45-12.66a2,2,0,0,1,2.12.37l21.36,19.54A90.79,90.79,0,0,1,184.9,197.68Z\"/>", "it": "<path d=\"M152,98H104a6,6,0,0,0-6,6v48a6,6,0,0,0,6,6h48a6,6,0,0,0,6-6V104A6,6,0,0,0,152,98Zm-6,48H110V110h36Zm86,0H214V110h18a6,6,0,0,0,0-12H214V56a14,14,0,0,0-14-14H158V24a6,6,0,0,0-12,0V42H110V24a6,6,0,0,0-12,0V42H56A14,14,0,0,0,42,56V98H24a6,6,0,0,0,0,12H42v36H24a6,6,0,0,0,0,12H42v42a14,14,0,0,0,14,14H98v18a6,6,0,0,0,12,0V214h36v18a6,6,0,0,0,12,0V214h42a14,14,0,0,0,14-14V158h18a6,6,0,0,0,0-12Zm-30,54a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H200a2,2,0,0,1,2,2Z\"/>", "ai": "<path d=\"M246,124a54.13,54.13,0,0,0-32-49.33V72a46,46,0,0,0-86-22.67A46,46,0,0,0,42,72v2.67a54,54,0,0,0,0,98.63V176a46,46,0,0,0,86,22.67A46,46,0,0,0,214,176v-2.7A54.07,54.07,0,0,0,246,124ZM88,210a34,34,0,0,1-34-32.94A53.67,53.67,0,0,0,64,178h8a6,6,0,0,0,0-12H64A42,42,0,0,1,50,84.39a6,6,0,0,0,4-5.66V72a34,34,0,0,1,68,0v73.05A45.89,45.89,0,0,0,88,130a6,6,0,0,0,0,12,34,34,0,0,1,0,68Zm104-44h-8a6,6,0,0,0,0,12h8a53.67,53.67,0,0,0,10-.94A34,34,0,1,1,168,142a6,6,0,0,0,0-12,45.89,45.89,0,0,0-34,15.05V72a34,34,0,0,1,68,0v6.73a6,6,0,0,0,4,5.66A42,42,0,0,1,192,166Zm14-54a6,6,0,0,1-6,6h-4a34,34,0,0,1-34-34V80a6,6,0,0,1,12,0v4a22,22,0,0,0,22,22h4A6,6,0,0,1,206,112ZM60,118H56a6,6,0,0,1,0-12h4A22,22,0,0,0,82,84V80a6,6,0,0,1,12,0v4A34,34,0,0,1,60,118Z\"/>", "inv": "<path d=\"M174,232a6,6,0,0,1-6,6H88a6,6,0,0,1,0-12h80A6,6,0,0,1,174,232Zm40-128a85.56,85.56,0,0,1-32.88,67.64A18.23,18.23,0,0,0,174,186v6a14,14,0,0,1-14,14H96a14,14,0,0,1-14-14v-6a18,18,0,0,0-7-14.23h0a85.59,85.59,0,0,1-33-67.25C41.74,57.91,79.39,19.12,125.93,18A86,86,0,0,1,214,104Zm-12,0a74,74,0,0,0-75.79-74C86.17,31,53.78,64.34,54,104.42a73.67,73.67,0,0,0,28.4,57.87A29.92,29.92,0,0,1,94,186v6a2,2,0,0,0,2,2h26V146.49L91.76,116.24a6,6,0,0,1,8.48-8.48L128,135.52l27.76-27.76a6,6,0,0,1,8.48,8.48L134,146.49V194h26a2,2,0,0,0,2-2v-6a30.18,30.18,0,0,1,11.7-23.78A73.59,73.59,0,0,0,202,104Z\"/>"};
+const IFM=[["math","Математика","Арифметика, алгебра, геометрия"],["phys","Физика ва астрономия",""],["chem","Химия",""],["bio","Биология","Ботаника, зоология, анатомия"],
+ ["geo","География",""],["it","Технологияи иттилоотӣ",""],["ai","Зеҳни сунъӣ ва барномасозӣ",""],["inv","Ихтироъкорӣ ва навоварӣ",""]];
+const ifmCan=()=>S.role==="admin"||S.role==="subadmin"||FEAT("contest");
+const ifmIc=k=>`<svg viewBox="0 0 256 256" aria-hidden="true">${IFM_IC[k]}</svg>`;
+let IW={p:4,v:0,raf:0,mode:null,last:-1,lt:0,tg:0,fr:0,t0:0,tau:200,samp:[],pid:null,sx:0,moved:0,in:null};
+function ifmView(){const sub=IW.in!=null?IFM[IW.in]:null;
+ if(sub)return `<section class="ifm ifm-in"><div class="ifm-top"><button class="ifm-rb" data-ifmout aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><span>Илм фурӯғи маърифат</span></div>
+  <div class="ifm-hero"><div class="ifm-hi">${ifmIc(sub[0])}</div><div><b>${sub[1]}</b><span>${sub[2]||"Номинатсияи озмун"}</span></div></div>
+  <div class="ifm-soon">${sub[0]==="geo"?"<b>Муаллиф: Фатҳулло Шерали</b>Китобҳо ба зудӣ дар шакли аслӣ илова мешаванд.":"<b>Ба зудӣ</b>Китобҳо ва муаллифони ин номинатсия ҳоло омода мешаванд."}</div></section>`;
+ return `<section class="ifm"><div class="ifm-top"><button class="ifm-rb" data-go="goal" aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><span>Озмун</span></div>
+ <h1 class="ifm-h">Илм фурӯғи маърифат</h1><div class="ifm-s">8 номинатсияи озмуни ҷумҳуриявӣ</div>
+ <div class="ifm-st" id="ifmst" tabindex="0" aria-label="Номинатсияҳо: ба чап ва рост кашед"><div class="ifm-halo" id="ifmhalo"><i></i><i></i></div>
+ ${IFM.map(([k],i)=>`<div class="ifm-it" data-i="${i}"><div class="ifm-orb"><i class="ifm-gl"></i>${ifmIc(k)}</div></div>`).join("")}</div>
+ <div class="ifm-info"><div class="ifm-nm" id="ifmnm"></div><div class="ifm-ds" id="ifmds"></div><div class="ifm-dots">${IFM.map(()=>"<i></i>").join("")}</div>
+ <div class="ifm-hint">Барои ворид шудан ба фани миёна пахш кунед</div></div></section>`}
+/* Ҷойгиршавӣ: ҷадвали собит — доираҳо ҳеҷ гоҳ ба ҳам намерасанд (масофа ≥ радиус₁+радиус₂+фосила) */
+const IFM_X=[0,118,190,232,262],IFM_S=[1,.58,.34,.2,.12],IFM_Y=[0,8,24,40,54];
+const ifmLerp=(T,a)=>{const i=Math.min(T.length-2,Math.floor(a)),f=Math.min(1,a-i);return T[i]+(T[i+1]-T[i])*f};
+const ifmWrap=d=>{const L=IFM.length;d=((d%L)+L)%L;return d>L/2?d-L:d};
+function ifmPlace(){const st=document.getElementById("ifmst");if(!st)return;const k=Math.min(1,st.clientWidth/390);
+ st.querySelectorAll(".ifm-it").forEach(e=>{const d=ifmWrap(+e.dataset.i-IW.p),a=Math.abs(d),x=Math.sign(d)*ifmLerp(IFM_X,a)*k,y=ifmLerp(IFM_Y,a),s=ifmLerp(IFM_S,a);
+  e.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;e.style.opacity=a>3.2?0:1;e.style.zIndex=100-Math.round(a*10);
+  e.firstChild.firstChild.style.opacity=Math.max(0,1-a*1.4).toFixed(3)});
+ const fr=Math.abs(IW.p-Math.round(IW.p)),on=Math.max(0,1-fr*2.2),h=document.getElementById("ifmhalo");if(h){h.style.opacity=on.toFixed(3)}
+ const c=((Math.round(IW.p)%IFM.length)+IFM.length)%IFM.length;if(c!==IW.last){if(IW.last>=0)ifmTick();IW.last=c;ifmInfo(c)}}
+function ifmInfo(c){const n=document.getElementById("ifmnm"),d=document.getElementById("ifmds");if(n)n.textContent=IFM[c][1];if(d)d.textContent=IFM[c][2];
+ document.querySelectorAll(".ifm-dots i").forEach((x,i)=>x.classList.toggle("on",i===c))}
+/* Ларзиш: Android — NATIVE.haptic (дар APK — моторҳои телефон), iPhone (iOS 18+) — «тумблер» */
+function ifmTick(){const now=performance.now();if(now-IW.lt<30)return;IW.lt=now;
+ const A=window.KitobAndroid;if(A&&A.haptic){NATIVE.haptic(14);return}
+ try{if(navigator.vibrate&&navigator.vibrate(12))return}catch(_){}
+ ifmIos()}
+/* iPhone: Safari ларзиш намедиҳад; танҳо iOS 18+ ҳангоми гузариши «тумблер» (input switch). Тумблер дар DOM мемонад (на display:none) */
+let ifmSw=null;function ifmIos(){try{if(!ifmSw){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);l.setAttribute("aria-hidden","true");
+ l.style.cssText="position:fixed;left:-60px;top:0;width:40px;height:30px;opacity:.01;pointer-events:none;overflow:hidden";document.body.appendChild(l);ifmSw=l}ifmSw.click()}catch(_){}}
+/* Физика: кашидан бо ангушт, инерсия ва истодан дақиқ дар фан (бе ҷаҳиш) */
+/* Ҳаракат бо давомнокии маҳдуд: суръати аввал = суръати ангушт (бе ҷаҳиш), охир нарм (easeOutCubic) */
+function ifmGlide(vel){const f=.0022,end=IW.p+vel/f;IW.tg=Math.round(end);IW.fr=IW.p;IW.t0=performance.now();const dist=Math.abs(IW.tg-IW.p);
+ IW.tau=Math.abs(vel)>5e-5&&Math.sign(vel)===Math.sign(IW.tg-IW.p)?Math.max(260,Math.min(1500,3*dist/Math.abs(vel))):Math.max(220,dist*520);IW.mode="glide";ifmLoop()}
+function ifmLoop(){cancelAnimationFrame(IW.raf);IW.raf=requestAnimationFrame(now=>{if(IW.mode!=="glide")return;if(!document.getElementById("ifmst")){IW.mode=null;return}
+ const u=Math.min(1,(now-IW.t0)/IW.tau),e=1-Math.pow(1-u,3);IW.p=IW.fr+(IW.tg-IW.fr)*e;if(u>=1){IW.p=IW.tg;IW.mode=null;ifmPlace();return}ifmPlace();ifmLoop()})}
+const ifmSP=()=>{const st=document.getElementById("ifmst");return 124*Math.min(1,(st?st.clientWidth:390)/390)};
+function ifmTo(x){IW.tg=Math.round(x);IW.fr=IW.p;IW.t0=performance.now();IW.tau=320;IW.mode="glide";ifmLoop()}
+function ifmVel(){const s=IW.samp;if(s.length<2)return 0;const a=s[0],b=s[s.length-1],dt=b[0]-a[0];return dt>0?(b[1]-a[1])/dt:0}
+function bindIfm($$){if(S.view!=="ifm")return;
+ $$("[data-ifmout]",b=>b.onclick=()=>{IW.in=null;render()});
+ const st=document.getElementById("ifmst");if(!st)return;
+ st.onpointerdown=e=>{IW.pid=e.pointerId;try{st.setPointerCapture(IW.pid)}catch(_){}IW.mode="drag";cancelAnimationFrame(IW.raf);IW.sx=IW.lx=e.clientX;IW.moved=0;IW.samp=[[e.timeStamp,IW.p]]};
+ st.onpointermove=e=>{if(IW.mode!=="drag"||e.pointerId!==IW.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs.length?evs:[e]){IW.p-=(ev.clientX-IW.lx)/ifmSP();IW.lx=ev.clientX;IW.samp.push([ev.timeStamp,IW.p])}
+  const t=e.timeStamp;while(IW.samp.length>2&&t-IW.samp[0][0]>90)IW.samp.shift();IW.moved=Math.max(IW.moved,Math.abs(e.clientX-IW.sx));ifmPlace()};
+ const up=e=>{if(IW.mode!=="drag"||e.pointerId!==IW.pid)return;IW.mode=null;let v=ifmVel();if(e.timeStamp-IW.samp[IW.samp.length-1][0]>80)v=0;
+  if(IW.moved<8){const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest&&el.closest(".ifm-it");if(it){const i=+it.dataset.i,d=ifmWrap(i-IW.p);if(Math.abs(d)<.5){IW.in=i;render();return}ifmTo(IW.p+d);return}}
+  ifmGlide(v)};
+ st.onpointerup=up;st.onpointercancel=up;
+ st.onkeydown=e=>{if(e.key==="ArrowRight")ifmTo(Math.round(IW.p)+1);else if(e.key==="ArrowLeft")ifmTo(Math.round(IW.p)-1);else if(e.key==="Enter"){IW.in=((Math.round(IW.p)%8)+8)%8;render()}};
+ IW.last=-1;IW.p=Math.round(IW.p);ifmPlace()}
+/* ---- Асосӣ: қисмҳои тақсимшуда (Ҳама / Барои шумо / Нав / жанр) ---- */
 const bookN=b=>{let h=book(b);if(!isNewB(b))return h;h=h.replace('class="book"','class="book isnew"');const k=h.lastIndexOf("</button>");return h.slice(0,k)+'<span class="nw">НАВ</span>'+h.slice(k)};
 function homeChips(){
  const hf=S.hf||"all",nn=unseenNew().length,gs=GENRES.filter(g=>BOOKS.some(x=>x.c===g[0]));
@@ -3545,7 +4000,7 @@ function home(){
    <div class="top"><div class="brand" translate="no">${LOGO}<span>Китоб<em>хона</em></span></div>${fabHTML()}${ratingBadge()}
     <button class="round" data-opensearch aria-label="Ҷустуҷӯ">${P(I.search)}</button><button class="round" data-sheet="app" aria-label="Танзимот">${P(I.gear)}</button></div>
    ${PREM()&&FEAT("buy")?`<div class="promo hp"><h2>Китобхона Премиум</h2><p>Ҳамаи китобҳои пулакиро бепул хонед</p>
-    <button class="cta" data-toast="Харид — қадами оянда">Гузаштан ба Премиум ${P(I.chev,2.4)}</button>
+    <button class="cta" data-paywall>Гузаштан ба Премиум ${P(I.chev,2.4)}</button>
     <svg class="art" viewBox="0 0 150 140" aria-hidden="true"><path d="M50 110l-8-60 28 26 22-44 24 44 26-26-8 60z" fill="#fff" fill-opacity=".92"/><path d="M75 62l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#63d48f"/></svg></div>`:""}
    ${BOOKS.length?homeChips():""}
    ${homeBody()}
@@ -3602,6 +4057,7 @@ const GENRES=[
  ["fiction","Адабиёти бадеӣ","Роман, ҳикоя ва повест",'<path d="M4 5c3-1.500 6-1.500 8 0v14c-2-1.500-5-1.500-8 0zM20 5c-3-1.500-6-1.500-8 0v14c2-1.500 5-1.500 8 0z"/>'],
  ["poetry","Шеър ва достон","Ғазал, рубоӣ, достон",'<path d="M5 20c4-1 8-5 11-13M9 14h6M12 11h6"/>'],
  ["classic","Классикаи тоҷик","Рӯдакӣ, Фирдавсӣ, Ҷомӣ, Айнӣ",'<path d="M3 9l9-5 9 5-9 5zM7 11.500V16c3 2 7 2 10 0v-4.500"/>'],
+ ["adab","Ахлоқ ва ҳикмати шарқӣ","Андарз, ҳикмат ва тарбия аз адибони мо",'<path d="M12 3c-3 3-5 5-5 9a5 5 0 0010 0c0-4-2-6-5-9zM12 21v-5M9 18h6"/>'],
  ["science","Илмӣ-оммавӣ","Илм ба забони содда",'<circle cx="12" cy="12" r="2"/><path d="M12 4c5 0 8 8 0 16M12 4c-5 0-8 8 0 16M4 12c0-5 16-5 16 0M4 12c0 5 16 5 16 0"/>'],
  ["history","Таърих","Таърихи тоҷикон ва ҷаҳон",'<path d="M5 4h12v16H5zM9 8h4M9 12h4M9 16h2"/>'],
  ["religion","Динӣ-маърифатӣ","Китобҳои динӣ ва маънавӣ",'<path d="M12 3c2 3 5 4 5 8a5 5 0 01-10 0c0-4 3-5 5-8zM8 21h8"/>'],
@@ -3655,7 +4111,7 @@ const BGS=["linear-gradient(135deg,#4a52b4,#8a8fe0)","linear-gradient(135deg,#0b
 const AVN=20; // avatars/1.webp … 20.webp (духтарон)
 const AV_DEF='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>';
 const isImg=a=>typeof a==="string"&&(a.startsWith("data:")||/^https?:/.test(a));
-function avInner(a){if(isImg(a))return `<img src="${escH(a)}" alt="">`;const m=/^av:(\d+)$/.exec(a||"");if(m&&+m[1]>=1&&+m[1]<=AVN)return `<img class="avc" src="avatars/${m[1]}.webp" alt="">`;return AV_DEF}
+function avInner(a){if(isImg(a))return `<img src="${escH(a)}" alt="" loading="lazy" decoding="async">`;const m=/^av:(\d+)$/.exec(a||"");if(m&&+m[1]>=1&&+m[1]<=AVN)return `<img class="avc" src="avatars/${m[1]}.webp" alt="" loading="lazy" decoding="async">`;return AV_DEF}
 function bnStyle(b){if(isImg(b))return `background:url('${b.replace(/'/g,"%27")}') center/cover`;const m=/^g:(\d)$/.exec(b||"");return m&&BGS[m[1]]?`background:${BGS[m[1]]}`:""}
 let PET="av";
 function readImg(file,w,hh){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const cv=document.createElement("canvas");cv.width=w;cv.height=hh;const x=cv.getContext("2d"),s=Math.max(w/im.width,hh/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,(w-dw)/2,(hh-dh)/2,dw,dh);URL.revokeObjectURL(u);ok(cv)}catch(e){no(e)}};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("img"))};im.src=u})}
@@ -3708,7 +4164,7 @@ function me(){
    <div class="prow"><div class="av">${avInner(S.pAv)}</div><div class="btns"><button class="pill" data-pedit>Таҳрири профил</button></div></div>
    <div><h1 class="name">${escH(S.uname||"Номи шумо")}${S.role==="admin"||S.role==="subadmin"?VBADGE:""}</h1><p class="sub">${S.email?escH(S.email):"Ҳисоб сабт нашудааст"}</p>${S.pBio?`<p class="pbio">${escH(S.pBio)}</p>`:""}
     <div class="meta2"><span>${P(I.brief,1.8)}${S.role==="admin"?"Админи Китобхона":S.role==="subadmin"?"Ёрдамчии админ"+stMeBadge():"Ҳисоби ройгон"}</span><span>${P(I.cal,1.8)}Имрӯз пайваст шуд</span></div></div>
-   ${PREM()&&FEAT("buy")?`<div class="banner2"><svg class="ico" style="width:40px;height:40px" viewBox="0 0 24 24" fill="#fff" fill-opacity=".9"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg><div><b>Китобхона Премиум</b><span>Имкониятҳои махсусро кашф кунед</span></div><button class="cta" data-toast="Харид — қадами оянда">Премиум ›</button></div>`:""}
+   ${PREM()&&FEAT("buy")?`<div class="banner2"><svg class="ico" style="width:40px;height:40px" viewBox="0 0 24 24" fill="#fff" fill-opacity=".9"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg><div><b>Китобхона Премиум</b><span>Имкониятҳои махсусро кашф кунед</span></div><button class="cta" data-paywall>Премиум ›</button></div>`:""}
    <div class="stats">
     <button class="stat" data-sheet="khirad"><small translate="no">Тавозуни хирад</small><b>${FEAT("coin")?COIN_I+(S.coins||0):"Ба зудӣ"}</b></button>
     <div class="stat"><small>Мутолиаи умумӣ</small><b><span style="color:#3aa0d8">${P(I.clock,2)}</span>${readTotal()} дақ</b></div>
@@ -3895,14 +4351,18 @@ document.addEventListener("visibilitychange",()=>{
 if((S.obFg||0)>0)OB.ret=true; // барнома аз нав кушода шуд
 /* ---- Рейтинг: китобхонҳои беҳтарин (дақиқаҳои хондан, ҳамаи вақт) ----
    Сервер: docs/sql-reyting.sql (leaderboard, my_rank, set_rating_visible).
-   Нишон: тугмаи доира дар боло (ҷои шумо), саҳифаи рейтинг (Top 10), варақаи профили китобхон, доираи «Рейтинг» дар Озмун. */
-const RT_TOP=10;
+   Нишон: тугмаи доира дар боло (ҷои шумо), саҳифаи рейтинг (Ҳама / Топ 10 / Топ 100 / Топ 1000), варақаи профили китобхон, доираи «Рейтинг» дар Озмун. */
+/* Рӯйхат бечегара аст, вале на якбора: аввал 300 нафар аз сервер, дар DOM — 60-тогӣ (60, 120, …). Охири рӯйхат расид — сервер 4 баробар зиёд медиҳад (то 100000).
+   100000 сатрро якбора кашидан телефонро мефишорад (боргирӣ, хотира, расмкашӣ). */
+const RT_LIM0=300,RT_MAX=100000,RT_PAGE=60;let rtShown=RT_PAGE;
+const RT_TABS=[0,10,100,1000]; // 0 = Ҳама
 S.rt=null; // ҳолати муваққатӣ (busy ва ғ.) дар localStorage намемонад: «busy» хаста мешуд ва рӯйхат ҳеч гоҳ навсозӣ намешуд
 const RT_TROPHY='<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/>';
 const fmtNum=n=>String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const fmtDur=sec=>fmtNum(Math.floor((+sec||0)/60))+" дақ";   // 0 дақиқа ҳам «0 дақ» (ҳамаи ҳисобҳо рейтингда)
 const fmtDurLong=sec=>{const m=Math.floor((+sec||0)/60),h=Math.floor(m/60);return h?fmtNum(h)+" соат "+(m%60)+" дақиқа":m+" дақиқа"};
-const ratingList=()=>(S.rt&&S.rt.list)||S.rtCache||[];
+const ratingAll=()=>(S.rt&&S.rt.list)||S.rtCache||[];
+const ratingList=()=>{const a=ratingAll(),n=RT_TABS.includes(+S.rtTab)?+S.rtTab:0;return n?a.slice(0,n):a};
 
 /* тугмаи доира: ҷои корбар (1, 2, 3 — тиллоӣ, нуқра, биринҷӣ); ҳеҷ гоҳ 0 нест — ҷой набошад, ҷоми ғолибӣ */
 function ratingBadge(){const p=+((S.myRank||{}).pos)||0,cls=p===1?" g":p===2?" s":p===3?" b":"";
@@ -3912,19 +4372,40 @@ function paintBadge(){const e=document.querySelector(".rbadge");if(!e)return;
  const t=document.createElement("div");t.innerHTML=ratingBadge();const n=t.firstChild;n.onclick=openRating;e.replaceWith(n)}
 
 function ratingView(){
- const T=S.rt||{},L=ratingList();
- let body="";
+ const T=S.rt||{},L=ratingList(),tab=RT_TABS.includes(+S.rtTab)?+S.rtTab:0;
+ let body="",pod="";
  if(!S.uid)body=`<div class="empty-card"><span class="round">${P(RT_TROPHY,2)}</span><div><b>Барои дидани рейтинг ворид шавед</b><span>Бо почтаи худ ворид шавед: рамз ба почта меояд, парол лозим нест</span><button class="pill" data-go="login" style="margin-top:10px">Ворид шудан</button></div></div>`;
  else{
-  if(!L.length&&T.busy)body=skel();
-  else if(!L.length&&T.err)body=`<div class="empty-card"><span class="round">${P(RT_TROPHY,2)}</span><div><b>Рейтинг боргирӣ нашуд</b><span>Интернетро санҷед ва аз нав кӯшиш кунед</span><button class="pill" data-rt-retry style="margin-top:10px">Аз нав</button></div></div>`;
-  else if(!L.length)body=`<div class="empty-card"><span class="round">${P(RT_TROPHY,2)}</span><div><b>Рейтинг ҳоло холӣ аст</b><span>Ҳисобҳо ба қайд гирифта шавад, рӯйхат пайдо мешавад</span></div></div>`;
-  else body=`<div class="rt-list">${L.map(rtRow).join("")}</div>${T.err?`<p class="hint">Интернет нест. Рӯйхати охирин нишон дода шуд.</p>`:""}`;
+  if(!ratingAll().length&&T.busy)body=skel();
+  else if(!ratingAll().length&&T.err)body=`<div class="empty-card"><span class="round">${P(RT_TROPHY,2)}</span><div><b>Рейтинг боргирӣ нашуд</b><span>Интернетро санҷед ва аз нав кӯшиш кунед</span><button class="pill" data-rt-retry style="margin-top:10px">Аз нав</button></div></div>`;
+  else if(!ratingAll().length)body=`<div class="empty-card"><span class="round">${P(RT_TROPHY,2)}</span><div><b>Рейтинг ҳоло холӣ аст</b><span>Ҳисобҳо ба қайд гирифта шавад, рӯйхат пайдо мешавад</span></div></div>`;
+  else{pod=rtPodium(L);body=rtTabs(tab)+(L.length>3?`<div class="rt-list">${L.slice(3,3+rtShown).map((e,i)=>rtRow(e,i+3)).join("")}</div>${rtMoreHTML(L,tab)}`:"")+`${T.err?`<p class="hint">Интернет нест. Рӯйхати охирин нишон дода шуд.</p>`:""}`}
   body+=rtMe()}
- return `<section class="screen pad rt"><div class="rt-top"><button class="round" data-back aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><h1>Рейтинг</h1></div>
-  <p class="rt-sub">Дақиқаҳои хондан дар ҳамаи вақт. Баробар бошад, аввал рӯйхат гузашта баландтар аст.</p>${body}</section>`}
+ return `<section class="screen rt"><div class="rt-hero"><div class="rt-top"><button class="round" data-back aria-label="Бозгашт">${P('<path d="M15 5l-7 7 7 7"/>',2.2)}</button><h1>Рейтинг</h1></div>
+  <p class="rt-sub">Дақиқаҳои хондан дар ҳамаи вақт. Баробар бошад, аввал рӯйхат гузашта баландтар аст.</p>${pod}</div><div class="rt-body pad">${body}</div></section>`}
+/* подиум: ҷои 1 дар миёна, 2 дар чап, 3 дар рост; ном пурра (хурд, бо ҷудокунӣ ба сатрҳо); ба ҷои тоҷ — медал (тоҷ = Премиум, ҳоло хомӯш) */
+function rtMedal(p){return `<span class="pd-medal m${p}" aria-hidden="true">${p}</span>`}
+function rtPodium(L){const t=L.slice(0,3);if(!t.length)return "";
+ const col=i=>{const e=t[i];if(!e)return `<div class="pd-col"></div>`;const p=i+1;
+  return `<div class="pd-col p${p}"><button class="pd-who" data-rt-user="${i}"><span class="pd-av"><span class="pd-face">${avInner(e.avatar)}</span>${rtMedal(p)}</span><span class="pd-nm">${escH(e.name)}</span><span class="pd-mn">${fmtDur(e.sec)}</span></button><div class="pd-blk"><span>${p}</span></div></div>`};
+ return `<div class="pd">${col(1)}${col(0)}${col(2)}</div>`}
+function rtTabs(tab){return `<div class="rt-tabs" role="tablist">${RT_TABS.map(n=>`<button class="rt-tab${n===tab?" on":""}" role="tab" aria-selected="${n===tab}" data-rt-tab="${n}">${n?"Топ "+n:"Ҳама"}</button>`).join("")}</div>`}
+/* «Бештар»: ҳанӯз сатри нишоннашуда ҳаст, ё сервер боз медиҳад */
+function rtHasMore(L,tab){const T=S.rt||{},lim=T.lim||RT_LIM0;return L.length-3>rtShown||(!T.full&&(!tab||tab>ratingAll().length)&&ratingAll().length>=lim&&lim<RT_MAX)}
+function rtMoreHTML(L,tab){return rtHasMore(L,tab)?`<div class="rt-more" data-rt-more><button class="pill" data-rt-morebtn>Бештар</button></div>`:""}
+function rtMore(){const T=S.rt=S.rt||{},tab=RT_TABS.includes(+S.rtTab)?+S.rtTab:0,L=ratingList(),old=rtShown;
+ if(L.length-3>rtShown){rtShown+=RT_PAGE;const box=document.querySelector(".rt-list");if(!box)return;
+  box.insertAdjacentHTML("beforeend",L.slice(3+old,3+rtShown).map((e,i)=>rtRow(e,i+3+old)).join(""));
+  box.querySelectorAll("[data-rt-user]:not([data-bnd])").forEach(rtBindUser);
+  const m=document.querySelector("[data-rt-more]");if(m&&!rtHasMore(L,tab))m.remove()}
+ else if(!T.full&&!T.busy){T.lim=Math.min(RT_MAX,(T.lim||RT_LIM0)*4);rtShown+=RT_PAGE;loadRating(true)}}
+function rtBindUser(b){b.dataset.bnd="1";b.onclick=()=>{const e=ratingList()[+b.dataset.rtUser];if(e){S.ru=e;S.sheet="ruser";render()}}}
+let rtIO=null;
+function rtWatch(){const m=document.querySelector("[data-rt-more]");if(rtIO){rtIO.disconnect();rtIO=null}if(!m)return;
+ const b=m.querySelector("[data-rt-morebtn]");if(b)b.onclick=rtMore;
+ if(window.IntersectionObserver){rtIO=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))rtMore()},{rootMargin:"600px 0px"});rtIO.observe(m)}}
 function rtRow(e,i){const p=e.pos;
- return `<button class="rt-row${p<=3?" m"+p:""}" data-rt-user="${i}"><span class="rt-pos">${p}</span><span class="rt-av">${avInner(e.avatar)}</span><span class="rt-nm"><b>${escH(e.name)}</b><small>${fmtDur(e.sec)}</small></span><span class="rt-ch">${P(I.chev,2.2)}</span></button>`}
+ return `<button class="rt-row" data-rt-user="${i}"><span class="rt-pos">${p}</span><span class="rt-av">${avInner(e.avatar)}</span><span class="rt-nm"><b>${escH(e.name)}</b><small>${fmtDur(e.sec)}</small></span><span class="rt-ch">${P(I.chev,2.2)}</span></button>`}
 /* карточкаи «Ҷои шумо» дар поёни саҳифа */
 function rtMe(){const r=S.myRank||{},p=+r.pos||0;
  if(r.hidden)return `<div class="rt-me mut"><div><b>Шумо дар рейтинг нишон дода намешавед</b><span>${fmtDurLong(r.sec||0)} хондаед</span></div><button class="pill" data-rt-vis>Нишон додан</button></div>`;
@@ -3938,14 +4419,14 @@ SHEETS.ruser=X=>{const e=S.ru;if(!e)return "";const p=e.pos,m=p<=3?" m"+p:"";
  <div class="ru-st"><div><b>${fmtNum(Math.floor(e.sec/60))}</b><small>дақиқа</small></div><div><b>${fmtDurLong(e.sec)}</b><small>хондааст</small></div></div>
  ${e.bio?`<p class="ru-bio">${escH(e.bio)}</p>`:`<p class="ru-bio mut">Маълумот ҳанӯз навишта нашудааст</p>`}</div>`};
 
-function openRating(){cxClose();if(S.view!=="rating"){S.prev=S.view;S.prevSearch=S.search}
+function openRating(){rtShown=RT_PAGE;cxClose();if(S.view!=="rating"){S.prev=S.view;S.prevSearch=S.search}
  S.view="rating";S.search=false;S.sheet=null;render();window.scrollTo(0,0);loadRating(true)}
 async function loadMyRank(c){try{if(!S.uid||!navigator.onLine)return;c=c||await sbLoad();if(!c)return;
  const{data,error}=await c.rpc("my_rank");if(error||!data)return;S.myRank=data;save();paintBadge()}catch(_){}}
 async function loadRating(force){const T=S.rt=S.rt||{};if(!S.uid||(T.busy&&Date.now()-(T.busyAt||0)<15000))return;if(!force&&T.at&&Date.now()-T.at<30000)return;
  T.busy=true;T.busyAt=Date.now();if(S.view==="rating"&&!ratingList().length)render();
- try{const c=await sbLoad();if(!c||!navigator.onLine)throw 0;const{data,error}=await c.rpc("leaderboard",{p_limit:RT_TOP});if(error||!Array.isArray(data))throw 0;
-  T.list=data.map(x=>({pos:+x.pos,name:String(x.name||""),avatar:x.avatar||"",bio:x.bio||"",sec:+x.sec||0}));T.at=Date.now();T.err=false;S.rtCache=T.list;save()}
+ try{const c=await sbLoad();if(!c||!navigator.onLine)throw 0;const{data,error}=await c.rpc("leaderboard",{p_limit:T.lim||RT_LIM0});if(error||!Array.isArray(data))throw 0;
+  const lim=T.lim||RT_LIM0;T.full=data.length<lim;T.list=data.map(x=>({pos:+x.pos,name:String(x.name||""),avatar:x.avatar||"",bio:x.bio||"",sec:+x.sec||0}));T.at=Date.now();T.err=false;S.rtCache=T.list.slice(0,100);save()}
  catch(_){T.err=true}finally{T.busy=false}
  if(S.view==="rating")render();loadMyRank()}
 async function toggleRatingVisible(){const show=!!(S.myRank&&S.myRank.hidden);
@@ -3955,7 +4436,10 @@ async function toggleRatingVisible(){const show=!!(S.myRank&&S.myRank.hidden);
  catch(_){toast("Нашуд. Интернетро санҷед ва аз нав кӯшиш кунед")}}
 function bindRating($$){
  $$("[data-rating]",b=>b.onclick=openRating);
- $$("[data-rt-user]",b=>b.onclick=()=>{const e=ratingList()[+b.dataset.rtUser];if(e){S.ru=e;S.sheet="ruser";render()}});
+ $$("[data-rt-user]",rtBindUser);rtWatch();
+ $$("[data-rt-tab]",b=>b.onclick=()=>{const n=+b.dataset.rtTab,T=S.rt=S.rt||{};S.rtTab=n;rtShown=RT_PAGE;save();
+  if(n>ratingAll().length&&!T.full&&!T.busy){T.lim=Math.min(RT_MAX,Math.max(T.lim||RT_LIM0,n));loadRating(true)}
+  render();window.scrollTo(0,0)});
  $$("[data-rt-vis]",b=>b.onclick=toggleRatingVisible);
  $$("[data-rt-retry]",b=>b.onclick=()=>loadRating(true))}
 setInterval(()=>{if(document.visibilityState==="visible"&&S.uid){loadMyRank();if(S.view==="rating"&&!S.sheet)loadRating()}},180000);
@@ -4040,25 +4524,189 @@ function bindPrivacy($$){
  $$("[data-ext]",b=>b.onclick=()=>NATIVE.openUrl(b.dataset.ext))}
 const FREE_PAGES=3,FREE_SEC=60;
 const PREM=()=>!!(S.flags&&S.flags.premium===true);
-const locked=b=>!!(PREM()&&b&&b.prem&&!S.premium&&!(typeof canPerm==="function"&&canPerm("books")));
+/* Харидҳо (китоб, аудио, хизмат) аз сервер: entitlements (docs/sql-tolov.sql). Обуна ҳама китоб ва аудиоро мекушояд. */
+const owns=(k,t)=>{const n=Date.now();return(Array.isArray(S.ent)?S.ent:[]).some(e=>e&&e.kind===k&&String(e.target)===String(t)&&!e.revoked_at&&(!e.until||+new Date(e.until)>n))};
+const locked=(b,k)=>!!(PREM()&&b&&b.prem&&!S.premium&&!owns(k||"book",b.id)&&!(typeof canPerm==="function"&&canPerm("books")));
+/* Варақи пардохт барои чӣ: payFor(id,"book") — матни китоб, "audio" — аудио, "sub" — обуна, payFor(null,"service","рамз") — хизмат */
+function payFor(id,kind,target){S.payId=id!=null?id:null;S.payFor={kind:kind||"sub",target:target!=null?String(target):id!=null?String(id):""};PAY.sel.plan="";PAY.err="";PAY.done=false;S.sheet="pay";render()}
 
 /* муштаракии корбар аз сервер (profiles.premium_until, docs/sql-himoya.sql); хато (интернет нест) → қимати пештара мемонад */
-async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;return}
+async function loadPremium(c){try{if(!S.uid){S.pu=0;S.premium=false;S.ent=[];return}
  const{data,error}=await c.from("profiles").select("premium_until").eq("id",S.uid).maybeSingle();if(error)return;
- S.pu=data&&data.premium_until?+new Date(data.premium_until):0;S.premium=S.pu>Date.now();save()}catch(_){}}
+ S.pu=data&&data.premium_until?+new Date(data.premium_until):0;S.premium=S.pu>Date.now();
+ try{const r=await c.from("entitlements").select("kind,target,until,revoked_at").eq("user_id",S.uid);if(r&&!r.error&&Array.isArray(r.data))S.ent=r.data.filter(e=>!e.revoked_at)}catch(_){}
+ save()}catch(_){}}
+
+/* ===== Обуна: пардохт (docs/tolov.md, docs/sql-tolov.sql) =====
+   Қоидаи тиллоӣ: Премиумро ТАНҲО сервер медиҳад (баъди хабари имзошудаи бонк). Барнома фақат мепурсад: «пардохт шуд?».
+   Нарх аз сервер (pay_plans); барнома нарх намефиристад. Агар нақша/провайдери кушода нест — «Ба зудӣ» мемонад. */
+const PAY={plans:null,provs:null,loading:false,t:0,sel:{plan:"",prov:""},busy:false,err:"",done:false,chk:false};
+const somStr=d=>{const v=d/100;return(Number.isInteger(v)?String(v):v.toFixed(2).replace(".",","))+" сомонӣ"};
+const PAY_TXT={auth:"Аввал ба ҳисоби худ ворид шавед",unavailable:"Ин роҳи пардохт ҳоло кушода нест",forbidden:"Ин роҳи пардохт ҳоло кушода нест",too_many:"Пардохтҳои кушода зиёданд. Чанд дақиқа интизор шавед",not_configured:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",provider_error:"Пардохт ҳоло дастрас нест. Баъдтар кӯшиш кунед",no_profile:"Аввал ба ҳисоби худ ворид шавед",owned:"Ин аллакай аз они шумост"};
+// Play: пардохти беруна қоидаи Google-ро вайрон мекунад → барои корбарони оддӣ дар нусхаи Play пинҳон (админ метавонад санҷад)
+const payCan=()=>!(NATIVE.isPlay()&&S.role!=="admin");
+/* Кадом маҳсулот нишон дода мешавад: обуна ҳамеша (ғайр аз хизмат); китоб/аудио/хизмат — фақат ҳамонест, ки варақ барояш кушода шуд */
+const payK=x=>x&&x.kind||"sub";
+function payFit(x){const f=S.payFor||{kind:"sub",target:""},k=payK(x);
+ if(k==="sub")return f.kind!=="service";
+ return k===f.kind&&String(x.target)===f.target&&!(x.days==null&&owns(k,x.target))}
+const payTerm=x=>payK(x)==="sub"?"":x.days?x.days+" рӯз":"абадӣ";
+function payOpts(){if(!payCan()||!PAY.plans||!PAY.provs)return null;
+ const adm=S.role==="admin",pl=PAY.plans.filter(x=>(adm||(x.active&&!x.staff_only))&&payFit(x)).sort((a,b)=>(payK(a)==="sub")-(payK(b)==="sub")),pv=PAY.provs.filter(x=>adm||(x.enabled&&!x.staff_only));
+ if(!pl.length||!pv.length)return null;
+ if(!pl.some(x=>x.code===PAY.sel.plan))PAY.sel.plan=(pl.find(x=>!x.staff_only)||pl[0]).code;
+ if(!pv.some(x=>x.code===PAY.sel.prov))PAY.sel.prov=(pv.find(x=>!x.staff_only)||pv[0]).code;
+ return{pl,pv}}
+async function loadPayOptions(){if(PAY.loading||!S.uid||Date.now()-PAY.t<30000)return;PAY.loading=true;PAY.t=Date.now();
+ try{const c=await sbLoad();if(!c)throw 0;
+  const[a,b]=await Promise.all([c.from("pay_plans").select("*").order("sort"),c.from("pay_providers").select("code,title,enabled,staff_only").order("sort")]);
+  if(a.error||b.error)throw 0;PAY.plans=a.data||[];PAY.provs=b.data||[]}
+ catch(_){PAY.plans=null;PAY.provs=null}finally{PAY.loading=false}
+ if(S.sheet==="pay")render()}
+async function payErrCode(error,data){if(data&&data.error)return data.error;try{const j=error&&error.context&&await error.context.json();return j&&j.error||""}catch(_){return""}}
+async function payGo(){if(PAY.busy||S.payPend)return;
+ if(!S.uid){toast("Барои пардохт аввал ворид шавед");return}
+ const o=payOpts();if(!o)return;PAY.busy=true;PAY.err="";PAY.done=false;render();
+ try{const c=await sbLoad();if(!c)throw 0;
+  const{data,error}=await c.functions.invoke("pay-create",{body:{plan:PAY.sel.plan,provider:PAY.sel.prov}});
+  if(error||!data||!data.payment_id){const code=await payErrCode(error,data);PAY.err=PAY_TXT[code]||"Пардохт оғоз нашуд. Интернетро санҷед";return}
+  const pl=o.pl.find(x=>x.code===PAY.sel.plan);
+  S.payPend={id:data.payment_id,t:Date.now(),url:data.pay_url||"",test:!!data.test,kind:payK(pl)};save();
+  if(data.test){const r=await c.functions.invoke("pay-test-confirm",{body:{payment_id:data.payment_id}});if(r.error){PAY.err="Тасдиқи санҷишӣ нашуд";S.payPend=null;save();return}}
+  else if(data.pay_url)NATIVE.openUrl(data.pay_url);
+ }catch(_){PAY.err="Пардохт оғоз нашуд. Интернетро санҷед"}
+ finally{PAY.busy=false;render()}
+ if(S.payPend)payCheck(false)}
+/* Ҳолати пардохтро аз сервер мепурсем. Пул гирифта шуд ⇔ status='paid' (сервер аз бонк тасдиқ кардааст). */
+async function payCheck(manual){const pd=S.payPend;if(!pd||PAY.chk)return;PAY.chk=true;
+ try{const c=await sbLoad();if(!c)throw 0;
+  const{data,error}=await c.from("payments").select("status").eq("id",pd.id).maybeSingle();if(error)throw 0;
+  const st=data&&data.status;
+  if(st==="paid"){await loadPremium(c);const k=pd.kind||"sub";S.payPend=null;PAY.done=true;PAY.doneKind=k;PAY.err="";save();toast(k==="sub"?"Обуна фаъол шуд":"Харид фаъол шуд");render()}
+  else if(st==="failed"){S.payPend=null;PAY.err="Пардохт анҷом нашуд. Аз ҳисоби шумо пул гирифта нашуд";save();render()}
+  else if(st==="expired"){S.payPend=null;PAY.err="Муҳлати пардохт гузашт. Агар пул гирифта шуда бошад, Премиум худкор фаъол мешавад";save();render()}
+  else if(st==="refunded"){S.payPend=null;save();render()}
+  else if(st==="review"){S.payPend=null;PAY.err="Пардохт қабул шуд, вале барои санҷиш монд. Бо мо тамос гиред: Телеграм @kitobkhona_official";save();render()}
+  else if(!data&&Date.now()-pd.t>864e5){S.payPend=null;save();render()}
+  else if(manual)toast("Пардохт ҳоло тасдиқ нашудааст")}
+ catch(_){if(manual)toast("Интернет нест")}finally{PAY.chk=false}}
+function payResume(){try{const m=/[?&]tolov=([0-9a-f-]{36})/i.exec(location.search);
+  if(m){if(!S.payPend&&S.uid)S.payPend={id:m[1],t:Date.now(),url:"",test:false};history.replaceState(null,"",location.pathname+location.search.replace(/([?&])tolov=[0-9a-f-]{36}&?/i,"$1").replace(/[?&]$/,"")+location.hash)}}catch(_){}
+ if(S.payPend&&S.uid)payCheck(false)}
+setInterval(()=>{const pd=S.payPend;if(pd&&document.visibilityState==="visible"&&Date.now()-pd.t<15*60*1000)payCheck(false)},3000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.payPend)payCheck(false)});
 
 /* ---- пайвасти тугмаҳо: premium (аз bind() даъват мешавад) ---- */
 function bindPremium($$){
- $$("[data-subscribe]",b=>b.onclick=()=>{toast("Обуна ба зудӣ кушода мешавад")});
- $$("[data-paywall]",b=>b.onclick=()=>{S.payId=null;S.sheet="pay";render()});
+ bindPayAdm($$);
+ if(S.sheet==="pay")loadPayOptions();
+ $$("[data-paywall]",b=>b.onclick=()=>payFor(null,"sub"));
+ $$("[data-payplan]",b=>b.onclick=()=>{PAY.sel.plan=b.dataset.payplan;render()});
+ $$("[data-payprov]",b=>b.onclick=()=>{PAY.sel.prov=b.dataset.payprov;render()});
+ $$("[data-paygo]",b=>b.onclick=payGo);
+ $$("[data-paycheck]",b=>b.onclick=()=>payCheck(true));
+ $$("[data-payopen]",b=>b.onclick=()=>{if(S.payPend&&S.payPend.url)NATIVE.openUrl(S.payPend.url)});
+ $$("[data-paycancel]",b=>b.onclick=()=>{S.payPend=null;PAY.err="";save();render()});
+ $$("[data-paydone]",b=>b.onclick=()=>{const id=S.payId,au=S.payFor&&S.payFor.kind==="audio";PAY.done=false;S.sheet=null;S.payId=null;render();if(id)au?openAudio(id):openBook(id)});
 }
 
 /* ---- варақи pay ---- */
-SHEETS.pay=X=>{let h="";{const b=S.payId?bk(S.payId):null;
-  h=`<div class="pay">${X}<span class="pay-cr">${CROWN}</span><h2>${b?"Парчаи ройгон тамом шуд":"Китобхона Премиум"}</h2><p>${b?`Барои идомаи «${escH(b.t)}» ба Премиум гузаред.`:"Ҳамаи китобҳо ва аудиокитобҳо бе маҳдудият."}</p>
+SHEETS.pay=X=>{const b=S.payId?bk(S.payId):null,o=payOpts(),pd=S.payPend,buy=PAY.done&&PAY.doneKind&&PAY.doneKind!=="sub",svc=S.payFor&&S.payFor.kind==="service";
+ const top=`${X}<span class="pay-cr">${CROWN}</span><h2>${buy?"Харид анҷом ёфт":PAY.done?"Обуна фаъол шуд":b?"Парчаи ройгон тамом шуд":svc?"Пардохт":"Китобхона Премиум"}</h2>`;
+ let body;
+ if(PAY.done){const u=S.pu?new Date(S.pu).toLocaleDateString():"";
+  body=buy?`<p>Ташаккур! Харид барои шумо кушода шуд ва дар ҳамаи дастгоҳҳои шумо дастрас аст.</p><button class="pay-btn" data-paydone>Идома додан</button>`:`<p>Ташаккур! Ҳамаи китобҳои пулакӣ барои шумо кушода шуданд.</p>${u?`<div class="pay-price"><span>То</span> <b>${u}</b></div>`:""}<button class="pay-btn" data-paydone>Идома додан</button>`}
+ else if(pd){
+  body=`<p>Пардохтро дар иловаи бонк тасдиқ кунед. Баъди тасдиқ ин ҷо худкор нишон дода мешавад.</p>
+  <div class="pay-wait"><i class="pay-spin"></i><span>Интизори тасдиқ…</span></div>
+  ${pd.url?`<button class="pay-later full" data-payopen>Боз кушодани пардохт</button>`:""}
+  <button class="pay-btn" data-paycheck>Санҷидан</button><button class="pay-later" data-paycancel>Бекор кардан</button>
+  <p class="hint">Агар пул аллакай гирифта шуда бошад, Премиум худкор фаъол мешавад.</p>`}
+ else if(!o){
+  body=`<p>${b?`Барои идомаи «${escH(b.t)}» ба Премиум гузаред.`:"Ҳамаи китобҳо ва аудиокитобҳо бе маҳдудият."}</p>
   <ul>${["Ҳамаи китобҳои пулакӣ","Аудиокитобҳо пурра","Бе интернет хондан ва гӯш кардан","Тарифи оила ва мактаб"].map(x=>`<li>${P(IC_OK,2.4)}${x}</li>`).join("")}</ul>
   <div class="pay-price"><b>Ба зудӣ</b></div><p class="hint">Обуна ҳоло омода мешавад. Китобҳои ройгонро бемаҳдудият хонед.</p>
-  <button class="pay-btn" data-subscribe disabled aria-disabled="true">Обуна ба зудӣ кушода мешавад</button><button class="pay-later" data-shclose>Баъдтар</button></div>`};return h};
+  <button class="pay-btn" data-subscribe disabled aria-disabled="true">Обуна ба зудӣ кушода мешавад</button><button class="pay-later" data-shclose>Баъдтар</button>`}
+ else{const pl=o.pl.find(x=>x.code===PAY.sel.plan),adm=S.role==="admin",one=o.pl.some(x=>payK(x)!=="sub"),subs=o.pl.some(x=>payK(x)==="sub");
+  body=`<p>${b?(one?"Ин китобро харед ё ба Премиум гузаред.":`Барои идомаи «${escH(b.t)}» ба Премиум гузаред.`):svc?"Хизматро интихоб кунед ва пардохт кунед.":"Ҳамаи китобҳо ва аудиокитобҳо бе маҳдудият."}</p>
+  ${subs?`<ul>${["Ҳамаи китобҳои пулакӣ","Аудиокитобҳо пурра","Бе интернет хондан ва гӯш кардан"].map(x=>`<li>${P(IC_OK,2.4)}${x}</li>`).join("")}</ul>`:""}
+  <p class="pay-cap">${one?"Интихоб кунед":"Муҳлат"}</p>
+  <div class="pay-opts">${o.pl.map(x=>`<button class="pay-opt${x.code===PAY.sel.plan?" on":""}" data-payplan="${escH(x.code)}"><b>${escH(x.title)}${payTerm(x)?`<small class="pay-k">${payTerm(x)}</small>`:""}</b><span>${somStr(x.price)}</span>${adm&&(x.staff_only||!x.active)?`<i>танҳо админ</i>`:""}</button>`).join("")}</div>
+  <p class="pay-cap">Роҳи пардохт</p>
+  <div class="pay-opts">${o.pv.map(x=>`<button class="pay-opt${x.code===PAY.sel.prov?" on":""}" data-payprov="${escH(x.code)}"><b>${escH(x.title)}</b>${adm&&(x.staff_only||!x.enabled)?`<i>танҳо админ</i>`:""}</button>`).join("")}</div>
+  <div class="pay-price"><span>Ҳамагӣ</span> <b>${pl?somStr(pl.price):""}</b></div>
+  ${PAY.err?`<p class="pay-err" role="alert">${escH(PAY.err)}</p>`:""}
+  <button class="pay-btn" data-paygo ${PAY.busy||!S.uid?"disabled":""}>${PAY.busy?"Интизор шавед…":S.uid?"Пардохт кардан":"Аввал ворид шавед"}</button><button class="pay-later" data-shclose>Баъдтар</button>`}
+ if(!pd&&!PAY.done&&PAY.err&&!(o))body=`<p class="pay-err" role="alert">${escH(PAY.err)}</p>`+body;
+ return `<div class="pay">${top}${body}</div>`};
+/* ---- Админ: пардохтҳо — хулоса, кушодан/пӯшидани нақша ва роҳ, рӯйхат, баргардонидан (docs/sql-tolov.sql) ----
+   Пули баргардонидашуда: дар кабинети бонк дастӣ; ин ҷо Премиуми ҳамон пардохт бекор мешавад. */
+const PAD={sum:null,plans:null,provs:null,list:null,err:false,busy:false,loaded:false,f:null,saving:false};
+/* Маҳсулот: ҳар чизи фурӯхтанӣ (обуна, китоб, аудио, хизмат) — як сатр дар pay_plans. Нарх бо сомонӣ, дар сервер бо дирам. */
+const PROD_K={sub:"Обуна",book:"Китоб (матн)",audio:"Аудиокитоб",service:"Хизмат"};
+const PROD_ERR={bad_code:"Рамзи маҳсулот нодуруст",bad_title:"Номро нависед",bad_kind:"Навъ нодуруст",bad_price:"Нархро дуруст нависед",bad_days:"Муддатро дуруст нависед (барои обуна ҳатмӣ)",bad_target:"Китоб ё рамзи хизмат нодуруст",forbidden:"Иҷозат нест"};
+const somToDir=v=>{const t=String(v||"").trim().replace(",",".");if(!/^\d+(\.\d{1,2})?$/.test(t))return 0;return Math.round(parseFloat(t)*100)};
+const prodBooks=()=>BOOKS.filter(b=>b&&b.id>=1000).sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+function prodNew(){const b=prodBooks()[0];PAD.f={edit:false,code:"",kind:"book",target:b?String(b.id):"",title:"",price:"",days:"",active:false}}
+function prodRead(){const f=PAD.f,v=id=>{const e=document.getElementById(id);return e?e.value:null};if(!f)return;
+ const k=v("pf_kind");if(k!=null)f.kind=k;const bt=v("pf_book");if(bt!=null&&(f.kind==="book"||f.kind==="audio"))f.target=bt;const sv=v("pf_svc");if(sv!=null&&f.kind==="service")f.target=sv.trim().toLowerCase();
+ const t=v("pf_title");if(t!=null)f.title=t;const pr=v("pf_price");if(pr!=null)f.price=pr;const d=v("pf_days");if(d!=null)f.days=d;
+ const a=document.getElementById("pf_act");if(a)f.active=a.checked}
+function prodForm(){const f=PAD.f;if(!f)return `<button class="pill" data-prodnew>+ Маҳсулоти нав</button>`;
+ const bs=prodBooks(),isB=f.kind==="book"||f.kind==="audio";
+ return `<div class="prod-f">
+ <label>Навъ<select id="pf_kind" ${f.edit?"disabled":""}>${Object.keys(PROD_K).map(k=>`<option value="${k}"${k===f.kind?" selected":""}>${PROD_K[k]}</option>`).join("")}</select></label>
+ ${isB?`<label>Китоб<select id="pf_book" ${f.edit?"disabled":""}>${bs.length?bs.map(b=>`<option value="${b.id}"${String(b.id)===f.target?" selected":""}>${escH(b.t)}${b.prem?"":" (ройгон)"}</option>`).join(""):`<option value="">Китоб нест</option>`}</select></label><small class="hint">Китоб бояд «Премиум» бошад, вагарна ройгон аст ва харид лозим намешавад.</small>`:""}
+ ${f.kind==="service"?`<label>Рамзи хизмат (ҳарфҳои лотинӣ)<input id="pf_svc" value="${escH(f.target)}" placeholder="ozmun-ifm" ${f.edit?"disabled":""}></label>`:""}
+ <label>Ном барои харидор<input id="pf_title" value="${escH(f.title)}" placeholder="${isB?"Масалан: Китоби пурра":"Масалан: Як моҳ"}"></label>
+ <label>Нарх (сомонӣ)<input id="pf_price" inputmode="decimal" value="${escH(f.price)}" placeholder="15"></label>
+ <label>Муддат (рӯз)${f.kind==="sub"?"":" — холӣ: абадӣ"}<input id="pf_days" inputmode="numeric" value="${escH(f.days)}" placeholder="${f.kind==="sub"?"30":"абадӣ"}"></label>
+ <label class="chk"><input type="checkbox" id="pf_act" ${f.active?"checked":""}>Кушода (корбарон мебинанд)</label>
+ <div class="prod-b"><button class="pay-btn" data-prodsave ${PAD.saving?"disabled":""}>${PAD.saving?"Интизор шавед…":"Сабт кардан"}</button><button class="pay-later" data-prodx>Бекор кардан</button></div></div>`}
+async function prodSave(){prodRead();const f=PAD.f;if(!f||PAD.saving)return;
+ const price=somToDir(f.price),days=String(f.days||"").trim()?parseInt(f.days,10):null;
+ if(!price){toast(PROD_ERR.bad_price);return}if((days!==null&&!(days>0))||(f.kind==="sub"&&days===null)){toast(PROD_ERR.bad_days);return}
+ const tgt=f.kind==="sub"?null:String(f.target||"");
+ const code=f.code||(f.kind==="sub"?"sub-"+Date.now().toString(36):(f.kind==="book"?"kitob":f.kind==="audio"?"audio":"x")+"-"+String(tgt).replace(/[^a-z0-9_-]/g,"").slice(0,30));
+ const bt=f.kind==="book"||f.kind==="audio"?bk(+tgt):null,title=String(f.title||"").trim()||(bt?`«${bt.t}» — ${f.kind==="book"?"китоб":"аудио"}`:"");
+ PAD.saving=true;render();
+ try{const c=await sbLoad();const{data,error}=await c.rpc("admin_product_save",{p_code:code,p_title:title,p_kind:f.kind,p_target:tgt,p_days:days,p_price:price,p_active:!!f.active});
+  if(error)throw 0;if(data!=="ok"){toast(PROD_ERR[data]||"Нашуд");return}
+  toast("Сабт шуд");PAD.f=null;PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
+ catch(_){toast("Нашуд. Иҷозат ё интернетро санҷед")}finally{PAD.saving=false;render()}}
+const payAlert=()=>{const r=PAD.sum&&PAD.sum.find(x=>x.status==="review");return r&&r.n?"!":""};
+async function loadPayAdm(){if(PAD.busy)return;PAD.busy=true;PAD.err=false;
+ try{const c=await sbLoad();if(!c)throw 0;
+  const[a,b,p,l]=await Promise.all([c.rpc("admin_pay_summary"),c.from("pay_plans").select("*").order("sort"),c.from("pay_providers").select("*").order("sort"),c.from("payments").select("id,user_id,plan_code,amount,provider,status,note,created_at,paid_at").order("created_at",{ascending:false}).limit(30)]);
+  if(a.error||b.error||p.error||l.error)throw 0;
+  PAD.sum=a.data||[];PAD.plans=b.data||[];PAD.provs=p.data||[];PAD.list=l.data||[]}
+ catch(_){PAD.err=true}finally{PAD.busy=false}
+ if(S.sheet==="admpay")render()}
+const PAD_ST={created:"сохта шуд",pending:"интизор",paid:"пардохт шуд",failed:"нашуд",expired:"муҳлат гузашт",refunded:"баргардонида шуд",review:"санҷиш лозим"};
+SHEETS.admpay=X=>{
+ const err=PAD.err?`<p class="hint">Боргирӣ нашуд. Аввал docs/sql-tolov.sql-ро иҷро кунед ё интернетро санҷед.</p>`:!PAD.list?`<p class="hint">Боргирӣ…</p>`:"";
+ const sum=PAD.sum?`<div class="adm-kpi">${PAD.sum.length?PAD.sum.map(x=>`<div><small>${PAD_ST[x.status]||x.status}</small><b>${x.n}</b><em>${somStr(+x.total)}</em></div>`).join(""):`<div><small>Пардохт нест</small><b>0</b><em></em></div>`}</div>`:"";
+ const tg=(kind,x,on)=>`<div class="nrow"><div class="ntx"><b>${escH(x.title)}</b><small>${kind==="plan"?(PROD_K[x.kind||"sub"]||"")+" · "+somStr(x.price)+" · "+(x.days?x.days+" рӯз":"абадӣ"):"роҳи пардохт"}${x.staff_only?" · фақат админ":""}</small></div>${kind==="plan"&&!x.staff_only?`<button class="pill" data-prodedit="${escH(x.code)}">Таҳрир</button>`:""}${x.staff_only?"":`<button class="swt${on?" on":""}" data-paytog="${kind}:${escH(x.code)}" role="switch" aria-label="${escH(x.title)}"></button>`}</div>`;
+ const sets=PAD.plans&&PAD.provs?`<p class="set-cap">Маҳсулот: обуна, китоб, аудио, хизмат (кушода = корбар мебинад)</p>${PAD.plans.map(x=>tg("plan",x,x.active)).join("")}${prodForm()}<p class="set-cap">Роҳҳои пардохт</p>${PAD.provs.map(x=>tg("provider",x,x.enabled)).join("")}`:"";
+ const rows=PAD.list?(PAD.list.length?PAD.list.map(x=>`<div class="nrow"><div class="ntx"><b>${somStr(x.amount)} · ${escH(x.provider)}</b><small>${PAD_ST[x.status]||x.status} · ${new Date(x.created_at).toLocaleString()} · ${escH(String(x.user_id).slice(0,8))}${x.note?" · "+escH(x.note):""}</small></div>${x.status==="paid"?`<button class="pill" data-payrefund="${escH(x.id)}">Бекор кардан</button>`:""}</div>`).join(""):`<p class="hint">Пардохт ҳоло нест.</p>`):"";
+ return `<div class="sh-head"><b class="sh-t">Пардохтҳо</b>${X}</div>${err}${sum}
+ <p class="set-note">Пардохт танҳо баъди хабари бонк тасдиқ мешавад. «Санҷиш лозим» — маблағ мувофиқ нест ё корбар нест: дастӣ ҳал кунед. «Бекор кардан» Премиуми ҳамон пардохтро бармегардонад; пулро худи бонк медиҳад.</p>
+ ${sets}<p class="set-cap">Пардохтҳои охирин</p>${rows}`};
+function bindPayAdm($$){
+ if(S.sheet!=="admpay"){PAD.loaded=false;PAD.f=null;return}
+ $$("[data-prodnew]",b=>b.onclick=()=>{prodNew();render()});
+ $$("[data-prodx]",b=>b.onclick=()=>{PAD.f=null;render()});
+ $$("[data-prodsave]",b=>b.onclick=prodSave);
+ $$("#pf_kind",e=>e.onchange=()=>{prodRead();const f=PAD.f;f.target=f.kind==="sub"?"":f.kind==="service"?"":String((prodBooks()[0]||{}).id||"");render()});
+ $$("[data-prodedit]",b=>b.onclick=()=>{const x=(PAD.plans||[]).find(p=>p.code===b.dataset.prodedit);if(!x)return;
+  PAD.f={edit:true,code:x.code,kind:x.kind||"sub",target:x.target==null?"":String(x.target),title:x.title,price:String(x.price/100).replace(".",","),days:x.days?String(x.days):"",active:!!x.active};render()});
+ if(!PAD.loaded){PAD.loaded=true;loadPayAdm()}
+ $$("[data-paytog]",b=>b.onclick=async()=>{const[k,code]=b.dataset.paytog.split(":"),on=!b.classList.contains("on");b.disabled=true;
+  try{const c=await sbLoad();const{data,error}=await c.rpc("admin_pay_toggle",{p_kind:k,p_code:code,p_on:on});if(error||data!=="ok")throw 0;toast(on?"Кушода шуд":"Пӯшида шуд");PAY.plans=null;PAY.provs=null;PAY.t=0;loadPayAdm()}
+  catch(_){b.disabled=false;toast("Нашуд. Иҷозат ё интернетро санҷед")}});
+ $$("[data-payrefund]",b=>b.onclick=async()=>{if(!confirm("Премиуми ин пардохт бекор шавад? Пулро аз кабинети бонк алоҳида баргардонед."))return;b.disabled=true;
+  try{const c=await sbLoad();const{data,error}=await c.rpc("admin_pay_refund",{p_id:b.dataset.payrefund,p_note:"аз Идоракунӣ"});if(error||(data!=="ok"&&data!=="already"))throw 0;toast("Премиум бекор шуд");loadPayAdm()}
+  catch(_){b.disabled=false;toast("Нашуд")}})}
 /* ---- Синхронизатсияи ҳолати корбар: пешравии хондан, токчаҳо, хатчӯбҳо (сервер: docs/sql-holat.sql) ----
    Қоидаи ихтилоф (чанд телефон):
    • пешравӣ — барои ҳар китоб фоизи БАЛАНДТАРИН ғолиб (пешравӣ танҳо меафзояд);
@@ -4090,7 +4738,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function resetUserData(){
  S.role="";S.perms={};S.staff=null;S.bkCache=[];for(let i=BOOKS.length-1;i>=0;i--)if(BOOKS[i].db)BOOKS.splice(i,1);
  S.gender=undefined;S.genderAt=0;S.obFg=0;S.recent=[];S.newSeen=0;S.qh=[];S.hf="all";S.prog={};S.pages={};S.rdCh={};S.rdFr={};S.marks={};S.aprog={};S.apos={};S.mode={};S.lib={q:[],d:[],c:[]};
- S.libT=0;S.marksT=0;S._lh=undefined;S._mh=undefined;S.pu=0;S.premium=false;S.pAv="";S.pBn="";S.pBio="";
+ S.libT=0;S.marksT=0;S._lh=undefined;S._mh=undefined;S.pu=0;S.premium=false;S.ent=[];S.payPend=null;S.pAv="";S.pBn="";S.pBio="";
  S.confirmOut=false;S.step="email";S.email="";S.uname="";S.uid="";syncLast="";save()}
 /* дастгоҳи беном (воронка: «ўрнатган»): ID-и тасодуфӣ, бе почта ва ном; docs/sql-metrika.sql */
 function devId(){try{let d=localStorage.getItem("kitob_dev");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("kitob_dev",d)}return d}catch(_){return""}}
@@ -4129,7 +4777,15 @@ const RC_IDLE=65000,RC_FAST=900,RC_WIN=60000,RC_STEP=20;
 /* Хониши худкор: назорат «ҳанӯз мехонед?» — 3 дақиқа, баъд 7, баъд 15, баъд ҳар 25 дақиқа (экранро ламс накунад). Ҳисоб то ламс меистад. */
 const RC_CHK=[180000,420000,900000],RC_CHK_N=1500000,rcChk=()=>RC.k<RC_CHK.length?RC_CHK[RC.k]:RC_CHK_N;
 let RC_AC=null;
-function rcAlert(){try{const nm=String(S.uname||"").trim();toast(nm?I18N.tr("Ҳоло ҳам хонда истодаед, {ном}?").replace("{ном}",nm):I18N.tr("Ҳоло ҳам хонда истодаед?"))}catch(_){}
+/* Назорат: экран меистад (хониши худкор қатъ мешавад) ва ойнаи «{ном}, ҳоло ҳам хонда истодаед?» мебарояд. То тугмаи «Ҳа, мехонам» пахш нашавад, давом намекунад ва вақти хондан ҳисоб намешавад. */
+function rcAsk(){if(document.getElementById("rcask"))return;
+ const wasAS=typeof AS!=="undefined"&&AS.on;try{if(typeof AS!=="undefined"){AS.chk=true;if(wasAS)asStop()}}catch(_){}
+ const nm=String(S.uname||"").trim(),T=I18N.tr,el=document.createElement("div");el.id="rcask";el.className="rcask";el.setAttribute("role","alertdialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","rcask-t");
+ el.innerHTML=`<div class="rcask-c"><div class="rcask-i">${P('<path d="M12 7c-1.5-1.5-4-2-7-2v13c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2V5c-3 0-5.5.5-7 2zM12 7v13"/>',2)}</div><h2 id="rcask-t">${escH(nm?T("Ҳоло ҳам хонда истодаед, {ном}?").replace("{ном}",nm):T("Ҳоло ҳам хонда истодаед?"))}</h2><p>${escH(T("Хониши худкор истод. Барои давом додан тугмаро пахш кунед."))}</p><button class="btn rcask-b" id="rcask-ok">${escH(T("Ҳа, мехонам"))}</button></div>`;
+ document.body.appendChild(el);
+ const ok=document.getElementById("rcask-ok");ok.onclick=()=>{rcAskClose();rcTouch();if(wasAS&&S.view==="read"&&RD&&RD.vert)asStart()};try{ok.focus()}catch(_){}}
+function rcAskClose(){const el=document.getElementById("rcask");if(el)el.remove();try{if(typeof AS!=="undefined")AS.chk=false}catch(_){}}
+function rcAlert(){try{rcAsk()}catch(_){}
  try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,400])}catch(_){}
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;RC_AC=RC_AC||new AC();if(RC_AC.resume)RC_AC.resume();const t0=RC_AC.currentTime;
   [[880,0],[660,.28]].forEach(([f,d])=>{const o=RC_AC.createOscillator(),g=RC_AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.35,t0+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.25);o.connect(g);g.connect(RC_AC.destination);o.start(t0+d);o.stop(t0+d+.27)})}catch(_){}}
@@ -4152,7 +4808,7 @@ function rcStep(now,g,e){
  if(now-RC.wt>=RC_WIN)rcCommit(now,g)}
 const rcG=()=>{try{if(!RD||!RD.b||RD.gf==null)return null;return RD.gf*rdInfo(RD.b).tot}catch(_){return null}};
 ["pointerdown","touchstart","touchmove","wheel","keydown"].forEach(ev=>addEventListener(ev,rcTouch,{passive:true,capture:true}));
-setInterval(()=>{const vis=document.visibilityState==="visible",rd=S.view==="read"&&vis&&!!RD&&!!RD.b;rcStep(Date.now(),rd?rcG():null,{read:rd,vis,as:typeof AS!=="undefined"&&!!AS.on})},1000);
+setInterval(()=>{const vis=document.visibilityState==="visible",rd=S.view==="read"&&vis&&!!RD&&!!RD.b;if(S.view!=="read")rcAskClose();rcStep(Date.now(),rd?rcG():null,{read:rd,vis,as:typeof AS!=="undefined"&&(!!AS.on||!!AS.chk)})},1000);
 function rdLeave(){try{rcStep(Date.now(),null,{read:false,vis:false})}catch(_){}flushRead();if(Date.now()-RDG.lt<3000)return;RDG.lt=Date.now();save();const A=window.KitobAndroid;if(A&&A.leave){try{A.leave(readMin(),RDG.sess)}catch(_){}}RDG.sess=0}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")rdLeave();else{RDG.sess=0;RDG.act=Date.now()}});
 addEventListener("pagehide",rdLeave);window.__leave=rdLeave;// ===== Хато/пешниҳод аз корбар =====
@@ -4432,6 +5088,7 @@ function admTiles(){const nb=BOOKS.filter(x=>x.db).length,ns=(S.staff||[]).lengt
   ["admstaff","Ёрдамчиён","users","c2",S.role==="admin",ns?String(ns):""],
   ["admbk","Захира","save","c1",true,bkDue()?"!":""],
   ["admfeat","Бахшҳо","flag","c1",S.role==="admin",""],
+  ["admpay","Пардохтҳо","save","c2",S.role==="admin",payAlert()],
   ["admdel","Нест шуда","trash","c4",S.role==="admin"||S.role==="subadmin",""]].filter(t=>t[4])}
 function admHTML(){if(S.role!=="admin"&&S.role!=="subadmin")return "";
  const n=admTiles().length,alert=relNew()||bkDue();
@@ -4781,7 +5438,7 @@ function bindUpdate($$){
   try{const{error}=await c.rpc("publish_release",{p_version:0,p_url:null});if(error){toast("Иҷозат дода нашуд");return}await loadRelease();toast("Қатъ шуд");render()}catch(_){toast("Интернет нест")}});
 }
 /* ---- Навсозии саҳифа дар APK: корбари оддӣ — танҳо баъди «Нашр кардан»-и админ; админ/ёрдамчӣ — худкор ---- */
-const WEB_H="cd659286d5";
+const WEB_H="3607dc5068";
 const WU={busy:false,pct:0,ready:false};
 const wuStaff=()=>S.role==="admin"||S.role==="subadmin";
 const wuNative=()=>{const A=window.KitobAndroid;return A&&A.updateShell&&A.setShellAuto?A:null};
@@ -4845,6 +5502,7 @@ const I18N=(()=>{
   uz:{"китоб":()=>"ta kitob","боб":()=>"ta bob","маҷмӯа":()=>"ta toʻplam","саҳифа":()=>"ta sahifa","сония":()=>"soniya","дақиқа":()=>"daqiqa","дақ":()=>"daq.","мб":()=>"MB"},
   en:{"китоб":n=>n==1?"book":"books","боб":n=>n==1?"chapter":"chapters","маҷмӯа":n=>n==1?"collection":"collections","саҳифа":n=>n==1?"page":"pages","сония":()=>"sec","дақиқа":()=>"min","дақ":()=>"min","мб":()=>"MB"}};
  const RULES=[
+  [/^(\d+(?:,\d+)?) сомонӣ$/,(l,m)=>({ru:`${m[1]} сомони`,uz:`${m[1]} somoni`,en:`${m[1]} somoni`})[l]],
   [/^(\d+) бахш · (админ|ёрдамчӣ)$/,(l,m)=>({ru:`${m[1]} разделов · ${m[2]==="админ"?"админ":"помощник"}`,uz:`${m[1]} boʻlim · ${m[2]==="админ"?"admin":"yordamchi"}`,en:`${m[1]} sections · ${m[2]==="админ"?"admin":"helper"}`})[l]],
   [/^Охирин нав кардан: (.+) · (\d+) рӯз пеш( · НАВ КАРДАН ЛОЗИМ)?$/,(l,m)=>({ru:`Последнее обновление: ${m[1]} · ${m[2]} дн. назад${m[3]?" · НУЖНО ОБНОВИТЬ":""}`,uz:`Oxirgi yangilash: ${m[1]} · ${m[2]} kun oldin${m[3]?" · YANGILASH KERAK":""}`,en:`Last updated: ${m[1]} · ${m[2]} days ago${m[3]?" · UPDATE NEEDED":""}`})[l]],
   [/^«([\s\S]+)» дар бораи чист\?$/,(l,m)=>({ru:`О чём «${m[1]}»?`,uz:`«${m[1]}» nima haqida?`,en:`What is “${m[1]}” about?`})[l]],
@@ -4915,7 +5573,7 @@ applyTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener?.("chan
 render();
 I18N.start();
 /* ---- Сплэш: бори аввал рендер, баъд ҳаракат; корҳои вазнин баъди сплэш ---- */
-(function(){const el=document.getElementById("spl");if(!el)return;let ended=false;
+(function(){const el=document.getElementById("spl");if(!el)return;let ended=false;if(typeof perfLow==="function"&&perfLow())el.classList.add("lite");
  function finish(){if(ended)return;ended=true;try{el.remove()}catch(_){}try{window.KitobAndroid&&KitobAndroid.splashDone&&KitobAndroid.splashDone()}catch(_){}
   window.__splDone=true;setTimeout(()=>{while(window.__after.length){try{window.__after.shift()()}catch(_){}}},60)}
  function start(){if(ended)return;const fly=el.querySelector(".sx-fly"),fr=fly.getBoundingClientRect(),
@@ -4924,7 +5582,7 @@ I18N.start();
   else{el.style.setProperty("--dx","0px");el.style.setProperty("--dy","0px");el.style.setProperty("--ds",".86")}
   el.classList.add("go");
   // секин телефон: агар кадрҳо бурида шаванд, ҳаракатро кӯтоҳ мекунем
-  let last=performance.now(),slow=0,t0=last;(function m(now){const d=now-last;last=now;if(d>70)slow++;if(slow>=3&&!el.classList.contains("lite")){el.classList.add("lite")}if(now-t0<1300&&!ended)requestAnimationFrame(m)})(last);
+  let last=performance.now(),slow=0,t0=last;(function m(now){const d=now-last;last=now;if(d>70)slow++;if(slow>=3&&!el.classList.contains("lite")){el.classList.add("lite");typeof perfStrike==="function"&&perfStrike()}if(now-t0<1300&&!ended)requestAnimationFrame(m)})(last);
   el.addEventListener("animationend",e=>{if(e.target===el&&e.animationName==="sxOut")finish()});setTimeout(finish,3600)}
  requestAnimationFrame(()=>requestAnimationFrame(start))})();
 

@@ -97,6 +97,7 @@ function admTiles(){const nb=BOOKS.filter(x=>x.db).length,ns=(S.staff||[]).lengt
   ["admstaff","Ёрдамчиён","users","c2",S.role==="admin",ns?String(ns):""],
   ["admbk","Захира","save","c1",true,bkDue()?"!":""],
   ["admfeat","Бахшҳо","flag","c1",S.role==="admin",""],
+  ["admpay","Пардохтҳо","save","c2",S.role==="admin",payAlert()],
   ["admdel","Нест шуда","trash","c4",S.role==="admin"||S.role==="subadmin",""]].filter(t=>t[4])}
 function admHTML(){if(S.role!=="admin"&&S.role!=="subadmin")return "";
  const n=admTiles().length,alert=relNew()||bkDue();

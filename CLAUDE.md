@@ -1,6 +1,8 @@
 # Китобхона — Claude учун йўриқнома
 
+**Ҳар чат аввал `docs/davom.md`-ро хонед** (қарорҳои охирин, 6.12.2026: обуна аз оғоз, бахши ИФМ `docs/ilm.md`).
 Лойиҳа ҳолати ва кейинги қадамлар: `docs/davom.md`.
+Тўлов/обуна (DC Next): ҳолат ва қадамҳо `docs/tolov.md`.
 Google Play Console (нашр дар Play): ҳолати ҳозира ва қадамҳои оянда `docs/play-console.md`. Агар Жасурбек «Play Console»-ро ёдрас кунад, аввал ҳамонро хонед ва аз ҳамон ҷо давом диҳед.
 
 ## Фойдаланувчи билан ишлаш
@@ -21,6 +23,10 @@ Google Play Console (нашр дар Play): ҳолати ҳозира ва қа�
 
 ## Муқоваи китоб (нишонҳо)
 Муқоваи китобга нишон гузоштан: `python3 tools/cover_brand.py` (тафсилот: `docs/muqova.md`). Боло — логотипи хурди Китобхона, поён — нишони силсилаи «Афсонаҳои халқи тоҷик» (ҳамеша мемонад; барои китоби дигари ҳамин силсила ҳамон нишон). Логотипи Китобхона ба ҳамаи китобҳо НЕ гузошта мешавад: Ҷасурбек мегӯяд, ба кадомаш (дигарон `--no-logo`). Андоза ва шакли тасдиқшударо тағйир надеҳ.
+
+## Китобҳои нав: skill `/super-kitob-sozanda` (`.claude/skills/super-kitob-sozanda/`) — ҲАМЕША ҳамонро иҷро кун
+### Китобҳои нав: ҳуқуқ (Ҷасурбек гуфт: ҳамеша дар хотир дор)
+Ҳар китоби нав (скан/PDF/Word) меояд: 1) матнро OCR (tesseract `tgk`) кун, расмҳоро ҷудо кун; 2) PDF созед (матн афсона/боб-ба-боб, расмҳо, дар охир саҳифаи «Маълумоти китоб ва ҳуқуқ»); 3) пас аз тасдиқ ба Китобхона бо `.kitob`/сервер илова кун; пешфарз пинҳон. Жанри китоб ҲАМЕША аз Ҷасурбек пурсед (пешфарз нест); агар нагуфт — китобро таҳлил кунед, бо интернет муқоиса кунед ва жанри мувофиқро пешниҳод кунед. Қоидаҳо ва китобҳои дида шуда: `docs/kitob-huquq.md`. Асли қадимӣ мулки умум, вале тарҷума/таҳрир/расм/нашр ҳимоя мешавад; асари муаллифи имрӯза — фақат бо розигии хаттӣ. Ҳолати пешфарз: pending.
 
 ## ТОҶИКИИ СОФ (ҲАР ГАҲ, ҲАР СУҲБАТ, ҲАР ЯКУМИ МАТН — ҶИДДӢ)
 Фойдаланувчи борҳо такрор кардааст: матни иловаи тоҷикӣ ҲАТМАН тоҷикии софи адабӣ бошад. Калимаи ӯзбекӣ ё русӣ ҳатто якто ҳам хато аст (тоҷикон намефаҳманд).
@@ -67,7 +73,7 @@ Google Play Console (нашр дар Play): ҳолати ҳозира ва қа�
 
 ## Тузилиш ва файлҳои асосӣ
 - `src/features/<ном>/` (`*.js`, `*.css`, `test.cjs`), тартиб `src/features.json`, `src/shell/`; `index.html` НАТИҶАИ СОХТА (`python3 tools/build.py`; commit шавад ҳамроҳ бо `version.json`).
-- Феатурҳо: core, library, reader, player, contest, home, category, account, rating, privacy, premium, sync, stats, feedback, notifications, backup, maker, admin, update, i18n, boot.
+- Феатурҳо: core, library, reader, quote, player, contest, home, category, account, rating, privacy, premium, sync, stats, feedback, notifications, backup, maker, admin, update, i18n, boot.
 - Тарҷумаи 4 забон (тоҷикӣ, русӣ, ӯзбекӣ лотинӣ, English): `src/features/i18n/rows.json`.
 - APK: `apk/src/src/tj/kitobkhona/app/*.java` (MainActivity, Notify, RemindPlan, InstallReceiver…), `apk/build-ci.sh`; тест `tests/RemindPlanTest.java`. APK дар CI (workflow «APK») сохта мешавад, релиз «Номзад» (prerelease); корбарон баъди «Нашр кардан» дар Идоракунӣ мегиранд.
 - SQL (барои Supabase, корбар ба дасти худ Run мекунад): `docs/sql-*.sql` + синов `docs/sql-*-test.sql`; нусхаи бе шарҳ: `docs/pre-launch/supabase/*.sql`; тартиб: `docs/pre-launch/SQL-TARTIB.md`.
