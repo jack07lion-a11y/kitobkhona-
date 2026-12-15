@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: "index.html бо src/ мувофиқ аст?"
         run: python3 tools/build.py --check
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
