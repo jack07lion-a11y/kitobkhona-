@@ -1,0 +1,45 @@
+name: "Нусхаи файлҳо (ҳафтаина)"
+
+# Ҳар душанбе ва бо тугма. Файлҳои Supabase Storage (китобҳо, аватарҳо, хатоҳо)-ро мегирад,
+# бо парол рамзгузорӣ мекунад ва ҳамчун артефакт нигоҳ медорад. Репо ҷамъиятист, пас файл ҲАТМАН рамзгузоришуда.
+# Secrets: S3_KEY_ID, S3_KEY_SECRET (Supabase → Storage → S3 → Access keys), BACKUP_PASS (ҳамон, ки барои база).
+on:
+  schedule:
+    - cron: "37 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Нусха гирифтан ва рамзгузорӣ"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.S3_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_KEY_SECRET }}
+          AWS_DEFAULT_REGION: eu-central-1
+          BACKUP_PASS: ${{ secrets.BACKUP_PASS }}
+        run: |
+          set -euo pipefail
+          [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] || { echo "S3_KEY_ID ё S3_KEY_SECRET дар Secrets нест"; exit 1; }
+          [ ${#BACKUP_PASS} -ge 20 ] || { echo "BACKUP_PASS камаш 20 ҳарф бошад"; exit 1; }
+          EP="https://hxtpmwxglfuabdvaeapj.storage.supabase.co/storage/v1/s3"
+          D=$(date +%F)
+          mkdir -p fayl
+          for B in books avatars reports; do
+            aws s3 sync "s3://$B" "fayl/$B" --endpoint-url "$EP" --only-show-errors
+          done
+          N=$(find fayl -type f | wc -l)
+          echo "Файлҳо: $N"
+          [ "$N" -ge 100 ] || { echo "Файл хеле кам ($N) — хато?"; exit 1; }
+          tar -czf "fayl-$D.tar.gz" fayl
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "fayl-$D.tar.gz" -out "fayl-$D.tar.gz.enc" -pass env:BACKUP_PASS
+          rm -rf fayl "fayl-$D.tar.gz"
+          ls -l fayl-*.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fayl-nusxa
+          path: fayl-*.tar.gz.enc
+          retention-days: 90
