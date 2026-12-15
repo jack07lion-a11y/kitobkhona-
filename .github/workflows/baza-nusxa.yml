@@ -1,0 +1,51 @@
+name: "Нусхаи база (ҳафтаина)"
+
+# Ҳар душанбе ва бо тугма. Нусхаи Supabase-ро мегирад, бо парол рамзгузорӣ мекунад ва
+# ҳамчун файл (артефакт) нигоҳ медорад. Репо ҷамъиятист, пас файл ҲАТМАН рамзгузоришуда бошад.
+# Secrets (GitHub → Settings → Secrets → Actions):
+#   DB_URL       — сатри пайвастшавӣ Supabase → Connect → Session pooler (бо парол, IPv4)
+#   BACKUP_PASS  — парол барои рамзгузории нусха (камаш 20 ҳарф; ЎЗЕД нигоҳ доред)
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Санҷиш: Secrets ҳаст?"
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          BACKUP_PASS: ${{ secrets.BACKUP_PASS }}
+        run: |
+          [ -n "$DB_URL" ] || { echo "DB_URL дар Secrets нест"; exit 1; }
+          [ ${#BACKUP_PASS} -ge 20 ] || { echo "BACKUP_PASS камаш 20 ҳарф бошад"; exit 1; }
+      - name: "pg_dump 17"
+        run: |
+          sudo apt-get install -y curl ca-certificates >/dev/null
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-client-17 >/dev/null
+      - name: "Нусха гирифтан ва рамзгузорӣ"
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          BACKUP_PASS: ${{ secrets.BACKUP_PASS }}
+        run: |
+          set -euo pipefail
+          D=$(date +%F)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --no-owner --no-privileges --schema=public --schema=auth -F c -f "baza-$D.dump"
+          test -s "baza-$D.dump"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "baza-$D.dump" -out "baza-$D.dump.enc" -pass env:BACKUP_PASS
+          rm -f "baza-$D.dump"
+          ls -l baza-*.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baza-nusxa
+          path: baza-*.dump.enc
+          retention-days: 90
