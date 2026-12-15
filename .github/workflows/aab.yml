@@ -38,7 +38,7 @@ jobs:
           FLAVOR: play
           AAB: "1"
         run: BUNDLETOOL="$PWD/bundletool.jar" ./apk/build-ci.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: kitobkhona-play
           path: |
