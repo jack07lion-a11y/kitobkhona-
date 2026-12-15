@@ -3,6 +3,7 @@ name: "Нусхаи база (ҳафтаина)"
 # Ҳар душанбе ва бо тугма. Нусхаи Supabase-ро мегирад, бо парол рамзгузорӣ мекунад ва
 # ҳамчун файл (артефакт) нигоҳ медорад. Репо ҷамъиятист, пас файл ҲАТМАН рамзгузоришуда бошад.
 # Secrets (GitHub → Settings → Secrets → Actions):
+#   DB_URL       — ЁКЕ тамоми сатри Session pooler (бо парол)
 #   DB_PASSWORD  — пароли базаи Supabase (танҳо парол; ҷой ва корбар дар худи файл, Session pooler, IPv4)
 #   BACKUP_PASS  — парол барои рамзгузории нусха (камаш 20 ҳарф; ЎЗЕД нигоҳ доред)
 on:
@@ -19,10 +20,11 @@ jobs:
     steps:
       - name: "Санҷиш: Secrets ҳаст?"
         env:
+          DB_URL: ${{ secrets.DB_URL }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           BACKUP_PASS: ${{ secrets.BACKUP_PASS }}
         run: |
-          [ -n "$DB_PASSWORD" ] || { echo "DB_PASSWORD дар Secrets нест"; exit 1; }
+          [ -n "$DB_URL$DB_PASSWORD" ] || { echo "DB_URL ё DB_PASSWORD дар Secrets нест"; exit 1; }
           [ ${#BACKUP_PASS} -ge 20 ] || { echo "BACKUP_PASS камаш 20 ҳарф бошад"; exit 1; }
       - name: "pg_dump 17"
         run: |
@@ -34,12 +36,15 @@ jobs:
           sudo apt-get install -y postgresql-client-17 >/dev/null
       - name: "Нусха гирифтан ва рамзгузорӣ"
         env:
+          DB_URL: ${{ secrets.DB_URL }}
           PGPASSWORD: ${{ secrets.DB_PASSWORD }}
           BACKUP_PASS: ${{ secrets.BACKUP_PASS }}
         run: |
           set -euo pipefail
           D=$(date +%F)
-          /usr/lib/postgresql/17/bin/pg_dump "host=aws-1-eu-central-1.pooler.supabase.com port=5432 dbname=postgres user=postgres.hxtpmwxglfuabdvaeapj sslmode=require" --no-owner --no-privileges --schema=public --schema=auth -F c -f "baza-$D.dump"
+          CONN="$DB_URL"
+          [ -n "$CONN" ] || CONN="host=aws-1-eu-central-1.pooler.supabase.com port=5432 dbname=postgres user=postgres.hxtpmwxglfuabdvaeapj sslmode=require"
+          /usr/lib/postgresql/17/bin/pg_dump "$CONN" --no-owner --no-privileges --schema=public --schema=auth -F c -f "baza-$D.dump"
           test -s "baza-$D.dump"
           openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "baza-$D.dump" -out "baza-$D.dump.enc" -pass env:BACKUP_PASS
           rm -f "baza-$D.dump"
