@@ -53,6 +53,6 @@
 
 ## Нусхаи база (банд 14) — ишчи файл
 `.github/workflows/baza-nusxa.yml`: ҳар душанбе (ва бо тугма) pg_dump мегирад, бо `BACKUP_PASS` рамзгузорӣ мекунад, артефакт 90 рӯз мемонад.
-Secrets: `DB_URL` (Supabase → Connect → Session pooler) ва `BACKUP_PASS` (камаш 20 ҳарф, ЎЗЕД нигоҳ доред, дар Drive ҳам).
+Secrets: `DB_PASSWORD` (танҳо пароли база) ва `BACKUP_PASS` (камаш 20 ҳарф, ЎЗЕД нигоҳ доред, дар Drive ҳам).
 Кушодан: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in baza-ГГГГ-ММ-РР.dump.enc -out baza.dump -pass pass:ПАРОЛ`, баъд `pg_restore`.
 Эзоҳ: файли китобҳо (Storage) ва расмҳо (банд 16) ин ҷо НЕСТ.
