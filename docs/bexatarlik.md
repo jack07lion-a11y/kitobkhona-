@@ -10,7 +10,7 @@
 3. ✅ Санҷиши худкор (CI): build, тест (Playwright 23 феатур), SQL, санҷиши тоҷикии соф.
 4. ❌ Муҳофизати шохаи `main` (бе PR ба main навиштан мумкин аст). Чора: GitHub → Settings → Branches → «Require pull request» + «Require status checks».
 5. ❌ Нусхаи дуюми репо (Codeberg/GitLab mirror). GitHub аз даст равад — код гум мешавад. Чора: `git clone --mirror` дар компютер + mirror.
-6. ❌ Dependabot (навсозии бехатарии китобхонаҳо) хомӯш; ✅ Secret scanning ва push protection ҳаст (калид тасодуфан ба репо наравад).
+6. ⚠️ Dependabot: файли `.github/dependabot.yml` илова шуд (навсозии ҳафтаинаи GitHub Actions); баъди ворид шудан ба `main` фаъол мешавад. ✅ Secret scanning ва push protection ҳаст.
 
 ## Б. Пароллар ва калидҳо
 7. ✅ Калити APK: рамзгузоришуда (`apk/ks.enc`), парол `KS_PASS` дар GitHub Secrets; `*.jks`, `.env` дар `.gitignore`.
