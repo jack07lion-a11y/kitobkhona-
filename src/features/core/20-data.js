@@ -35,7 +35,7 @@ const CHN=["Сарсухан","Боби якум","Боби дуюм","Боби 
 function chapters(b){return CHN.map((n,i)=>({n,ps:[0,1,2,3,4].map(j=>PARAS[(i*2+j)%PARAS.length])}))}
 function tracks(b){const n=3+b.id%3;return Array.from({length:n},(_,i)=>({n:i?`Боби ${i}`:"Сарсухан",d:150+(b.id*37+i*53)%420}))}
 const bk=id=>BOOKS.find(x=>x.id===id);
-async function loadBooks(c){try{const{data,error}=await c.from("books").select("*").order("id");if(error||!data)return;
+async function loadBooks(c,again){try{const{data,error}=await c.from("books").select("*").order("id");if(error||!data){window.BKERR=error?(error.message||error.code||"xato"):"empty";if(!again)setTimeout(()=>loadBooks(c,1),3000);return}window.BKERR="";
  const cp=data.map(r=>r.cover_path).filter(Boolean);let urls={};
  if(cp.length){try{const{data:su}=await c.storage.from("books").createSignedUrls(cp,2592000);(su||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}catch(_){}
   // ҳар муқовае, ки дар рӯйхати умумӣ наомад, алоҳида меомӯзем (як хато ҳамаро вайрон накунад)
